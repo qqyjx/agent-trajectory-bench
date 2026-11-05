@@ -1,0 +1,12 @@
+{
+  "host": "3090 (hostname debian), 2 x Xeon Gold 5218R, kernel 5.10.0-17-amd64, 125 GB RAM",
+  "user": "user",
+  "root": "/data/run/ICDE2027-5",
+  "python": "3.10.21 (python-build-standalone via uv), venv from requirements.lock",
+  "engines": {"duckdb": "1.5.6", "postgresql": "16.2 (pgserver 0.1.4)", "clickhouse": "26.8.32.14 official tgz, sha512 e94526ac18336b30c61cb4206b01b5ca34dce539246f7cffb645393c26b2cc1e3a915faaeb1ae97e02719023d0bfa0ece72901ac006d51d2e3aed16ebde82ccc", "sqlite": "3.53.1 (bundled with the CPython build; PREREG text says 3.37.2)", "zstandard": "0.25.0"},
+  "seeds": {"dev_split": 900, "scale_salt": "ICDE2027-5/scale-v1/", "q17_task": 0, "q02_sample": 900},
+  "code_commit_of_runs": "c4f59ac8ebdd2b018a7eaf1186f5f42e87ca8a37 (smoke, rehearsal, sizes; tree clean)",
+  "cores": {"setup_and_sizes": "32-39 (NUMA node 1)", "rehearsal": "3-8,10-19 (NUMA node 0)"},
+  "registered_data_queries_run": 0,
+  "note": "Sizes loads read the 100% scale point and record bytes and load seconds only. The rehearsal uses the development subset only."
+}

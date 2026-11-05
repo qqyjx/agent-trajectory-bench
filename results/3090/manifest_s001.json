@@ -1,0 +1,109 @@
+{
+ "bytes": 37134439,
+ "excluded_runs": 2020,
+ "fraction": 0.01,
+ "ids_sha256": "569e8f46c3a59f8f12ec929a1bd07df666bd148824a0a707989a60b7b7da7881",
+ "name": "s001",
+ "note": "selection: frac(run_id) < fraction; replica j rewrites run_id to run_id#r<j> (j=0 keeps the id); replicas repeat identical content",
+ "replicas": 1,
+ "runs": 1710,
+ "salt": "ICDE2027-5/scale-v1/",
+ "source_dir": "/data/run/ICDE2027-5/unified_full",
+ "sources": {
+  "gelato_osworld": {
+   "files": {
+    "part-0000.parquet": {
+     "bytes": 104867,
+     "sha256": "4ae447eba50fd9b4a146a36e4a75bd764e0ccd21fd16824717500c196c3d7f83"
+    }
+   },
+   "ids_sha256": "50b322f5ec6a9f42aacb233531cff59533626e317d39da8f4fb79666d96dfa17",
+   "runs": 21,
+   "steps": 1047
+  },
+  "nebius_sweagent": {
+   "files": {
+    "part-0000.parquet": {
+     "bytes": 9331458,
+     "sha256": "5074fb45d4dc8888a6616bd1d09f27cb6455f9ad856aef4e40561c1d7eb3b371"
+    }
+   },
+   "ids_sha256": "d7dcdc46cd4b58295e47d22e1c50f62577fd1892ecf3d9e0941b0caa17108f6a",
+   "runs": 857,
+   "steps": 68291
+  },
+  "rebench_openhands": {
+   "files": {
+    "part-0000.parquet": {
+     "bytes": 25989026,
+     "sha256": "dd239aa06de83c4226ac53ae6de44805a0d925d804697bce7dbff290fae81f82"
+    }
+   },
+   "ids_sha256": "e4cfd0dbfe4ded912e07513b51c40d0a6cf3987eac73ce8aff37deeb9e72f060",
+   "runs": 674,
+   "steps": 119659
+  },
+  "sql_react": {
+   "files": {},
+   "ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "runs": 0,
+   "steps": 0
+  },
+  "sweagent_s3": {
+   "files": {
+    "part-0000.parquet": {
+     "bytes": 295343,
+     "sha256": "ca39f2712392d463cfb285f9a2db5fc56d6dc6d170006585cc81891932b887b4"
+    }
+   },
+   "ids_sha256": "3945180625c55fe85164200613d1fe24b6136c477c9e9ada1d91fe77460b881b",
+   "runs": 20,
+   "steps": 1861
+  },
+  "swegym_openhands": {
+   "files": {
+    "part-0000.parquet": {
+     "bytes": 901566,
+     "sha256": "ca5e8159d049be215d2686d88075e917582dfbc4b7d3289b41c5f147574fa5b9"
+    }
+   },
+   "ids_sha256": "5e1c149326ab2b30a6fb5576016cb008fddd62f871de71169eab6d1d4930b44f",
+   "runs": 60,
+   "steps": 3035
+  },
+  "tau_agentsuite": {
+   "files": {
+    "part-0000.parquet": {
+     "bytes": 340838,
+     "sha256": "4b11d2a8b589601cee99957276ac87a98fd7414a12ae161893e7940cfb54eb4b"
+    }
+   },
+   "ids_sha256": "b54228e5cd812b279a982a57ac2f4286e22a04ff7b60ffcabfe7921e2117bc8b",
+   "runs": 48,
+   "steps": 1541
+  },
+  "tau_sierra": {
+   "files": {
+    "part-0000.parquet": {
+     "bytes": 123273,
+     "sha256": "180e44eb5fef78449a0f435810b1b958f2465be09fd59ff8ac42a931fb8a8fc2"
+    }
+   },
+   "ids_sha256": "c09d389b9f11c0f73a925a29ccc85c48f9d14205ff2648dcaee0014110928382",
+   "runs": 16,
+   "steps": 587
+  },
+  "webarena_infinity": {
+   "files": {
+    "part-0000.parquet": {
+     "bytes": 48068,
+     "sha256": "159575c334e241e75dd5fb72bebba54220d2e602a02ed4650cacca4d1c74f2f1"
+    }
+   },
+   "ids_sha256": "6ff6cae62702e1f07563f519971b4b2cea48d4b8e24fa6ac717daf58155bc163",
+   "runs": 14,
+   "steps": 130
+  }
+ },
+ "steps": 196151
+}

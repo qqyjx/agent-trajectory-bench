@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "docs/prereg/A0.json (amendment A0; loaded by harness/prereg_a0.py)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "prereg_commit", "code_id", "params_sha256", "cores", "k", "plan"],
+  "properties": {
+    "schema": {"const": 1},
+    "prereg_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$", "description": "the commit whose PREREG_V1.md is registered; PREREG_MERGED must equal it"},
+    "code_id": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "python -m harness.codeid"},
+    "params_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "sha256 of the query-parameter file (harness.queries.params)"},
+    "cores": {"description": "the 16 logical cores of the timing run, all on NUMA node 0: a list of integers or a spec such as \"3-8,10-19\"",
+              "oneOf": [{"type": "string"}, {"type": "array", "items": {"type": "integer"}, "minItems": 16, "maxItems": 16, "uniqueItems": true}]},
+    "k": {"type": "object", "additionalProperties": false,
+          "required": ["duckdb", "parquet", "clickhouse", "postgres", "sqlite", "jsonl_zstd"],
+          "properties": {"duckdb": {"$ref": "#/$defs/k"}, "parquet": {"$ref": "#/$defs/k"}, "clickhouse": {"$ref": "#/$defs/k"},
+                         "postgres": {"$ref": "#/$defs/k"}, "sqlite": {"$ref": "#/$defs/k"}, "jsonl_zstd": {"$ref": "#/$defs/k"}}},
+    "x2_postgres": {"type": "boolean", "default": true,
+                    "description": "false: pg_trgm is not installable on the timing host; the driver drops postgres/L2/trgm and records it"},
+    "plan": {"type": "object", "additionalProperties": false, "required": ["path", "sha256"],
+             "properties": {"path": {"type": "string", "description": "plan file, relative to the repository"},
+                            "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}}
+  },
+  "$defs": {"k": {"type": "integer", "minimum": 1, "maximum": 4}}
+}

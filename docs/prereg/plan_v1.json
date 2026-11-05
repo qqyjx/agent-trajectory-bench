@@ -1,0 +1,368 @@
+{
+ "blocks": [
+  {
+   "engine": "duckdb",
+   "layout": "L1",
+   "scale": "s001"
+  },
+  {
+   "engine": "postgres",
+   "layout": "L1",
+   "scale": "s001"
+  },
+  {
+   "engine": "clickhouse",
+   "layout": "L1",
+   "scale": "s001"
+  },
+  {
+   "engine": "sqlite",
+   "layout": "L1",
+   "scale": "s001"
+  },
+  {
+   "engine": "parquet",
+   "layout": "L1",
+   "scale": "s001"
+  },
+  {
+   "engine": "jsonl_zstd",
+   "layout": "L1",
+   "scale": "s001"
+  },
+  {
+   "engine": "duckdb",
+   "layout": "L2",
+   "scale": "s001"
+  },
+  {
+   "engine": "postgres",
+   "layout": "L2",
+   "scale": "s001"
+  },
+  {
+   "engine": "clickhouse",
+   "layout": "L2",
+   "scale": "s001"
+  },
+  {
+   "engine": "sqlite",
+   "layout": "L2",
+   "scale": "s001"
+  },
+  {
+   "engine": "parquet",
+   "layout": "L2",
+   "scale": "s001"
+  },
+  {
+   "engine": "duckdb",
+   "layout": "L3",
+   "scale": "s001"
+  },
+  {
+   "engine": "postgres",
+   "layout": "L3",
+   "scale": "s001"
+  },
+  {
+   "engine": "clickhouse",
+   "layout": "L3",
+   "scale": "s001"
+  },
+  {
+   "engine": "sqlite",
+   "layout": "L3",
+   "scale": "s001"
+  },
+  {
+   "engine": "parquet",
+   "layout": "L3",
+   "scale": "s001"
+  },
+  {
+   "engine": "duckdb",
+   "layout": "L1",
+   "scale": "s010"
+  },
+  {
+   "engine": "postgres",
+   "layout": "L1",
+   "scale": "s010"
+  },
+  {
+   "engine": "clickhouse",
+   "layout": "L1",
+   "scale": "s010"
+  },
+  {
+   "engine": "sqlite",
+   "layout": "L1",
+   "scale": "s010"
+  },
+  {
+   "engine": "parquet",
+   "layout": "L1",
+   "scale": "s010"
+  },
+  {
+   "engine": "jsonl_zstd",
+   "layout": "L1",
+   "scale": "s010"
+  },
+  {
+   "engine": "duckdb",
+   "layout": "L2",
+   "scale": "s010"
+  },
+  {
+   "engine": "postgres",
+   "layout": "L2",
+   "scale": "s010"
+  },
+  {
+   "engine": "clickhouse",
+   "layout": "L2",
+   "scale": "s010"
+  },
+  {
+   "engine": "sqlite",
+   "layout": "L2",
+   "scale": "s010"
+  },
+  {
+   "engine": "parquet",
+   "layout": "L2",
+   "scale": "s010"
+  },
+  {
+   "engine": "duckdb",
+   "layout": "L3",
+   "scale": "s010"
+  },
+  {
+   "engine": "postgres",
+   "layout": "L3",
+   "scale": "s010"
+  },
+  {
+   "engine": "clickhouse",
+   "layout": "L3",
+   "scale": "s010"
+  },
+  {
+   "engine": "sqlite",
+   "layout": "L3",
+   "scale": "s010"
+  },
+  {
+   "engine": "parquet",
+   "layout": "L3",
+   "scale": "s010"
+  },
+  {
+   "engine": "duckdb",
+   "layout": "L1",
+   "scale": "s100"
+  },
+  {
+   "engine": "postgres",
+   "layout": "L1",
+   "scale": "s100"
+  },
+  {
+   "engine": "clickhouse",
+   "layout": "L1",
+   "scale": "s100"
+  },
+  {
+   "engine": "sqlite",
+   "layout": "L1",
+   "scale": "s100"
+  },
+  {
+   "engine": "parquet",
+   "layout": "L1",
+   "scale": "s100"
+  },
+  {
+   "engine": "jsonl_zstd",
+   "layout": "L1",
+   "scale": "s100"
+  },
+  {
+   "engine": "duckdb",
+   "layout": "L2",
+   "scale": "s100"
+  },
+  {
+   "engine": "postgres",
+   "layout": "L2",
+   "scale": "s100"
+  },
+  {
+   "engine": "clickhouse",
+   "layout": "L2",
+   "scale": "s100"
+  },
+  {
+   "engine": "sqlite",
+   "layout": "L2",
+   "scale": "s100"
+  },
+  {
+   "engine": "parquet",
+   "layout": "L2",
+   "scale": "s100"
+  },
+  {
+   "engine": "duckdb",
+   "layout": "L3",
+   "scale": "s100"
+  },
+  {
+   "engine": "postgres",
+   "layout": "L3",
+   "scale": "s100"
+  },
+  {
+   "engine": "clickhouse",
+   "layout": "L3",
+   "scale": "s100"
+  },
+  {
+   "engine": "sqlite",
+   "layout": "L3",
+   "scale": "s100"
+  },
+  {
+   "engine": "parquet",
+   "layout": "L3",
+   "scale": "s100"
+  },
+  {
+   "engine": "sqlite",
+   "layout": "L2",
+   "scale": "s100",
+   "variant": "fts"
+  },
+  {
+   "engine": "postgres",
+   "layout": "L2",
+   "scale": "s100",
+   "variant": "trgm"
+  },
+  {
+   "engine": "clickhouse",
+   "layout": "L2",
+   "scale": "s100",
+   "variant": "skipidx"
+  },
+  {
+   "engine": "parquet",
+   "layout": "L2",
+   "scale": "s100",
+   "variant": "snappy"
+  },
+  {
+   "engine": "postgres",
+   "layout": "L1",
+   "scale": "s100",
+   "variant": "gin"
+  },
+  {
+   "engine": "clickhouse",
+   "layout": "L2",
+   "scale": "s100",
+   "variant": "zstd"
+  },
+  {
+   "engine": "parquet",
+   "layout": "L2",
+   "scale": "s100",
+   "variant": "none"
+  },
+  {
+   "engine": "duckdb",
+   "layout": "L1",
+   "scale": "x4"
+  },
+  {
+   "engine": "postgres",
+   "layout": "L1",
+   "scale": "x4"
+  },
+  {
+   "engine": "clickhouse",
+   "layout": "L1",
+   "scale": "x4"
+  },
+  {
+   "engine": "sqlite",
+   "layout": "L1",
+   "scale": "x4"
+  },
+  {
+   "engine": "parquet",
+   "layout": "L1",
+   "scale": "x4"
+  },
+  {
+   "engine": "jsonl_zstd",
+   "layout": "L1",
+   "scale": "x4"
+  },
+  {
+   "engine": "duckdb",
+   "layout": "L2",
+   "scale": "x4"
+  },
+  {
+   "engine": "postgres",
+   "layout": "L2",
+   "scale": "x4"
+  },
+  {
+   "engine": "clickhouse",
+   "layout": "L2",
+   "scale": "x4"
+  },
+  {
+   "engine": "sqlite",
+   "layout": "L2",
+   "scale": "x4"
+  },
+  {
+   "engine": "parquet",
+   "layout": "L2",
+   "scale": "x4"
+  },
+  {
+   "engine": "duckdb",
+   "layout": "L3",
+   "scale": "x4"
+  },
+  {
+   "engine": "postgres",
+   "layout": "L3",
+   "scale": "x4"
+  },
+  {
+   "engine": "clickhouse",
+   "layout": "L3",
+   "scale": "x4"
+  },
+  {
+   "engine": "sqlite",
+   "layout": "L3",
+   "scale": "x4"
+  },
+  {
+   "engine": "parquet",
+   "layout": "L3",
+   "scale": "x4"
+  }
+ ],
+ "note": "PREREG A0 plan, one round. Scale points in the order s001, s010, s100 (base blocks, then the seven ablation blocks), x4. Within a base set the engines alternate: for each layout L1, L2, L3 the order is duckdb, postgres, clickhouse, sqlite, parquet (+ jsonl_zstd on L1). Ablations alternate engines too. No two consecutive blocks share an engine.",
+ "schema": 1
+}

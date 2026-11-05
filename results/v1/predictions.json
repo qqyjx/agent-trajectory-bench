@@ -1,0 +1,3088 @@
+{
+ "agg_sha256": "7c9ea857d77efbd4a892a35c908fa254c83a2a3cdf3139400d906b93ea26a235",
+ "alternatives": {
+  "flagged_exclude": {
+   "n_true": {
+    "P1": 7,
+    "P2": 2,
+    "P3": 13,
+    "P5": 1,
+    "P6": 16,
+    "P7": 2
+   },
+   "policy": {
+    "flagged": "exclude",
+    "p6_unit": "pooled",
+    "timeout": "directional",
+    "undetermined": "fail"
+   },
+   "verdicts": {
+    "P1": "holds",
+    "P2": "holds",
+    "P3": "fails",
+    "P5": "fails",
+    "P6": "holds",
+    "P7": "holds"
+   }
+  },
+  "p6_per_engine": {
+   "n_true": {
+    "P1": 7,
+    "P2": 2,
+    "P3": 13,
+    "P5": 1,
+    "P6": 16,
+    "P7": 2
+   },
+   "policy": {
+    "flagged": "include",
+    "p6_unit": "per_engine",
+    "timeout": "directional",
+    "undetermined": "fail"
+   },
+   "verdicts": {
+    "P1": "holds",
+    "P2": "holds",
+    "P3": "fails",
+    "P5": "fails",
+    "P6": "holds",
+    "P7": "holds"
+   }
+  },
+  "undetermined_drop": {
+   "n_true": {
+    "P1": 7,
+    "P2": 2,
+    "P3": 13,
+    "P5": 1,
+    "P6": 16,
+    "P7": 2
+   },
+   "policy": {
+    "flagged": "include",
+    "p6_unit": "pooled",
+    "timeout": "directional",
+    "undetermined": "drop"
+   },
+   "verdicts": {
+    "P1": "holds",
+    "P2": "holds",
+    "P3": "fails",
+    "P5": "fails",
+    "P6": "holds",
+    "P7": "holds"
+   }
+  }
+ },
+ "descriptive": {
+  "P4": {
+   "engines": [
+    {
+     "change_pct": 10.648983707010352,
+     "engine": "clickhouse",
+     "l2_bytes": 4899391072,
+     "l3_bytes": 5421126429,
+     "l3_over_l2": 1.1064898370701035
+    },
+    {
+     "change_pct": -29.84677855414144,
+     "engine": "duckdb",
+     "l2_bytes": 26914598912,
+     "l3_bytes": 18881458176,
+     "l3_over_l2": 0.7015322144585856
+    },
+    {
+     "change_pct": 36.79246437908983,
+     "engine": "parquet",
+     "l2_bytes": 2285931764,
+     "l3_bytes": 3126982394,
+     "l3_over_l2": 1.3679246437908983
+    },
+    {
+     "change_pct": -12.872514549141412,
+     "engine": "postgres",
+     "l2_bytes": 14360437263,
+     "l3_bytes": 12511887887,
+     "l3_over_l2": 0.8712748545085859
+    },
+    {
+     "change_pct": -24.27673212354464,
+     "engine": "sqlite",
+     "l2_bytes": 26325741568,
+     "l3_bytes": 19934711808,
+     "l3_over_l2": 0.7572326787645536
+    }
+   ],
+   "n_engines": 5,
+   "n_l3_20pct_smaller": 2,
+   "note": "P4 withdrawn (PREREG section 5); descriptive only"
+  },
+  "P4_crosscheck": {
+   "different": [
+    {
+     "engine": "clickhouse",
+     "layout": "L1",
+     "rel_diff": 2.6429374129545705e-06,
+     "sizes_file_bytes": 4844609614,
+     "timing_bytes": 4844622418
+    },
+    {
+     "engine": "clickhouse",
+     "layout": "L2",
+     "rel_diff": 1.5119225820395993e-05,
+     "sizes_file_bytes": 4899391072,
+     "timing_bytes": 4899465147
+    },
+    {
+     "engine": "clickhouse",
+     "layout": "L3",
+     "rel_diff": 1.0867114200630646e-05,
+     "sizes_file_bytes": 5421126429,
+     "timing_bytes": 5421185341
+    },
+    {
+     "engine": "duckdb",
+     "layout": "L2",
+     "rel_diff": 0.0002824554816832338,
+     "sizes_file_bytes": 26914598912,
+     "timing_bytes": 26922201088
+    },
+    {
+     "engine": "duckdb",
+     "layout": "L3",
+     "rel_diff": -0.007927577552789956,
+     "sizes_file_bytes": 18881458176,
+     "timing_bytes": 18731773952
+    },
+    {
+     "engine": "parquet",
+     "layout": "L1",
+     "rel_diff": -1.0,
+     "sizes_file_bytes": 2259566561,
+     "timing_bytes": 0
+    },
+    {
+     "engine": "parquet",
+     "layout": "L2",
+     "rel_diff": -1.0,
+     "sizes_file_bytes": 2285931764,
+     "timing_bytes": 0
+    },
+    {
+     "engine": "parquet",
+     "layout": "L3",
+     "rel_diff": -1.0,
+     "sizes_file_bytes": 3126982394,
+     "timing_bytes": 0
+    },
+    {
+     "engine": "postgres",
+     "layout": "L1",
+     "rel_diff": 2.9918530492890654e-05,
+     "sizes_file_bytes": 6980690447,
+     "timing_bytes": 6980899299
+    },
+    {
+     "engine": "postgres",
+     "layout": "L2",
+     "rel_diff": 1.112083128634744e-05,
+     "sizes_file_bytes": 14360437263,
+     "timing_bytes": 14360596963
+    },
+    {
+     "engine": "postgres",
+     "layout": "L3",
+     "rel_diff": -9.85622642352246e-07,
+     "sizes_file_bytes": 12511887887,
+     "timing_bytes": 12511875555
+    }
+   ],
+   "n_compared": 16,
+   "n_different": 11,
+   "only_in_sizes_file": [],
+   "only_in_timing": []
+  },
+  "flagged": {
+   "flagged_blocks": [
+    {
+     "engine": "clickhouse",
+     "layout": "L2",
+     "n_cells": 19,
+     "n_cells_flagged": 19,
+     "scale": "s100",
+     "variant": "skipidx"
+    }
+   ],
+   "n_blocks": 71,
+   "n_blocks_flagged": 1
+  },
+  "missing": {
+   "all_cells": {
+    "by_status": {
+     "error": 5,
+     "ok": 1330,
+     "timeout": 14,
+     "wrong_result": 0
+    },
+    "exceeds_one_quarter": false,
+    "lost_fraction": 0.014084507042253521,
+    "n_cells": 1349,
+    "n_lost": 19
+   },
+   "base_cells": {
+    "by_status": {
+     "error": 5,
+     "ok": 1197,
+     "timeout": 14,
+     "wrong_result": 0
+    },
+    "exceeds_one_quarter": false,
+    "lost_fraction": 0.015625,
+    "n_cells": 1216,
+    "n_lost": 19
+   },
+   "prediction_scales": {
+    "by_status": {
+     "error": 1,
+     "ok": 740,
+     "timeout": 0,
+     "wrong_result": 0
+    },
+    "exceeds_one_quarter": false,
+    "lost_fraction": 0.001349527665317139,
+    "n_cells": 741,
+    "n_lost": 1
+   }
+  }
+ },
+ "policy": {
+  "flagged": "include",
+  "p6_unit": "pooled",
+  "timeout": "directional",
+  "undetermined": "fail"
+ },
+ "predictions": {
+  "P1": {
+   "denominator": 8,
+   "n_false": 1,
+   "n_true": 7,
+   "n_undetermined": 0,
+   "n_units": 8,
+   "need": "6/8",
+   "units": [
+    {
+     "den": {
+      "cell": "duckdb/L2/s100/Q05",
+      "flagged": false,
+      "ms": 178.9253919851035,
+      "skipped": [],
+      "status": "ok"
+     },
+     "num": {
+      "cell": "sqlite/L2/s100/Q05",
+      "flagged": false,
+      "ms": 14188.925820984878,
+      "skipped": [],
+      "status": "ok"
+     },
+     "ratio": 79.30079494902648,
+     "result": "true",
+     "test": "ge 5",
+     "unit": "Q05"
+    },
+    {
+     "den": {
+      "cell": "duckdb/L2/s100/Q06",
+      "flagged": false,
+      "ms": 148.03916699020192,
+      "skipped": [],
+      "status": "ok"
+     },
+     "num": {
+      "cell": "postgres/L2/s100/Q06",
+      "flagged": false,
+      "ms": 7674.977521994151,
+      "skipped": [],
+      "status": "ok"
+     },
+     "ratio": 51.84423607640352,
+     "result": "true",
+     "test": "ge 5",
+     "unit": "Q06"
+    },
+    {
+     "den": {
+      "cell": "clickhouse/L2/s100/Q07",
+      "flagged": false,
+      "ms": 10.888938966672868,
+      "skipped": [],
+      "status": "ok"
+     },
+     "num": {
+      "cell": "postgres/L2/s100/Q07",
+      "flagged": false,
+      "ms": 37.203098996542394,
+      "skipped": [],
+      "status": "ok"
+     },
+     "ratio": 3.4165954194809727,
+     "result": "false",
+     "test": "ge 5",
+     "unit": "Q07"
+    },
+    {
+     "den": {
+      "cell": "duckdb/L2/s100/Q08",
+      "flagged": false,
+      "ms": 339.07709596678615,
+      "skipped": [],
+      "status": "ok"
+     },
+     "num": {
+      "cell": "postgres/L2/s100/Q08",
+      "flagged": false,
+      "ms": 6004.792255000211,
+      "skipped": [],
+      "status": "ok"
+     },
+     "ratio": 17.70922402729438,
+     "result": "true",
+     "test": "ge 5",
+     "unit": "Q08"
+    },
+    {
+     "den": {
+      "cell": "duckdb/L2/s100/Q09",
+      "flagged": false,
+      "ms": 1954.9982249736786,
+      "skipped": [],
+      "status": "ok"
+     },
+     "num": {
+      "cell": "postgres/L2/s100/Q09",
+      "flagged": false,
+      "ms": 11289.170550997369,
+      "skipped": [],
+      "status": "ok"
+     },
+     "ratio": 5.774517033717185,
+     "result": "true",
+     "test": "ge 5",
+     "unit": "Q09"
+    },
+    {
+     "den": {
+      "cell": "duckdb/L2/s100/Q10",
+      "flagged": false,
+      "ms": 90.79917694907635,
+      "skipped": [],
+      "status": "ok"
+     },
+     "num": {
+      "cell": "postgres/L2/s100/Q10",
+      "flagged": false,
+      "ms": 4244.753450970165,
+      "skipped": [],
+      "status": "ok"
+     },
+     "ratio": 46.74880977556421,
+     "result": "true",
+     "test": "ge 5",
+     "unit": "Q10"
+    },
+    {
+     "den": {
+      "cell": "duckdb/L2/s100/Q13",
+      "flagged": false,
+      "ms": 4585.092281980906,
+      "skipped": [],
+      "status": "ok"
+     },
+     "num": {
+      "cell": "postgres/L2/s100/Q13",
+      "flagged": false,
+      "ms": 28434.307038027328,
+      "skipped": [],
+      "status": "ok"
+     },
+     "ratio": 6.201468866782067,
+     "result": "true",
+     "test": "ge 5",
+     "unit": "Q13"
+    },
+    {
+     "den": {
+      "cell": "duckdb/L2/s100/Q14",
+      "flagged": false,
+      "ms": 897.476488025859,
+      "skipped": [],
+      "status": "ok"
+     },
+     "num": {
+      "cell": "sqlite/L2/s100/Q14",
+      "flagged": false,
+      "ms": 9997.261204000097,
+      "skipped": [],
+      "status": "ok"
+     },
+     "ratio": 11.139301516400334,
+     "result": "true",
+     "test": "ge 5",
+     "unit": "Q14"
+    }
+   ],
+   "verdict": "holds"
+  },
+  "P2": {
+   "denominator": 2,
+   "n_false": 0,
+   "n_true": 2,
+   "n_undetermined": 0,
+   "n_units": 2,
+   "need": "1/1",
+   "units": [
+    {
+     "den": {
+      "cell": "sqlite/L2/s100/Q01",
+      "flagged": false,
+      "ms": 0.45193202095106244,
+      "skipped": [],
+      "status": "ok"
+     },
+     "num": {
+      "cell": "sqlite/L2/s100/Q01",
+      "flagged": false,
+      "ms": 0.45193202095106244,
+      "skipped": [],
+      "status": "ok"
+     },
+     "ratio": 1.0,
+     "result": "true",
+     "test": "le 2",
+     "unit": "Q01"
+    },
+    {
+     "den": {
+      "cell": "sqlite/L2/s100/Q02",
+      "flagged": false,
+      "ms": 2.6517860242165625,
+      "skipped": [],
+      "status": "ok"
+     },
+     "num": {
+      "cell": "sqlite/L2/s100/Q02",
+      "flagged": false,
+      "ms": 2.6517860242165625,
+      "skipped": [],
+      "status": "ok"
+     },
+     "ratio": 1.0,
+     "result": "true",
+     "test": "le 2",
+     "unit": "Q02"
+    }
+   ],
+   "verdict": "holds"
+  },
+  "P3": {
+   "col_engines_l1_within_2x": {
+    "denominator": 38,
+    "n_false": 25,
+    "n_true": 12,
+    "n_undetermined": 1,
+    "n_units": 38,
+    "need": "1/2",
+    "units": [
+     {
+      "den": {
+       "cell": "duckdb/L2/s100/Q01",
+       "flagged": false,
+       "ms": 9.983993018977344,
+       "status": "ok"
+      },
+      "engine": "duckdb",
+      "num": {
+       "cell": "duckdb/L1/s100/Q01",
+       "flagged": false,
+       "ms": 26.292314985767007,
+       "status": "ok"
+      },
+      "ratio": 2.6334468519550422,
+      "result": "false",
+      "test": "le 2",
+      "unit": "duckdb/Q01"
+     },
+     {
+      "den": {
+       "cell": "duckdb/L2/s100/Q02",
+       "flagged": false,
+       "ms": 60.170724987983704,
+       "status": "ok"
+      },
+      "engine": "duckdb",
+      "num": {
+       "cell": "duckdb/L1/s100/Q02",
+       "flagged": false,
+       "ms": 2862.767795973923,
+       "status": "ok"
+      },
+      "ratio": 47.577419028034434,
+      "result": "false",
+      "test": "le 2",
+      "unit": "duckdb/Q02"
+     },
+     {
+      "den": {
+       "cell": "duckdb/L2/s100/Q03",
+       "flagged": false,
+       "ms": 3.901442978531122,
+       "status": "ok"
+      },
+      "engine": "duckdb",
+      "num": {
+       "cell": "duckdb/L1/s100/Q03",
+       "flagged": false,
+       "ms": 3.9562740130349994,
+       "status": "ok"
+      },
+      "ratio": 1.0140540396990554,
+      "result": "true",
+      "test": "le 2",
+      "unit": "duckdb/Q03"
+     },
+     {
+      "den": {
+       "cell": "duckdb/L2/s100/Q04",
+       "flagged": false,
+       "ms": 8.176372037269175,
+       "status": "ok"
+      },
+      "engine": "duckdb",
+      "num": {
+       "cell": "duckdb/L1/s100/Q04",
+       "flagged": false,
+       "ms": 10.062124987598509,
+       "status": "ok"
+      },
+      "ratio": 1.2306344356315708,
+      "result": "true",
+      "test": "le 2",
+      "unit": "duckdb/Q04"
+     },
+     {
+      "den": {
+       "cell": "duckdb/L2/s100/Q05",
+       "flagged": false,
+       "ms": 178.9253919851035,
+       "status": "ok"
+      },
+      "engine": "duckdb",
+      "num": {
+       "cell": "duckdb/L1/s100/Q05",
+       "flagged": false,
+       "ms": 8829.649763007183,
+       "status": "ok"
+      },
+      "ratio": 49.34822087041899,
+      "result": "false",
+      "test": "le 2",
+      "unit": "duckdb/Q05"
+     },
+     {
+      "den": {
+       "cell": "duckdb/L2/s100/Q06",
+       "flagged": false,
+       "ms": 148.03916699020192,
+       "status": "ok"
+      },
+      "engine": "duckdb",
+      "num": {
+       "cell": "duckdb/L1/s100/Q06",
+       "flagged": false,
+       "ms": 5030.595940013882,
+       "status": "ok"
+      },
+      "ratio": 33.98152017666268,
+      "result": "false",
+      "test": "le 2",
+      "unit": "duckdb/Q06"
+     },
+     {
+      "den": {
+       "cell": "duckdb/L2/s100/Q07",
+       "flagged": false,
+       "ms": 13.478152977768332,
+       "status": "ok"
+      },
+      "engine": "duckdb",
+      "num": {
+       "cell": "duckdb/L1/s100/Q07",
+       "flagged": false,
+       "ms": 11.359197029378265,
+       "status": "ok"
+      },
+      "ratio": 0.8427858808335832,
+      "result": "true",
+      "test": "le 2",
+      "unit": "duckdb/Q07"
+     },
+     {
+      "den": {
+       "cell": "duckdb/L2/s100/Q08",
+       "flagged": false,
+       "ms": 339.07709596678615,
+       "status": "ok"
+      },
+      "engine": "duckdb",
+      "num": {
+       "cell": "duckdb/L1/s100/Q08",
+       "flagged": false,
+       "ms": 4213.271979009733,
+       "status": "ok"
+      },
+      "ratio": 12.425705036185747,
+      "result": "false",
+      "test": "le 2",
+      "unit": "duckdb/Q08"
+     },
+     {
+      "den": {
+       "cell": "duckdb/L2/s100/Q09",
+       "flagged": false,
+       "ms": 1954.9982249736786,
+       "status": "ok"
+      },
+      "engine": "duckdb",
+      "num": {
+       "cell": "duckdb/L1/s100/Q09",
+       "flagged": false,
+       "ms": 6550.606784992851,
+       "status": "ok"
+      },
+      "ratio": 3.350697049907064,
+      "result": "false",
+      "test": "le 2",
+      "unit": "duckdb/Q09"
+     },
+     {
+      "den": {
+       "cell": "duckdb/L2/s100/Q10",
+       "flagged": false,
+       "ms": 90.79917694907635,
+       "status": "ok"
+      },
+      "engine": "duckdb",
+      "num": {
+       "cell": "duckdb/L1/s100/Q10",
+       "flagged": false,
+       "ms": 3413.772967993282,
+       "status": "ok"
+      },
+      "ratio": 37.59695938552236,
+      "result": "false",
+      "test": "le 2",
+      "unit": "duckdb/Q10"
+     },
+     {
+      "den": {
+       "cell": "duckdb/L2/s100/Q11",
+       "flagged": false,
+       "ms": 785.4845109977759,
+       "status": "ok"
+      },
+      "engine": "duckdb",
+      "num": {
+       "cell": "duckdb/L1/s100/Q11",
+       "flagged": false,
+       "ms": 4259.181360015646,
+       "status": "ok"
+      },
+      "ratio": 5.4223619948983375,
+      "result": "false",
+      "test": "le 2",
+      "unit": "duckdb/Q11"
+     },
+     {
+      "den": {
+       "cell": "duckdb/L2/s100/Q12",
+       "flagged": false,
+       "ms": 2330.445643980056,
+       "status": "ok"
+      },
+      "engine": "duckdb",
+      "num": {
+       "cell": "duckdb/L1/s100/Q12",
+       "flagged": false,
+       "ms": 16026.130626967642,
+       "status": "ok"
+      },
+      "ratio": 6.87685236013374,
+      "result": "false",
+      "test": "le 2",
+      "unit": "duckdb/Q12"
+     },
+     {
+      "den": {
+       "cell": "duckdb/L2/s100/Q13",
+       "flagged": false,
+       "ms": 4585.092281980906,
+       "status": "ok"
+      },
+      "engine": "duckdb",
+      "num": {
+       "cell": "duckdb/L1/s100/Q13",
+       "flagged": false,
+       "ms": 16443.807795003522,
+       "status": "ok"
+      },
+      "ratio": 3.5863635416077764,
+      "result": "false",
+      "test": "le 2",
+      "unit": "duckdb/Q13"
+     },
+     {
+      "den": {
+       "cell": "duckdb/L2/s100/Q14",
+       "flagged": false,
+       "ms": 897.476488025859,
+       "status": "ok"
+      },
+      "engine": "duckdb",
+      "num": {
+       "cell": "duckdb/L1/s100/Q14",
+       "flagged": false,
+       "ms": 3323.3285840251483,
+       "status": "ok"
+      },
+      "ratio": 3.702970081517493,
+      "result": "false",
+      "test": "le 2",
+      "unit": "duckdb/Q14"
+     },
+     {
+      "den": {
+       "cell": "duckdb/L2/s100/Q15",
+       "flagged": false,
+       "ms": 494.51639904873446,
+       "status": "ok"
+      },
+      "engine": "duckdb",
+      "num": {
+       "cell": "duckdb/L1/s100/Q15",
+       "flagged": false,
+       "ms": 2764.979490020778,
+       "status": "ok"
+      },
+      "ratio": 5.591279673110073,
+      "result": "false",
+      "test": "le 2",
+      "unit": "duckdb/Q15"
+     },
+     {
+      "den": {
+       "cell": "duckdb/L2/s100/Q16",
+       "flagged": false,
+       "ms": 27.32634701533243,
+       "status": "ok"
+      },
+      "engine": "duckdb",
+      "num": {
+       "cell": "duckdb/L1/s100/Q16",
+       "flagged": false,
+       "ms": 45.61332397861406,
+       "status": "ok"
+      },
+      "ratio": 1.6692067898069605,
+      "result": "true",
+      "test": "le 2",
+      "unit": "duckdb/Q16"
+     },
+     {
+      "den": {
+       "cell": "duckdb/L2/s100/Q17",
+       "flagged": false,
+       "ms": 35.235724004451185,
+       "status": "ok"
+      },
+      "engine": "duckdb",
+      "num": {
+       "cell": "duckdb/L1/s100/Q17",
+       "flagged": false,
+       "ms": 72.54525000462309,
+       "status": "ok"
+      },
+      "ratio": 2.058855098179868,
+      "result": "false",
+      "test": "le 2",
+      "unit": "duckdb/Q17"
+     },
+     {
+      "den": {
+       "cell": "duckdb/L2/s100/Q18",
+       "flagged": false,
+       "ms": 153.9434909936972,
+       "status": "ok"
+      },
+      "engine": "duckdb",
+      "num": {
+       "cell": "duckdb/L1/s100/Q18",
+       "flagged": false,
+       "ms": 3308.5816230159253,
+       "status": "ok"
+      },
+      "ratio": 21.492182629218057,
+      "result": "false",
+      "test": "le 2",
+      "unit": "duckdb/Q18"
+     },
+     {
+      "den": {
+       "cell": "duckdb/L2/s100/Q19",
+       "flagged": false,
+       "ms": 1242.1789090149105,
+       "status": "ok"
+      },
+      "engine": "duckdb",
+      "num": {
+       "cell": "duckdb/L1/s100/Q19",
+       "flagged": false,
+       "ms": 10248.232911981177,
+       "status": "ok"
+      },
+      "ratio": 8.250206824158985,
+      "result": "false",
+      "test": "le 2",
+      "unit": "duckdb/Q19"
+     },
+     {
+      "den": {
+       "cell": "clickhouse/L2/s100/Q01",
+       "flagged": false,
+       "ms": 8.352243981789798,
+       "status": "ok"
+      },
+      "engine": "clickhouse",
+      "num": {
+       "cell": "clickhouse/L1/s100/Q01",
+       "flagged": false,
+       "ms": 11.465790041256696,
+       "status": "ok"
+      },
+      "ratio": 1.3727795866901507,
+      "result": "true",
+      "test": "le 2",
+      "unit": "clickhouse/Q01"
+     },
+     {
+      "den": {
+       "cell": "clickhouse/L2/s100/Q02",
+       "flagged": false,
+       "ms": 10.80985099542886,
+       "status": "ok"
+      },
+      "engine": "clickhouse",
+      "num": {
+       "cell": "clickhouse/L1/s100/Q02",
+       "flagged": false,
+       "ms": 71.39212999027222,
+       "status": "ok"
+      },
+      "ratio": 6.60435837834043,
+      "result": "false",
+      "test": "le 2",
+      "unit": "clickhouse/Q02"
+     },
+     {
+      "den": {
+       "cell": "clickhouse/L2/s100/Q03",
+       "flagged": false,
+       "ms": 14.73084301687777,
+       "status": "ok"
+      },
+      "engine": "clickhouse",
+      "num": {
+       "cell": "clickhouse/L1/s100/Q03",
+       "flagged": false,
+       "ms": 14.42335604224354,
+       "status": "ok"
+      },
+      "ratio": 0.9791263151550845,
+      "result": "true",
+      "test": "le 2",
+      "unit": "clickhouse/Q03"
+     },
+     {
+      "den": {
+       "cell": "clickhouse/L2/s100/Q04",
+       "flagged": false,
+       "ms": 19.555534003302455,
+       "status": "ok"
+      },
+      "engine": "clickhouse",
+      "num": {
+       "cell": "clickhouse/L1/s100/Q04",
+       "flagged": false,
+       "ms": 25.2371079986915,
+       "status": "ok"
+      },
+      "ratio": 1.2905353540552544,
+      "result": "true",
+      "test": "le 2",
+      "unit": "clickhouse/Q04"
+     },
+     {
+      "den": {
+       "cell": "clickhouse/L2/s100/Q05",
+       "flagged": false,
+       "ms": 228.87005703523755,
+       "status": "ok"
+      },
+      "engine": "clickhouse",
+      "num": {
+       "cell": "clickhouse/L1/s100/Q05",
+       "flagged": false,
+       "ms": 4576.478123024572,
+       "status": "ok"
+      },
+      "ratio": 19.995967066674705,
+      "result": "false",
+      "test": "le 2",
+      "unit": "clickhouse/Q05"
+     },
+     {
+      "den": {
+       "cell": "clickhouse/L2/s100/Q06",
+       "flagged": false,
+       "ms": 214.36367998830974,
+       "status": "ok"
+      },
+      "engine": "clickhouse",
+      "num": {
+       "cell": "clickhouse/L1/s100/Q06",
+       "flagged": false,
+       "ms": 4459.824200021103,
+       "status": "ok"
+      },
+      "ratio": 20.80494326400964,
+      "result": "false",
+      "test": "le 2",
+      "unit": "clickhouse/Q06"
+     },
+     {
+      "den": {
+       "cell": "clickhouse/L2/s100/Q07",
+       "flagged": false,
+       "ms": 10.888938966672868,
+       "status": "ok"
+      },
+      "engine": "clickhouse",
+      "num": {
+       "cell": "clickhouse/L1/s100/Q07",
+       "flagged": false,
+       "ms": 10.8938769553788,
+       "status": "ok"
+      },
+      "ratio": 1.0004534866731318,
+      "result": "true",
+      "test": "le 2",
+      "unit": "clickhouse/Q07"
+     },
+     {
+      "den": {
+       "cell": "clickhouse/L2/s100/Q08",
+       "flagged": false,
+       "ms": 345.525159034878,
+       "status": "ok"
+      },
+      "engine": "clickhouse",
+      "num": {
+       "cell": "clickhouse/L1/s100/Q08",
+       "flagged": false,
+       "ms": 5661.828142998274,
+       "status": "ok"
+      },
+      "ratio": 16.38615306281288,
+      "result": "false",
+      "test": "le 2",
+      "unit": "clickhouse/Q08"
+     },
+     {
+      "den": {
+       "cell": "clickhouse/L2/s100/Q09",
+       "flagged": false,
+       "ms": 3247.217597963754,
+       "status": "ok"
+      },
+      "engine": "clickhouse",
+      "num": {
+       "cell": "clickhouse/L1/s100/Q09",
+       "flagged": false,
+       "ms": 6541.657463007141,
+       "status": "ok"
+      },
+      "ratio": 2.0145423784070537,
+      "result": "false",
+      "test": "le 2",
+      "unit": "clickhouse/Q09"
+     },
+     {
+      "den": {
+       "cell": "clickhouse/L2/s100/Q10",
+       "flagged": false,
+       "ms": 293.7358550261706,
+       "status": "ok"
+      },
+      "engine": "clickhouse",
+      "num": {
+       "cell": "clickhouse/L1/s100/Q10",
+       "flagged": false,
+       "ms": 5575.18095796695,
+       "status": "ok"
+      },
+      "ratio": 18.98025338946185,
+      "result": "false",
+      "test": "le 2",
+      "unit": "clickhouse/Q10"
+     },
+     {
+      "den": {
+       "cell": "clickhouse/L2/s100/Q11",
+       "flagged": false,
+       "ms": 2877.990994020365,
+       "status": "ok"
+      },
+      "engine": "clickhouse",
+      "num": {
+       "cell": "clickhouse/L1/s100/Q11",
+       "flagged": false,
+       "ms": 6182.5781160150655,
+       "status": "ok"
+      },
+      "ratio": 2.1482270545184745,
+      "result": "false",
+      "test": "le 2",
+      "unit": "clickhouse/Q11"
+     },
+     {
+      "den": {
+       "cell": "clickhouse/L2/s100/Q12",
+       "flagged": false,
+       "ms": 4724.887612042949,
+       "status": "ok"
+      },
+      "engine": "clickhouse",
+      "num": {
+       "cell": "clickhouse/L1/s100/Q12",
+       "flagged": false,
+       "ms": 7289.606755017303,
+       "status": "ok"
+      },
+      "ratio": 1.5428106134074626,
+      "result": "true",
+      "test": "le 2",
+      "unit": "clickhouse/Q12"
+     },
+     {
+      "den": {
+       "cell": "clickhouse/L2/s100/Q13",
+       "flagged": false,
+       "ms": 5261.948250001296,
+       "status": "ok"
+      },
+      "engine": "clickhouse",
+      "num": {
+       "cell": "clickhouse/L1/s100/Q13",
+       "flagged": false,
+       "ms": 10105.059665977024,
+       "status": "ok"
+      },
+      "ratio": 1.9204027074904308,
+      "result": "true",
+      "test": "le 2",
+      "unit": "clickhouse/Q13"
+     },
+     {
+      "den": {
+       "cell": "clickhouse/L2/s100/Q14",
+       "flagged": false,
+       "ms": 1921.4627900510095,
+       "status": "ok"
+      },
+      "engine": "clickhouse",
+      "num": {
+       "cell": "clickhouse/L1/s100/Q14",
+       "flagged": false,
+       "ms": 4962.878689984791,
+       "status": "ok"
+      },
+      "ratio": 2.5828648442643223,
+      "result": "false",
+      "test": "le 2",
+      "unit": "clickhouse/Q14"
+     },
+     {
+      "den": {
+       "cell": "clickhouse/L2/s100/Q15",
+       "flagged": false,
+       "ms": 18.42430798569694,
+       "status": "ok"
+      },
+      "engine": "clickhouse",
+      "num": {
+       "cell": "clickhouse/L1/s100/Q15",
+       "flagged": false,
+       "ms": 5787.348034966271,
+       "status": "ok"
+      },
+      "ratio": 314.11481177252756,
+      "result": "false",
+      "test": "le 2",
+      "unit": "clickhouse/Q15"
+     },
+     {
+      "den": {
+       "cell": "clickhouse/L2/s100/Q16",
+       "flagged": false,
+       "ms": 31.335506995674223,
+       "status": "ok"
+      },
+      "engine": "clickhouse",
+      "num": {
+       "cell": "clickhouse/L1/s100/Q16",
+       "flagged": false,
+       "ms": 30.561793013475835,
+       "status": "ok"
+      },
+      "ratio": 0.9753087134570634,
+      "result": "true",
+      "test": "le 2",
+      "unit": "clickhouse/Q16"
+     },
+     {
+      "den": {
+       "cell": "clickhouse/L2/s100/Q17",
+       "flagged": false,
+       "ms": 91.94132999982685,
+       "status": "ok"
+      },
+      "engine": "clickhouse",
+      "num": {
+       "cell": "clickhouse/L1/s100/Q17",
+       "flagged": false,
+       "ms": 43.14298101235181,
+       "status": "ok"
+      },
+      "ratio": 0.46924469128772733,
+      "result": "true",
+      "test": "le 2",
+      "unit": "clickhouse/Q17"
+     },
+     {
+      "den": {
+       "cell": "clickhouse/L2/s100/Q18",
+       "flagged": false,
+       "ms": 821.0188939701766,
+       "status": "ok"
+      },
+      "engine": "clickhouse",
+      "num": {
+       "cell": "clickhouse/L1/s100/Q18",
+       "flagged": false,
+       "ms": 17630.133497994393,
+       "status": "ok"
+      },
+      "ratio": 21.473480851020227,
+      "result": "false",
+      "test": "le 2",
+      "unit": "clickhouse/Q18"
+     },
+     {
+      "den": {
+       "cell": "clickhouse/L2/s100/Q19",
+       "flagged": false,
+       "ms": 931.4580810023472,
+       "status": "ok"
+      },
+      "engine": "clickhouse",
+      "num": null,
+      "ratio": null,
+      "result": "undetermined",
+      "test": "le 2",
+      "unit": "clickhouse/Q19"
+     }
+    ],
+    "verdict": "fails"
+   },
+   "row_engines_l1_10x_slower": {
+    "denominator": 38,
+    "n_false": 37,
+    "n_true": 1,
+    "n_undetermined": 0,
+    "n_units": 38,
+    "need": "1/2",
+    "units": [
+     {
+      "den": {
+       "cell": "postgres/L2/s100/Q01",
+       "flagged": false,
+       "ms": 1.4733680291101336,
+       "status": "ok"
+      },
+      "engine": "postgres",
+      "num": {
+       "cell": "postgres/L1/s100/Q01",
+       "flagged": false,
+       "ms": 7.238766003865749,
+       "status": "ok"
+      },
+      "ratio": 4.91307389657269,
+      "result": "false",
+      "test": "ge 10",
+      "unit": "postgres/Q01"
+     },
+     {
+      "den": {
+       "cell": "postgres/L2/s100/Q02",
+       "flagged": false,
+       "ms": 9.215130005031824,
+       "status": "ok"
+      },
+      "engine": "postgres",
+      "num": {
+       "cell": "postgres/L1/s100/Q02",
+       "flagged": false,
+       "ms": 24.910159001592547,
+       "status": "ok"
+      },
+      "ratio": 2.703180420459681,
+      "result": "false",
+      "test": "ge 10",
+      "unit": "postgres/Q02"
+     },
+     {
+      "den": {
+       "cell": "postgres/L2/s100/Q03",
+       "flagged": false,
+       "ms": 19.788253994192928,
+       "status": "ok"
+      },
+      "engine": "postgres",
+      "num": {
+       "cell": "postgres/L1/s100/Q03",
+       "flagged": false,
+       "ms": 20.010641950648278,
+       "status": "ok"
+      },
+      "ratio": 1.0112383819472204,
+      "result": "false",
+      "test": "ge 10",
+      "unit": "postgres/Q03"
+     },
+     {
+      "den": {
+       "cell": "postgres/L2/s100/Q04",
+       "flagged": false,
+       "ms": 26.969539001584053,
+       "status": "ok"
+      },
+      "engine": "postgres",
+      "num": {
+       "cell": "postgres/L1/s100/Q04",
+       "flagged": false,
+       "ms": 28.41746201738715,
+       "status": "ok"
+      },
+      "ratio": 1.0536873476301563,
+      "result": "false",
+      "test": "ge 10",
+      "unit": "postgres/Q04"
+     },
+     {
+      "den": {
+       "cell": "postgres/L2/s100/Q05",
+       "flagged": false,
+       "ms": 28809.99472597614,
+       "status": "ok"
+      },
+      "engine": "postgres",
+      "num": {
+       "cell": "postgres/L1/s100/Q05",
+       "flagged": false,
+       "ms": 64275.06442100275,
+       "status": "ok"
+      },
+      "ratio": 2.2309988263569522,
+      "result": "false",
+      "test": "ge 10",
+      "unit": "postgres/Q05"
+     },
+     {
+      "den": {
+       "cell": "postgres/L2/s100/Q06",
+       "flagged": false,
+       "ms": 7674.977521994151,
+       "status": "ok"
+      },
+      "engine": "postgres",
+      "num": {
+       "cell": "postgres/L1/s100/Q06",
+       "flagged": false,
+       "ms": 17797.63779102359,
+       "status": "ok"
+      },
+      "ratio": 2.318917252854614,
+      "result": "false",
+      "test": "ge 10",
+      "unit": "postgres/Q06"
+     },
+     {
+      "den": {
+       "cell": "postgres/L2/s100/Q07",
+       "flagged": false,
+       "ms": 37.203098996542394,
+       "status": "ok"
+      },
+      "engine": "postgres",
+      "num": {
+       "cell": "postgres/L1/s100/Q07",
+       "flagged": false,
+       "ms": 34.57283298484981,
+       "status": "ok"
+      },
+      "ratio": 0.9292998141919028,
+      "result": "false",
+      "test": "ge 10",
+      "unit": "postgres/Q07"
+     },
+     {
+      "den": {
+       "cell": "postgres/L2/s100/Q08",
+       "flagged": false,
+       "ms": 6004.792255000211,
+       "status": "ok"
+      },
+      "engine": "postgres",
+      "num": {
+       "cell": "postgres/L1/s100/Q08",
+       "flagged": false,
+       "ms": 22703.66462902166,
+       "status": "ok"
+      },
+      "ratio": 3.780924245983071,
+      "result": "false",
+      "test": "ge 10",
+      "unit": "postgres/Q08"
+     },
+     {
+      "den": {
+       "cell": "postgres/L2/s100/Q09",
+       "flagged": false,
+       "ms": 11289.170550997369,
+       "status": "ok"
+      },
+      "engine": "postgres",
+      "num": {
+       "cell": "postgres/L1/s100/Q09",
+       "flagged": false,
+       "ms": 27192.795692011714,
+       "status": "ok"
+      },
+      "ratio": 2.4087505427588125,
+      "result": "false",
+      "test": "ge 10",
+      "unit": "postgres/Q09"
+     },
+     {
+      "den": {
+       "cell": "postgres/L2/s100/Q10",
+       "flagged": false,
+       "ms": 4244.753450970165,
+       "status": "ok"
+      },
+      "engine": "postgres",
+      "num": {
+       "cell": "postgres/L1/s100/Q10",
+       "flagged": false,
+       "ms": 21793.627078994177,
+       "status": "ok"
+      },
+      "ratio": 5.134250394216207,
+      "result": "false",
+      "test": "ge 10",
+      "unit": "postgres/Q10"
+     },
+     {
+      "den": {
+       "cell": "postgres/L2/s100/Q11",
+       "flagged": false,
+       "ms": 8001.23756902758,
+       "status": "ok"
+      },
+      "engine": "postgres",
+      "num": {
+       "cell": "postgres/L1/s100/Q11",
+       "flagged": false,
+       "ms": 13934.774292982183,
+       "status": "ok"
+      },
+      "ratio": 1.7415773713460339,
+      "result": "false",
+      "test": "ge 10",
+      "unit": "postgres/Q11"
+     },
+     {
+      "den": {
+       "cell": "postgres/L2/s100/Q12",
+       "flagged": false,
+       "ms": 17221.429332974367,
+       "status": "ok"
+      },
+      "engine": "postgres",
+      "num": {
+       "cell": "postgres/L1/s100/Q12",
+       "flagged": false,
+       "ms": 23140.770080965012,
+       "status": "ok"
+      },
+      "ratio": 1.3437194807434893,
+      "result": "false",
+      "test": "ge 10",
+      "unit": "postgres/Q12"
+     },
+     {
+      "den": {
+       "cell": "postgres/L2/s100/Q13",
+       "flagged": false,
+       "ms": 28434.307038027328,
+       "status": "ok"
+      },
+      "engine": "postgres",
+      "num": {
+       "cell": "postgres/L1/s100/Q13",
+       "flagged": false,
+       "ms": 58842.178758000955,
+       "status": "ok"
+      },
+      "ratio": 2.069407869842121,
+      "result": "false",
+      "test": "ge 10",
+      "unit": "postgres/Q13"
+     },
+     {
+      "den": {
+       "cell": "postgres/L2/s100/Q14",
+       "flagged": false,
+       "ms": 38313.8760959846,
+       "status": "ok"
+      },
+      "engine": "postgres",
+      "num": {
+       "cell": "postgres/L1/s100/Q14",
+       "flagged": false,
+       "ms": 13705.603629990947,
+       "status": "ok"
+      },
+      "ratio": 0.35771905707622553,
+      "result": "false",
+      "test": "ge 10",
+      "unit": "postgres/Q14"
+     },
+     {
+      "den": {
+       "cell": "postgres/L2/s100/Q15",
+       "flagged": false,
+       "ms": 1240.1407540310174,
+       "status": "ok"
+      },
+      "engine": "postgres",
+      "num": {
+       "cell": "postgres/L1/s100/Q15",
+       "flagged": false,
+       "ms": 11487.835581996478,
+       "status": "ok"
+      },
+      "ratio": 9.26333204086377,
+      "result": "false",
+      "test": "ge 10",
+      "unit": "postgres/Q15"
+     },
+     {
+      "den": {
+       "cell": "postgres/L2/s100/Q16",
+       "flagged": false,
+       "ms": 104.80389901204035,
+       "status": "ok"
+      },
+      "engine": "postgres",
+      "num": {
+       "cell": "postgres/L1/s100/Q16",
+       "flagged": false,
+       "ms": 102.68734599230811,
+       "status": "ok"
+      },
+      "ratio": 0.9798046347541987,
+      "result": "false",
+      "test": "ge 10",
+      "unit": "postgres/Q16"
+     },
+     {
+      "den": {
+       "cell": "postgres/L2/s100/Q17",
+       "flagged": false,
+       "ms": 19.61989200208336,
+       "status": "ok"
+      },
+      "engine": "postgres",
+      "num": {
+       "cell": "postgres/L1/s100/Q17",
+       "flagged": false,
+       "ms": 22.300288022961468,
+       "status": "ok"
+      },
+      "ratio": 1.1366162474591341,
+      "result": "false",
+      "test": "ge 10",
+      "unit": "postgres/Q17"
+     },
+     {
+      "den": {
+       "cell": "postgres/L2/s100/Q18",
+       "flagged": false,
+       "ms": 22118.2804859709,
+       "status": "ok"
+      },
+      "engine": "postgres",
+      "num": {
+       "cell": "postgres/L1/s100/Q18",
+       "flagged": false,
+       "ms": 67131.025664974,
+       "status": "ok"
+      },
+      "ratio": 3.0350924298818627,
+      "result": "false",
+      "test": "ge 10",
+      "unit": "postgres/Q18"
+     },
+     {
+      "den": {
+       "cell": "postgres/L2/s100/Q19",
+       "flagged": false,
+       "ms": 29866.737053962424,
+       "status": "ok"
+      },
+      "engine": "postgres",
+      "num": {
+       "cell": "postgres/L1/s100/Q19",
+       "flagged": false,
+       "ms": 98573.15182202728,
+       "status": "ok"
+      },
+      "ratio": 3.300432572996774,
+      "result": "false",
+      "test": "ge 10",
+      "unit": "postgres/Q19"
+     },
+     {
+      "den": {
+       "cell": "sqlite/L2/s100/Q01",
+       "flagged": false,
+       "ms": 0.45193202095106244,
+       "status": "ok"
+      },
+      "engine": "sqlite",
+      "num": {
+       "cell": "sqlite/L1/s100/Q01",
+       "flagged": false,
+       "ms": 2.21003097249195,
+       "status": "ok"
+      },
+      "ratio": 4.890184518992655,
+      "result": "false",
+      "test": "ge 10",
+      "unit": "sqlite/Q01"
+     },
+     {
+      "den": {
+       "cell": "sqlite/L2/s100/Q02",
+       "flagged": false,
+       "ms": 2.6517860242165625,
+       "status": "ok"
+      },
+      "engine": "sqlite",
+      "num": {
+       "cell": "sqlite/L1/s100/Q02",
+       "flagged": false,
+       "ms": 11.912023008335382,
+       "status": "ok"
+      },
+      "ratio": 4.492075491594252,
+      "result": "false",
+      "test": "ge 10",
+      "unit": "sqlite/Q02"
+     },
+     {
+      "den": {
+       "cell": "sqlite/L2/s100/Q03",
+       "flagged": false,
+       "ms": 15.429531049448997,
+       "status": "ok"
+      },
+      "engine": "sqlite",
+      "num": {
+       "cell": "sqlite/L1/s100/Q03",
+       "flagged": false,
+       "ms": 56.60478596109897,
+       "status": "ok"
+      },
+      "ratio": 3.668600541370334,
+      "result": "false",
+      "test": "ge 10",
+      "unit": "sqlite/Q03"
+     },
+     {
+      "den": {
+       "cell": "sqlite/L2/s100/Q04",
+       "flagged": false,
+       "ms": 51.09110299963504,
+       "status": "ok"
+      },
+      "engine": "sqlite",
+      "num": {
+       "cell": "sqlite/L1/s100/Q04",
+       "flagged": false,
+       "ms": 103.76724501838908,
+       "status": "ok"
+      },
+      "ratio": 2.0310237776454017,
+      "result": "false",
+      "test": "ge 10",
+      "unit": "sqlite/Q04"
+     },
+     {
+      "den": {
+       "cell": "sqlite/L2/s100/Q05",
+       "flagged": false,
+       "ms": 14188.925820984878,
+       "status": "ok"
+      },
+      "engine": "sqlite",
+      "num": {
+       "cell": "sqlite/L1/s100/Q05",
+       "flagged": false,
+       "ms": 157010.69594797445,
+       "status": "ok"
+      },
+      "ratio": 11.065721107355545,
+      "result": "true",
+      "test": "ge 10",
+      "unit": "sqlite/Q05"
+     },
+     {
+      "den": {
+       "cell": "sqlite/L2/s100/Q06",
+       "flagged": false,
+       "ms": 14541.686451004352,
+       "status": "ok"
+      },
+      "engine": "sqlite",
+      "num": {
+       "cell": "sqlite/L1/s100/Q06",
+       "flagged": false,
+       "ms": 74463.0299070268,
+       "status": "ok"
+      },
+      "ratio": 5.1206598462920265,
+      "result": "false",
+      "test": "ge 10",
+      "unit": "sqlite/Q06"
+     },
+     {
+      "den": {
+       "cell": "sqlite/L2/s100/Q07",
+       "flagged": false,
+       "ms": 83.05918500991538,
+       "status": "ok"
+      },
+      "engine": "sqlite",
+      "num": {
+       "cell": "sqlite/L1/s100/Q07",
+       "flagged": false,
+       "ms": 121.14525801734999,
+       "status": "ok"
+      },
+      "ratio": 1.458541376283526,
+      "result": "false",
+      "test": "ge 10",
+      "unit": "sqlite/Q07"
+     },
+     {
+      "den": {
+       "cell": "sqlite/L2/s100/Q08",
+       "flagged": false,
+       "ms": 16713.73121999204,
+       "status": "ok"
+      },
+      "engine": "sqlite",
+      "num": {
+       "cell": "sqlite/L1/s100/Q08",
+       "flagged": false,
+       "ms": 75850.2720160177,
+       "status": "ok"
+      },
+      "ratio": 4.538201016735856,
+      "result": "false",
+      "test": "ge 10",
+      "unit": "sqlite/Q08"
+     },
+     {
+      "den": {
+       "cell": "sqlite/L2/s100/Q09",
+       "flagged": false,
+       "ms": 29457.276535977144,
+       "status": "ok"
+      },
+      "engine": "sqlite",
+      "num": {
+       "cell": "sqlite/L1/s100/Q09",
+       "flagged": false,
+       "ms": 116551.8691809848,
+       "status": "ok"
+      },
+      "ratio": 3.956641037016309,
+      "result": "false",
+      "test": "ge 10",
+      "unit": "sqlite/Q09"
+     },
+     {
+      "den": {
+       "cell": "sqlite/L2/s100/Q10",
+       "flagged": false,
+       "ms": 12449.242066009901,
+       "status": "ok"
+      },
+      "engine": "sqlite",
+      "num": {
+       "cell": "sqlite/L1/s100/Q10",
+       "flagged": false,
+       "ms": 65961.76617394667,
+       "status": "ok"
+      },
+      "ratio": 5.298456389890733,
+      "result": "false",
+      "test": "ge 10",
+      "unit": "sqlite/Q10"
+     },
+     {
+      "den": {
+       "cell": "sqlite/L2/s100/Q11",
+       "flagged": false,
+       "ms": 20664.809971000068,
+       "status": "ok"
+      },
+      "engine": "sqlite",
+      "num": {
+       "cell": "sqlite/L1/s100/Q11",
+       "flagged": false,
+       "ms": 84952.8627829859,
+       "status": "ok"
+      },
+      "ratio": 4.1109917246858005,
+      "result": "false",
+      "test": "ge 10",
+      "unit": "sqlite/Q11"
+     },
+     {
+      "den": {
+       "cell": "sqlite/L2/s100/Q12",
+       "flagged": false,
+       "ms": 31037.543848040514,
+       "status": "ok"
+      },
+      "engine": "sqlite",
+      "num": {
+       "cell": "sqlite/L1/s100/Q12",
+       "flagged": false,
+       "ms": 94086.13771595992,
+       "status": "ok"
+      },
+      "ratio": 3.0313654384704103,
+      "result": "false",
+      "test": "ge 10",
+      "unit": "sqlite/Q12"
+     },
+     {
+      "den": {
+       "cell": "sqlite/L2/s100/Q13",
+       "flagged": false,
+       "ms": 65986.31100502098,
+       "status": "ok"
+      },
+      "engine": "sqlite",
+      "num": {
+       "cell": "sqlite/L1/s100/Q13",
+       "flagged": false,
+       "ms": 213861.23227898497,
+       "status": "ok"
+      },
+      "ratio": 3.240993912551226,
+      "result": "false",
+      "test": "ge 10",
+      "unit": "sqlite/Q13"
+     },
+     {
+      "den": {
+       "cell": "sqlite/L2/s100/Q14",
+       "flagged": false,
+       "ms": 9997.261204000097,
+       "status": "ok"
+      },
+      "engine": "sqlite",
+      "num": {
+       "cell": "sqlite/L1/s100/Q14",
+       "flagged": false,
+       "ms": 58019.010066986084,
+       "status": "ok"
+      },
+      "ratio": 5.803490464345531,
+      "result": "false",
+      "test": "ge 10",
+      "unit": "sqlite/Q14"
+     },
+     {
+      "den": {
+       "cell": "sqlite/L2/s100/Q15",
+       "flagged": false,
+       "ms": 10175.970653013792,
+       "status": "ok"
+      },
+      "engine": "sqlite",
+      "num": {
+       "cell": "sqlite/L1/s100/Q15",
+       "flagged": false,
+       "ms": 72815.89365599211,
+       "status": "ok"
+      },
+      "ratio": 7.1556705634195605,
+      "result": "false",
+      "test": "ge 10",
+      "unit": "sqlite/Q15"
+     },
+     {
+      "den": {
+       "cell": "sqlite/L2/s100/Q16",
+       "flagged": false,
+       "ms": 83.99584499420598,
+       "status": "ok"
+      },
+      "engine": "sqlite",
+      "num": {
+       "cell": "sqlite/L1/s100/Q16",
+       "flagged": false,
+       "ms": 132.88906100206077,
+       "status": "ok"
+      },
+      "ratio": 1.582090888081755,
+      "result": "false",
+      "test": "ge 10",
+      "unit": "sqlite/Q16"
+     },
+     {
+      "den": {
+       "cell": "sqlite/L2/s100/Q17",
+       "flagged": false,
+       "ms": 22.64165598899126,
+       "status": "ok"
+      },
+      "engine": "sqlite",
+      "num": {
+       "cell": "sqlite/L1/s100/Q17",
+       "flagged": false,
+       "ms": 128.18512797821313,
+       "status": "ok"
+      },
+      "ratio": 5.661473173187456,
+      "result": "false",
+      "test": "ge 10",
+      "unit": "sqlite/Q17"
+     },
+     {
+      "den": {
+       "cell": "sqlite/L2/s100/Q18",
+       "flagged": false,
+       "ms": 42817.563086980954,
+       "status": "ok"
+      },
+      "engine": "sqlite",
+      "num": {
+       "cell": "sqlite/L1/s100/Q18",
+       "flagged": false,
+       "ms": 152366.4310320164,
+       "status": "ok"
+      },
+      "ratio": 3.5585031012272794,
+      "result": "false",
+      "test": "ge 10",
+      "unit": "sqlite/Q18"
+     },
+     {
+      "den": {
+       "cell": "sqlite/L2/s100/Q19",
+       "flagged": false,
+       "ms": 44980.66026199376,
+       "status": "ok"
+      },
+      "engine": "sqlite",
+      "num": {
+       "cell": "sqlite/L1/s100/Q19",
+       "flagged": false,
+       "ms": 168845.6518489984,
+       "status": "ok"
+      },
+      "ratio": 3.753738848330421,
+      "result": "false",
+      "test": "ge 10",
+      "unit": "sqlite/Q19"
+     }
+    ],
+    "verdict": "fails"
+   },
+   "verdict": "fails"
+  },
+  "P5": {
+   "denominator": 6,
+   "n_false": 5,
+   "n_true": 1,
+   "n_undetermined": 0,
+   "n_units": 6,
+   "need": "1/1",
+   "units": [
+    {
+     "den": {
+      "cell": "sqlite/L2+fts/s100/Q11",
+      "flagged": false,
+      "ms": 1316.315650998149,
+      "status": "ok"
+     },
+     "num": {
+      "cell": "sqlite/L2/s100/Q11",
+      "flagged": false,
+      "ms": 20664.809971000068,
+      "status": "ok"
+     },
+     "ratio": 15.698977639086907,
+     "result": "true",
+     "test": "ge 10",
+     "unit": "sqlite+fts/Q11"
+    },
+    {
+     "den": {
+      "cell": "sqlite/L2+fts/s100/Q12",
+      "flagged": false,
+      "ms": 10673.703711014241,
+      "status": "ok"
+     },
+     "num": {
+      "cell": "sqlite/L2/s100/Q12",
+      "flagged": false,
+      "ms": 31037.543848040514,
+      "status": "ok"
+     },
+     "ratio": 2.9078513596000177,
+     "result": "false",
+     "test": "ge 10",
+     "unit": "sqlite+fts/Q12"
+    },
+    {
+     "den": {
+      "cell": "postgres/L2+trgm/s100/Q11",
+      "flagged": false,
+      "ms": 1258.0394230317324,
+      "status": "ok"
+     },
+     "num": {
+      "cell": "postgres/L2/s100/Q11",
+      "flagged": false,
+      "ms": 8001.23756902758,
+      "status": "ok"
+     },
+     "ratio": 6.360084924640521,
+     "result": "false",
+     "test": "ge 10",
+     "unit": "postgres+trgm/Q11"
+    },
+    {
+     "den": {
+      "cell": "postgres/L2+trgm/s100/Q12",
+      "flagged": false,
+      "ms": 28219.834322982933,
+      "status": "ok"
+     },
+     "num": {
+      "cell": "postgres/L2/s100/Q12",
+      "flagged": false,
+      "ms": 17221.429332974367,
+      "status": "ok"
+     },
+     "ratio": 0.610259760417828,
+     "result": "false",
+     "test": "ge 10",
+     "unit": "postgres+trgm/Q12"
+    },
+    {
+     "den": {
+      "cell": "clickhouse/L2+skipidx/s100/Q11",
+      "flagged": true,
+      "ms": 4227.364297024906,
+      "status": "ok"
+     },
+     "num": {
+      "cell": "clickhouse/L2/s100/Q11",
+      "flagged": false,
+      "ms": 2877.990994020365,
+      "status": "ok"
+     },
+     "ratio": 0.6808003265878482,
+     "result": "false",
+     "test": "ge 10",
+     "unit": "clickhouse+skipidx/Q11"
+    },
+    {
+     "den": {
+      "cell": "clickhouse/L2+skipidx/s100/Q12",
+      "flagged": true,
+      "ms": 6097.835055901669,
+      "status": "ok"
+     },
+     "num": {
+      "cell": "clickhouse/L2/s100/Q12",
+      "flagged": false,
+      "ms": 4724.887612042949,
+      "status": "ok"
+     },
+     "ratio": 0.7748467396588663,
+     "result": "false",
+     "test": "ge 10",
+     "unit": "clickhouse+skipidx/Q12"
+    }
+   ],
+   "verdict": "fails"
+  },
+  "P6": {
+   "per_engine": {
+    "clickhouse": {
+     "denominator": 8,
+     "n_false": 0,
+     "n_true": 8,
+     "n_undetermined": 0,
+     "n_units": 8,
+     "need": "3/4",
+     "units": [
+      {
+       "den": {
+        "cell": "clickhouse/L2/s010/Q05",
+        "flagged": false,
+        "ms": 63.133955001831055,
+        "status": "ok"
+       },
+       "engine": "clickhouse",
+       "num": {
+        "cell": "clickhouse/L2/s100/Q05",
+        "flagged": false,
+        "ms": 228.87005703523755,
+        "status": "ok"
+       },
+       "ratio": 3.6251500009558995,
+       "result": "true",
+       "test": "le 12",
+       "unit": "clickhouse/Q05"
+      },
+      {
+       "den": {
+        "cell": "clickhouse/L2/s010/Q06",
+        "flagged": false,
+        "ms": 63.29352600732818,
+        "status": "ok"
+       },
+       "engine": "clickhouse",
+       "num": {
+        "cell": "clickhouse/L2/s100/Q06",
+        "flagged": false,
+        "ms": 214.36367998830974,
+        "status": "ok"
+       },
+       "ratio": 3.3868184237909342,
+       "result": "true",
+       "test": "le 12",
+       "unit": "clickhouse/Q06"
+      },
+      {
+       "den": {
+        "cell": "clickhouse/L2/s010/Q07",
+        "flagged": false,
+        "ms": 7.259293983224779,
+        "status": "ok"
+       },
+       "engine": "clickhouse",
+       "num": {
+        "cell": "clickhouse/L2/s100/Q07",
+        "flagged": false,
+        "ms": 10.888938966672868,
+        "status": "ok"
+       },
+       "ratio": 1.499999723366445,
+       "result": "true",
+       "test": "le 12",
+       "unit": "clickhouse/Q07"
+      },
+      {
+       "den": {
+        "cell": "clickhouse/L2/s010/Q08",
+        "flagged": false,
+        "ms": 79.1796279954724,
+        "status": "ok"
+       },
+       "engine": "clickhouse",
+       "num": {
+        "cell": "clickhouse/L2/s100/Q08",
+        "flagged": false,
+        "ms": 345.525159034878,
+        "status": "ok"
+       },
+       "ratio": 4.363813872106543,
+       "result": "true",
+       "test": "le 12",
+       "unit": "clickhouse/Q08"
+      },
+      {
+       "den": {
+        "cell": "clickhouse/L2/s010/Q09",
+        "flagged": false,
+        "ms": 368.09186200844124,
+        "status": "ok"
+       },
+       "engine": "clickhouse",
+       "num": {
+        "cell": "clickhouse/L2/s100/Q09",
+        "flagged": false,
+        "ms": 3247.217597963754,
+        "status": "ok"
+       },
+       "ratio": 8.821758732306034,
+       "result": "true",
+       "test": "le 12",
+       "unit": "clickhouse/Q09"
+      },
+      {
+       "den": {
+        "cell": "clickhouse/L2/s010/Q10",
+        "flagged": false,
+        "ms": 86.12818497931585,
+        "status": "ok"
+       },
+       "engine": "clickhouse",
+       "num": {
+        "cell": "clickhouse/L2/s100/Q10",
+        "flagged": false,
+        "ms": 293.7358550261706,
+        "status": "ok"
+       },
+       "ratio": 3.410449843993727,
+       "result": "true",
+       "test": "le 12",
+       "unit": "clickhouse/Q10"
+      },
+      {
+       "den": {
+        "cell": "clickhouse/L2/s010/Q13",
+        "flagged": false,
+        "ms": 630.1235990249552,
+        "status": "ok"
+       },
+       "engine": "clickhouse",
+       "num": {
+        "cell": "clickhouse/L2/s100/Q13",
+        "flagged": false,
+        "ms": 5261.948250001296,
+        "status": "ok"
+       },
+       "ratio": 8.350660502389633,
+       "result": "true",
+       "test": "le 12",
+       "unit": "clickhouse/Q13"
+      },
+      {
+       "den": {
+        "cell": "clickhouse/L2/s010/Q14",
+        "flagged": false,
+        "ms": 337.72907103411853,
+        "status": "ok"
+       },
+       "engine": "clickhouse",
+       "num": {
+        "cell": "clickhouse/L2/s100/Q14",
+        "flagged": false,
+        "ms": 1921.4627900510095,
+        "status": "ok"
+       },
+       "ratio": 5.689361547016179,
+       "result": "true",
+       "test": "le 12",
+       "unit": "clickhouse/Q14"
+      }
+     ],
+     "verdict": "holds"
+    },
+    "duckdb": {
+     "denominator": 8,
+     "n_false": 0,
+     "n_true": 8,
+     "n_undetermined": 0,
+     "n_units": 8,
+     "need": "3/4",
+     "units": [
+      {
+       "den": {
+        "cell": "duckdb/L2/s010/Q05",
+        "flagged": false,
+        "ms": 56.87140399822965,
+        "status": "ok"
+       },
+       "engine": "duckdb",
+       "num": {
+        "cell": "duckdb/L2/s100/Q05",
+        "flagged": false,
+        "ms": 178.9253919851035,
+        "status": "ok"
+       },
+       "ratio": 3.1461398770931215,
+       "result": "true",
+       "test": "le 12",
+       "unit": "duckdb/Q05"
+      },
+      {
+       "den": {
+        "cell": "duckdb/L2/s010/Q06",
+        "flagged": false,
+        "ms": 52.98453097930178,
+        "status": "ok"
+       },
+       "engine": "duckdb",
+       "num": {
+        "cell": "duckdb/L2/s100/Q06",
+        "flagged": false,
+        "ms": 148.03916699020192,
+        "status": "ok"
+       },
+       "ratio": 2.794007312210292,
+       "result": "true",
+       "test": "le 12",
+       "unit": "duckdb/Q06"
+      },
+      {
+       "den": {
+        "cell": "duckdb/L2/s010/Q07",
+        "flagged": false,
+        "ms": 6.445984006859362,
+        "status": "ok"
+       },
+       "engine": "duckdb",
+       "num": {
+        "cell": "duckdb/L2/s100/Q07",
+        "flagged": false,
+        "ms": 13.478152977768332,
+        "status": "ok"
+       },
+       "ratio": 2.0909380109267772,
+       "result": "true",
+       "test": "le 12",
+       "unit": "duckdb/Q07"
+      },
+      {
+       "den": {
+        "cell": "duckdb/L2/s010/Q08",
+        "flagged": false,
+        "ms": 76.89864200074226,
+        "status": "ok"
+       },
+       "engine": "duckdb",
+       "num": {
+        "cell": "duckdb/L2/s100/Q08",
+        "flagged": false,
+        "ms": 339.07709596678615,
+        "status": "ok"
+       },
+       "ratio": 4.40940291199828,
+       "result": "true",
+       "test": "le 12",
+       "unit": "duckdb/Q08"
+      },
+      {
+       "den": {
+        "cell": "duckdb/L2/s010/Q09",
+        "flagged": false,
+        "ms": 195.64425002317876,
+        "status": "ok"
+       },
+       "engine": "duckdb",
+       "num": {
+        "cell": "duckdb/L2/s100/Q09",
+        "flagged": false,
+        "ms": 1954.9982249736786,
+        "status": "ok"
+       },
+       "ratio": 9.992617849704564,
+       "result": "true",
+       "test": "le 12",
+       "unit": "duckdb/Q09"
+      },
+      {
+       "den": {
+        "cell": "duckdb/L2/s010/Q10",
+        "flagged": false,
+        "ms": 29.354170022998005,
+        "status": "ok"
+       },
+       "engine": "duckdb",
+       "num": {
+        "cell": "duckdb/L2/s100/Q10",
+        "flagged": false,
+        "ms": 90.79917694907635,
+        "status": "ok"
+       },
+       "ratio": 3.0932292372067836,
+       "result": "true",
+       "test": "le 12",
+       "unit": "duckdb/Q10"
+      },
+      {
+       "den": {
+        "cell": "duckdb/L2/s010/Q13",
+        "flagged": false,
+        "ms": 416.28944501280785,
+        "status": "ok"
+       },
+       "engine": "duckdb",
+       "num": {
+        "cell": "duckdb/L2/s100/Q13",
+        "flagged": false,
+        "ms": 4585.092281980906,
+        "status": "ok"
+       },
+       "ratio": 11.014192977772563,
+       "result": "true",
+       "test": "le 12",
+       "unit": "duckdb/Q13"
+      },
+      {
+       "den": {
+        "cell": "duckdb/L2/s010/Q14",
+        "flagged": false,
+        "ms": 101.03568399790674,
+        "status": "ok"
+       },
+       "engine": "duckdb",
+       "num": {
+        "cell": "duckdb/L2/s100/Q14",
+        "flagged": false,
+        "ms": 897.476488025859,
+        "status": "ok"
+       },
+       "ratio": 8.882767478908272,
+       "result": "true",
+       "test": "le 12",
+       "unit": "duckdb/Q14"
+      }
+     ],
+     "verdict": "holds"
+    }
+   },
+   "pooled": {
+    "denominator": 16,
+    "n_false": 0,
+    "n_true": 16,
+    "n_undetermined": 0,
+    "n_units": 16,
+    "need": "3/4",
+    "units": [
+     {
+      "den": {
+       "cell": "duckdb/L2/s010/Q05",
+       "flagged": false,
+       "ms": 56.87140399822965,
+       "status": "ok"
+      },
+      "engine": "duckdb",
+      "num": {
+       "cell": "duckdb/L2/s100/Q05",
+       "flagged": false,
+       "ms": 178.9253919851035,
+       "status": "ok"
+      },
+      "ratio": 3.1461398770931215,
+      "result": "true",
+      "test": "le 12",
+      "unit": "duckdb/Q05"
+     },
+     {
+      "den": {
+       "cell": "duckdb/L2/s010/Q06",
+       "flagged": false,
+       "ms": 52.98453097930178,
+       "status": "ok"
+      },
+      "engine": "duckdb",
+      "num": {
+       "cell": "duckdb/L2/s100/Q06",
+       "flagged": false,
+       "ms": 148.03916699020192,
+       "status": "ok"
+      },
+      "ratio": 2.794007312210292,
+      "result": "true",
+      "test": "le 12",
+      "unit": "duckdb/Q06"
+     },
+     {
+      "den": {
+       "cell": "duckdb/L2/s010/Q07",
+       "flagged": false,
+       "ms": 6.445984006859362,
+       "status": "ok"
+      },
+      "engine": "duckdb",
+      "num": {
+       "cell": "duckdb/L2/s100/Q07",
+       "flagged": false,
+       "ms": 13.478152977768332,
+       "status": "ok"
+      },
+      "ratio": 2.0909380109267772,
+      "result": "true",
+      "test": "le 12",
+      "unit": "duckdb/Q07"
+     },
+     {
+      "den": {
+       "cell": "duckdb/L2/s010/Q08",
+       "flagged": false,
+       "ms": 76.89864200074226,
+       "status": "ok"
+      },
+      "engine": "duckdb",
+      "num": {
+       "cell": "duckdb/L2/s100/Q08",
+       "flagged": false,
+       "ms": 339.07709596678615,
+       "status": "ok"
+      },
+      "ratio": 4.40940291199828,
+      "result": "true",
+      "test": "le 12",
+      "unit": "duckdb/Q08"
+     },
+     {
+      "den": {
+       "cell": "duckdb/L2/s010/Q09",
+       "flagged": false,
+       "ms": 195.64425002317876,
+       "status": "ok"
+      },
+      "engine": "duckdb",
+      "num": {
+       "cell": "duckdb/L2/s100/Q09",
+       "flagged": false,
+       "ms": 1954.9982249736786,
+       "status": "ok"
+      },
+      "ratio": 9.992617849704564,
+      "result": "true",
+      "test": "le 12",
+      "unit": "duckdb/Q09"
+     },
+     {
+      "den": {
+       "cell": "duckdb/L2/s010/Q10",
+       "flagged": false,
+       "ms": 29.354170022998005,
+       "status": "ok"
+      },
+      "engine": "duckdb",
+      "num": {
+       "cell": "duckdb/L2/s100/Q10",
+       "flagged": false,
+       "ms": 90.79917694907635,
+       "status": "ok"
+      },
+      "ratio": 3.0932292372067836,
+      "result": "true",
+      "test": "le 12",
+      "unit": "duckdb/Q10"
+     },
+     {
+      "den": {
+       "cell": "duckdb/L2/s010/Q13",
+       "flagged": false,
+       "ms": 416.28944501280785,
+       "status": "ok"
+      },
+      "engine": "duckdb",
+      "num": {
+       "cell": "duckdb/L2/s100/Q13",
+       "flagged": false,
+       "ms": 4585.092281980906,
+       "status": "ok"
+      },
+      "ratio": 11.014192977772563,
+      "result": "true",
+      "test": "le 12",
+      "unit": "duckdb/Q13"
+     },
+     {
+      "den": {
+       "cell": "duckdb/L2/s010/Q14",
+       "flagged": false,
+       "ms": 101.03568399790674,
+       "status": "ok"
+      },
+      "engine": "duckdb",
+      "num": {
+       "cell": "duckdb/L2/s100/Q14",
+       "flagged": false,
+       "ms": 897.476488025859,
+       "status": "ok"
+      },
+      "ratio": 8.882767478908272,
+      "result": "true",
+      "test": "le 12",
+      "unit": "duckdb/Q14"
+     },
+     {
+      "den": {
+       "cell": "clickhouse/L2/s010/Q05",
+       "flagged": false,
+       "ms": 63.133955001831055,
+       "status": "ok"
+      },
+      "engine": "clickhouse",
+      "num": {
+       "cell": "clickhouse/L2/s100/Q05",
+       "flagged": false,
+       "ms": 228.87005703523755,
+       "status": "ok"
+      },
+      "ratio": 3.6251500009558995,
+      "result": "true",
+      "test": "le 12",
+      "unit": "clickhouse/Q05"
+     },
+     {
+      "den": {
+       "cell": "clickhouse/L2/s010/Q06",
+       "flagged": false,
+       "ms": 63.29352600732818,
+       "status": "ok"
+      },
+      "engine": "clickhouse",
+      "num": {
+       "cell": "clickhouse/L2/s100/Q06",
+       "flagged": false,
+       "ms": 214.36367998830974,
+       "status": "ok"
+      },
+      "ratio": 3.3868184237909342,
+      "result": "true",
+      "test": "le 12",
+      "unit": "clickhouse/Q06"
+     },
+     {
+      "den": {
+       "cell": "clickhouse/L2/s010/Q07",
+       "flagged": false,
+       "ms": 7.259293983224779,
+       "status": "ok"
+      },
+      "engine": "clickhouse",
+      "num": {
+       "cell": "clickhouse/L2/s100/Q07",
+       "flagged": false,
+       "ms": 10.888938966672868,
+       "status": "ok"
+      },
+      "ratio": 1.499999723366445,
+      "result": "true",
+      "test": "le 12",
+      "unit": "clickhouse/Q07"
+     },
+     {
+      "den": {
+       "cell": "clickhouse/L2/s010/Q08",
+       "flagged": false,
+       "ms": 79.1796279954724,
+       "status": "ok"
+      },
+      "engine": "clickhouse",
+      "num": {
+       "cell": "clickhouse/L2/s100/Q08",
+       "flagged": false,
+       "ms": 345.525159034878,
+       "status": "ok"
+      },
+      "ratio": 4.363813872106543,
+      "result": "true",
+      "test": "le 12",
+      "unit": "clickhouse/Q08"
+     },
+     {
+      "den": {
+       "cell": "clickhouse/L2/s010/Q09",
+       "flagged": false,
+       "ms": 368.09186200844124,
+       "status": "ok"
+      },
+      "engine": "clickhouse",
+      "num": {
+       "cell": "clickhouse/L2/s100/Q09",
+       "flagged": false,
+       "ms": 3247.217597963754,
+       "status": "ok"
+      },
+      "ratio": 8.821758732306034,
+      "result": "true",
+      "test": "le 12",
+      "unit": "clickhouse/Q09"
+     },
+     {
+      "den": {
+       "cell": "clickhouse/L2/s010/Q10",
+       "flagged": false,
+       "ms": 86.12818497931585,
+       "status": "ok"
+      },
+      "engine": "clickhouse",
+      "num": {
+       "cell": "clickhouse/L2/s100/Q10",
+       "flagged": false,
+       "ms": 293.7358550261706,
+       "status": "ok"
+      },
+      "ratio": 3.410449843993727,
+      "result": "true",
+      "test": "le 12",
+      "unit": "clickhouse/Q10"
+     },
+     {
+      "den": {
+       "cell": "clickhouse/L2/s010/Q13",
+       "flagged": false,
+       "ms": 630.1235990249552,
+       "status": "ok"
+      },
+      "engine": "clickhouse",
+      "num": {
+       "cell": "clickhouse/L2/s100/Q13",
+       "flagged": false,
+       "ms": 5261.948250001296,
+       "status": "ok"
+      },
+      "ratio": 8.350660502389633,
+      "result": "true",
+      "test": "le 12",
+      "unit": "clickhouse/Q13"
+     },
+     {
+      "den": {
+       "cell": "clickhouse/L2/s010/Q14",
+       "flagged": false,
+       "ms": 337.72907103411853,
+       "status": "ok"
+      },
+      "engine": "clickhouse",
+      "num": {
+       "cell": "clickhouse/L2/s100/Q14",
+       "flagged": false,
+       "ms": 1921.4627900510095,
+       "status": "ok"
+      },
+      "ratio": 5.689361547016179,
+      "result": "true",
+      "test": "le 12",
+      "unit": "clickhouse/Q14"
+     }
+    ],
+    "verdict": "holds"
+   },
+   "verdict": "holds"
+  },
+  "P7": {
+   "denominator": 3,
+   "n_false": 1,
+   "n_true": 2,
+   "n_undetermined": 0,
+   "n_units": 3,
+   "need": "2/3",
+   "units": [
+    {
+     "den": {
+      "cell": "duckdb/L2/s100/Q17",
+      "flagged": false,
+      "ms": 35.235724004451185,
+      "skipped": [],
+      "status": "ok"
+     },
+     "num": {
+      "cell": "postgres/L2/s100/Q17",
+      "flagged": false,
+      "ms": 19.61989200208336,
+      "skipped": [],
+      "status": "ok"
+     },
+     "ratio": 0.5568181882570331,
+     "result": "false",
+     "test": "ge 5",
+     "unit": "Q17"
+    },
+    {
+     "den": {
+      "cell": "duckdb/L2/s100/Q18",
+      "flagged": false,
+      "ms": 153.9434909936972,
+      "skipped": [],
+      "status": "ok"
+     },
+     "num": {
+      "cell": "postgres/L2/s100/Q18",
+      "flagged": false,
+      "ms": 22118.2804859709,
+      "skipped": [],
+      "status": "ok"
+     },
+     "ratio": 143.67791936637627,
+     "result": "true",
+     "test": "ge 5",
+     "unit": "Q18"
+    },
+    {
+     "den": {
+      "cell": "clickhouse/L2/s100/Q19",
+      "flagged": false,
+      "ms": 931.4580810023472,
+      "skipped": [],
+      "status": "ok"
+     },
+     "num": {
+      "cell": "postgres/L2/s100/Q19",
+      "flagged": false,
+      "ms": 29866.737053962424,
+      "skipped": [],
+      "status": "ok"
+     },
+     "ratio": 32.06449937266384,
+     "result": "true",
+     "test": "ge 5",
+     "unit": "Q19"
+    }
+   ],
+   "verdict": "holds"
+  }
+ },
+ "schema": 1,
+ "sensitivity": {
+  "by_prediction": {
+   "P1": {
+    "counts": {
+     "holds": 16
+    },
+    "invariant": true
+   },
+   "P2": {
+    "counts": {
+     "holds": 16
+    },
+    "invariant": true
+   },
+   "P3": {
+    "counts": {
+     "fails": 16
+    },
+    "invariant": true
+   },
+   "P5": {
+    "counts": {
+     "fails": 16
+    },
+    "invariant": true
+   },
+   "P6": {
+    "counts": {
+     "holds": 16
+    },
+    "invariant": true
+   },
+   "P7": {
+    "counts": {
+     "holds": 16
+    },
+    "invariant": true
+   }
+  },
+  "combinations": [
+   {
+    "policy": {
+     "flagged": "include",
+     "p6_unit": "pooled",
+     "timeout": "directional",
+     "undetermined": "fail"
+    },
+    "verdicts": {
+     "P1": "holds",
+     "P2": "holds",
+     "P3": "fails",
+     "P5": "fails",
+     "P6": "holds",
+     "P7": "holds"
+    }
+   },
+   {
+    "policy": {
+     "flagged": "include",
+     "p6_unit": "per_engine",
+     "timeout": "directional",
+     "undetermined": "fail"
+    },
+    "verdicts": {
+     "P1": "holds",
+     "P2": "holds",
+     "P3": "fails",
+     "P5": "fails",
+     "P6": "holds",
+     "P7": "holds"
+    }
+   },
+   {
+    "policy": {
+     "flagged": "include",
+     "p6_unit": "pooled",
+     "timeout": "directional",
+     "undetermined": "drop"
+    },
+    "verdicts": {
+     "P1": "holds",
+     "P2": "holds",
+     "P3": "fails",
+     "P5": "fails",
+     "P6": "holds",
+     "P7": "holds"
+    }
+   },
+   {
+    "policy": {
+     "flagged": "include",
+     "p6_unit": "per_engine",
+     "timeout": "directional",
+     "undetermined": "drop"
+    },
+    "verdicts": {
+     "P1": "holds",
+     "P2": "holds",
+     "P3": "fails",
+     "P5": "fails",
+     "P6": "holds",
+     "P7": "holds"
+    }
+   },
+   {
+    "policy": {
+     "flagged": "include",
+     "p6_unit": "pooled",
+     "timeout": "exclude",
+     "undetermined": "fail"
+    },
+    "verdicts": {
+     "P1": "holds",
+     "P2": "holds",
+     "P3": "fails",
+     "P5": "fails",
+     "P6": "holds",
+     "P7": "holds"
+    }
+   },
+   {
+    "policy": {
+     "flagged": "include",
+     "p6_unit": "per_engine",
+     "timeout": "exclude",
+     "undetermined": "fail"
+    },
+    "verdicts": {
+     "P1": "holds",
+     "P2": "holds",
+     "P3": "fails",
+     "P5": "fails",
+     "P6": "holds",
+     "P7": "holds"
+    }
+   },
+   {
+    "policy": {
+     "flagged": "include",
+     "p6_unit": "pooled",
+     "timeout": "exclude",
+     "undetermined": "drop"
+    },
+    "verdicts": {
+     "P1": "holds",
+     "P2": "holds",
+     "P3": "fails",
+     "P5": "fails",
+     "P6": "holds",
+     "P7": "holds"
+    }
+   },
+   {
+    "policy": {
+     "flagged": "include",
+     "p6_unit": "per_engine",
+     "timeout": "exclude",
+     "undetermined": "drop"
+    },
+    "verdicts": {
+     "P1": "holds",
+     "P2": "holds",
+     "P3": "fails",
+     "P5": "fails",
+     "P6": "holds",
+     "P7": "holds"
+    }
+   },
+   {
+    "policy": {
+     "flagged": "exclude",
+     "p6_unit": "pooled",
+     "timeout": "directional",
+     "undetermined": "fail"
+    },
+    "verdicts": {
+     "P1": "holds",
+     "P2": "holds",
+     "P3": "fails",
+     "P5": "fails",
+     "P6": "holds",
+     "P7": "holds"
+    }
+   },
+   {
+    "policy": {
+     "flagged": "exclude",
+     "p6_unit": "per_engine",
+     "timeout": "directional",
+     "undetermined": "fail"
+    },
+    "verdicts": {
+     "P1": "holds",
+     "P2": "holds",
+     "P3": "fails",
+     "P5": "fails",
+     "P6": "holds",
+     "P7": "holds"
+    }
+   },
+   {
+    "policy": {
+     "flagged": "exclude",
+     "p6_unit": "pooled",
+     "timeout": "directional",
+     "undetermined": "drop"
+    },
+    "verdicts": {
+     "P1": "holds",
+     "P2": "holds",
+     "P3": "fails",
+     "P5": "fails",
+     "P6": "holds",
+     "P7": "holds"
+    }
+   },
+   {
+    "policy": {
+     "flagged": "exclude",
+     "p6_unit": "per_engine",
+     "timeout": "directional",
+     "undetermined": "drop"
+    },
+    "verdicts": {
+     "P1": "holds",
+     "P2": "holds",
+     "P3": "fails",
+     "P5": "fails",
+     "P6": "holds",
+     "P7": "holds"
+    }
+   },
+   {
+    "policy": {
+     "flagged": "exclude",
+     "p6_unit": "pooled",
+     "timeout": "exclude",
+     "undetermined": "fail"
+    },
+    "verdicts": {
+     "P1": "holds",
+     "P2": "holds",
+     "P3": "fails",
+     "P5": "fails",
+     "P6": "holds",
+     "P7": "holds"
+    }
+   },
+   {
+    "policy": {
+     "flagged": "exclude",
+     "p6_unit": "per_engine",
+     "timeout": "exclude",
+     "undetermined": "fail"
+    },
+    "verdicts": {
+     "P1": "holds",
+     "P2": "holds",
+     "P3": "fails",
+     "P5": "fails",
+     "P6": "holds",
+     "P7": "holds"
+    }
+   },
+   {
+    "policy": {
+     "flagged": "exclude",
+     "p6_unit": "pooled",
+     "timeout": "exclude",
+     "undetermined": "drop"
+    },
+    "verdicts": {
+     "P1": "holds",
+     "P2": "holds",
+     "P3": "fails",
+     "P5": "fails",
+     "P6": "holds",
+     "P7": "holds"
+    }
+   },
+   {
+    "policy": {
+     "flagged": "exclude",
+     "p6_unit": "per_engine",
+     "timeout": "exclude",
+     "undetermined": "drop"
+    },
+    "verdicts": {
+     "P1": "holds",
+     "P2": "holds",
+     "P3": "fails",
+     "P5": "fails",
+     "P6": "holds",
+     "P7": "holds"
+    }
+   }
+  ],
+  "n_policies": 16
+ }
+}

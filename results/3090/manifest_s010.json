@@ -1,0 +1,114 @@
+{
+ "bytes": 265306883,
+ "excluded_runs": 2020,
+ "fraction": 0.1,
+ "ids_sha256": "83405dd0da143b4e78f8d98fda297341d839896c514f6aa1b75b9a30592e6417",
+ "name": "s010",
+ "note": "selection: frac(run_id) < fraction; replica j rewrites run_id to run_id#r<j> (j=0 keeps the id); replicas repeat identical content",
+ "replicas": 1,
+ "runs": 16555,
+ "salt": "ICDE2027-5/scale-v1/",
+ "source_dir": "/data/run/ICDE2027-5/unified_full",
+ "sources": {
+  "gelato_osworld": {
+   "files": {
+    "part-0000.parquet": {
+     "bytes": 377557,
+     "sha256": "7c4d8be258d0e528c71ebd1096b0239ed21b049a90bbb0310de7134341169638"
+    }
+   },
+   "ids_sha256": "273fcd16b727319574cc821c02471fbe1888d2ad973089c1e247ff312d846e43",
+   "runs": 167,
+   "steps": 7694
+  },
+  "nebius_sweagent": {
+   "files": {
+    "part-0000.parquet": {
+     "bytes": 44318713,
+     "sha256": "f5acf134aa3f7f3ee5ac5551cd6e266bcd490e3cbe45c437eaab6890893753fc"
+    }
+   },
+   "ids_sha256": "c0e103057313f3bda5b34523695ecbe0ce026798bed1f8c9e235d9a39109e1c6",
+   "runs": 8087,
+   "steps": 654342
+  },
+  "rebench_openhands": {
+   "files": {
+    "part-0000.parquet": {
+     "bytes": 210383123,
+     "sha256": "63acf323c02895225d8333fe79274015e7fbd82f4aece1aa120c648519780fbd"
+    }
+   },
+   "ids_sha256": "88f083ee65959dbbfd8caaf8e27aeb4e16a1bc4489cc6f1b654f9617eb133ba4",
+   "runs": 6690,
+   "steps": 1175535
+  },
+  "sql_react": {
+   "files": {
+    "part-0000.parquet": {
+     "bytes": 15154,
+     "sha256": "adc011c9952276326d8399d03e65d47103467563dd2b6857d455a19d0d559987"
+    }
+   },
+   "ids_sha256": "286fb0d50e08dc82543235a4b95141acf8d3a4610a6481e8bf7252b949605b8d",
+   "runs": 5,
+   "steps": 99
+  },
+  "sweagent_s3": {
+   "files": {
+    "part-0000.parquet": {
+     "bytes": 1956604,
+     "sha256": "648a89944269cbd7da9f0173b024bcd6ead9743ebc25f5b382d808a5249a40fd"
+    }
+   },
+   "ids_sha256": "8802a673f969fad82c81062d23a4437e3fbd2d8024b25c92eec3dd189b9ae1ee",
+   "runs": 178,
+   "steps": 15899
+  },
+  "swegym_openhands": {
+   "files": {
+    "part-0000.parquet": {
+     "bytes": 6129153,
+     "sha256": "bd42c475722f8a7968d14e2db26d84e859554ea82af0e4a2f88a3609672d1c44"
+    }
+   },
+   "ids_sha256": "37293a92de16dc0848341c7c34a76ba3ef74dbbd53edc60351ad717f2c390794",
+   "runs": 587,
+   "steps": 27964
+  },
+  "tau_agentsuite": {
+   "files": {
+    "part-0000.parquet": {
+     "bytes": 1312987,
+     "sha256": "fbe968a0e74e67e0d2a0527306d7b9167e07c17eac2cdcbfd45a6f4c93e5bce5"
+    }
+   },
+   "ids_sha256": "d950018faa24943ac9128032efd13de0c5c2c9ca2b965798adb6cb5eb3a5836b",
+   "runs": 443,
+   "steps": 14004
+  },
+  "tau_sierra": {
+   "files": {
+    "part-0000.parquet": {
+     "bytes": 549161,
+     "sha256": "7fd8ac4f2ed9a8538cae5b8669bbc4367e42ea13cda8a3b535fe3c8f893df6c0"
+    }
+   },
+   "ids_sha256": "f95fc6055e8cfa067e9f67eac6f7bd6def6d242572bf6b4b0972220f9e088a6e",
+   "runs": 205,
+   "steps": 7329
+  },
+  "webarena_infinity": {
+   "files": {
+    "part-0000.parquet": {
+     "bytes": 264431,
+     "sha256": "1ff24bc224bb679bcd527d1f34d944528a6487d3d6b47ceb35d93ede45e2454a"
+    }
+   },
+   "ids_sha256": "b3a2f22f8c16cba37f14377b7b66187a75d6af95e521274db3e2ca61d58f2598",
+   "runs": 193,
+   "steps": 3060
+  }
+ },
+ "steps": 1905926
+}

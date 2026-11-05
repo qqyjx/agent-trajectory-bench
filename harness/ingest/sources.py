@@ -16,7 +16,7 @@ import pyarrow.parquet as pq
 from .common import (StepBuilder, command_of_ai_text, dumps, make_run, openai_messages_to_steps,
                      text_of)
 
-DATA_ROOT = os.environ.get("TRAJ_DATA_ROOT", "/home/qq/data6/raw")
+DATA_ROOT = os.environ.get("TRAJ_DATA_ROOT", "raw")
 
 SOURCES = {
     # name: (agent_type, framework)

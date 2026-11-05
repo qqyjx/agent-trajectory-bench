@@ -1,4 +1,4 @@
-"""Resource guard for work on a shared host (fuxin claim: cores, 64 GB RAM, 90 GB under one directory,
+"""Resource guard for work on a shared host (claim: cores, 64 GB RAM, 90 GB under one directory,
 pause when the filesystem has less than 20 GB free).
 
 Three parts:

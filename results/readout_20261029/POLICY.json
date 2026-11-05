@@ -1,0 +1,6 @@
+{
+ "flagged": "include",
+ "p6_unit": "pooled",
+ "timeout": "directional",
+ "undetermined": "fail"
+}

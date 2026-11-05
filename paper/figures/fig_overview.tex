@@ -1,0 +1,226 @@
+% fig_overview.tex: Figure 1 (fig:overview), benchmark overview (docs/PAPER_FIGURES.md, F1).
+% Built by gen_figures.py with pdflatex (standalone); natural size 516 x 130.88 pt = \textwidth x 4.6 cm.
+% Fonts as in main.tex: Times (ptm) text, Courier (pcr) for identifiers. Text 8 pt (titles) and 7.05 pt (7.02 bp).
+% Every count is a macro: paper/macros.tex, or fig_overview_data.tex (written by gen_figures.py from the data).
+% Colours: green = data (sources, schema), slate = storage (layouts, engines), amber = measurement and readout.
+% Engine colours (engduckdb, ...) are the colours of the data figures F4 to F7.
+\RequirePackage{fix-cm}
+\documentclass[10pt]{standalone}
+\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1 \fi
+\ifdefined\pdftrailerid \pdftrailerid{} \fi
+\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=-1 \fi
+\usepackage[T1]{fontenc}
+\renewcommand{\rmdefault}{ptm}
+\renewcommand{\ttdefault}{pcr}
+\usepackage{fontawesome5}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\IfFileExists{macros.tex}{\input{macros}}{\input{../macros}}
+\input{fig_overview_data}
+
+\definecolor{dataA}{HTML}{2E7154}\definecolor{dataF}{HTML}{EEF6F1}\definecolor{dataM}{HTML}{CFE6D8}
+\definecolor{storA}{HTML}{465566}\definecolor{storF}{HTML}{F1F3F6}\definecolor{storM}{HTML}{D3DAE3}
+\definecolor{measA}{HTML}{8A5A00}\definecolor{measF}{HTML}{FBF3E1}\definecolor{measM}{HTML}{F0DCAE}
+\colorlet{ink}{black!85}
+\colorlet{note}{black!62}
+\newcommand{\fsA}{\fontsize{8}{9.4}\selectfont}
+\newcommand{\fsB}{\fontsize{7.05}{8.2}\selectfont}
+
+\tikzset{
+  x=1pt, y=1pt,
+  txt/.style={font=\fsB, inner sep=0pt, text=ink},
+  lft/.style={txt, anchor=west},
+  nte/.style={font=\fsB\itshape, inner sep=0pt, text=note, anchor=west},
+  ttl/.style={font=\fsA\bfseries, inner sep=0pt, text=white, anchor=west},
+  attr/.style={font=\fsB\ttfamily, inner sep=0pt, anchor=west, text=ink},
+  flow/.style={-{Stealth[length=4.2pt,width=4.8pt]}, line width=1.2pt, draw=black!55},
+  tip/.style={-{Stealth[length=2.4pt,width=2.4pt]}, line width=0.4pt},
+}
+% \panel{x0}{x1}{accent}{fill}{number}{title}
+\newcommand{\panel}[6]{%
+  \fill[#4, rounded corners=3pt] (#1,0.5) rectangle (#2,130.38);
+  \fill[#3, rounded corners=3pt] (#1,117.88) rectangle (#2,130.38);
+  \fill[#3] (#1,117.88) rectangle (#2,121.5);
+  \draw[#3, line width=0.6pt, rounded corners=3pt] (#1,0.5) rectangle (#2,130.38);
+  \node[circle, fill=white, text=#3, inner sep=0pt, minimum size=8.2pt, font=\fsB\bfseries] at (#1+7,124.1) {#5};
+  \node[ttl] at (#1+13,124.1) {#6};}
+% verdict chip: \chip{x}{y}{label}{verdict macro}; holds = filled, fails = outlined
+\newcommand{\chip}[4]{%
+  \ifnum\pdfstrcmp{#4}{holds}=0
+    \node[fill=ink, text=white, rounded corners=1.5pt, minimum width=25pt, minimum height=7.8pt, inner sep=0pt,
+          font=\fsB] at (#1,#2) {\textbf{#3}\enspace\faCheck};
+  \else
+    \node[fill=white, draw=ink, line width=0.5pt, text=ink, rounded corners=1.5pt, minimum width=25pt,
+          minimum height=7.8pt, inner sep=0pt, font=\fsB] at (#1,#2) {\textbf{#3}\enspace\faTimes};
+  \fi}
+
+\begin{document}
+\begin{tikzpicture}
+\useasboundingbox (0,0) rectangle (516,130.88); % 4.6 cm = 130.88 pt
+
+% ================================================================ 1. sources (x 0.5 to 68.5)
+\panel{0.5}{68.5}{dataA}{dataF}{1}{\corpusSources{} sources}
+\foreach \nm/\n/\ic [count=\i] in \figKinds {
+  \pgfmathsetmacro{\yy}{109-(\i-1)*9.6}
+  \node[font=\fontsize{7.6}{8}\selectfont, text=dataA, inner sep=0pt] at (8.3,\yy) {\ic};
+  \node[lft] at (14.5,\yy) {\nm};
+  \foreach \j in {1,...,\n} \fill[dataA] ({64-(\j-1)*4.3},\yy) circle (1.55pt);
+}
+\node[nte, anchor=east] at (65.6,61) {one dot per source};
+\draw[dataA!50, line width=0.4pt] (4,55.5) -- (65,55.5);
+\node[lft] at (5,47.5) {\textbf{\corpusRuns} runs};
+\node[lft] at (5,38.5) {\textbf{\corpusSteps} steps};
+\node[lft] at (5,29.5) {\textbf{\corpusTextGB} GB of text};
+\node[nte] at (5,18) {public and own,};
+\node[nte] at (5,9.8) {checked by SHA-256};
+
+\draw[flow] (69.2,65) -- (75.8,65);
+
+% ================================================================ 2. schema (x 76.5 to 178.5)
+\panel{76.5}{178.5}{dataA}{dataF}{2}{One schema}
+% run card
+\fill[white] (79.5,49.6) rectangle (121.5,113);
+\fill[dataA] (79.5,104.6) rectangle (121.5,113);
+\node[font=\fsB\bfseries, text=white, inner sep=0pt, anchor=west] at (82,108.8) {\faRobot\enspace run};
+\foreach \a [count=\i] in {run\_id, source, framework, model, task\_id, resolved, n\_steps, \dots}
+  \node[attr] at (81.5,{100.3-(\i-1)*6.6}) {\a};
+\draw[dataA, line width=0.5pt] (79.5,49.6) rectangle (121.5,113);
+% step card
+\fill[white] (133.5,63.2) rectangle (175.5,113);
+\fill[dataA] (133.5,104.6) rectangle (175.5,113);
+\node[font=\fsB\bfseries, text=white, inner sep=0pt, anchor=west] at (136,108.8) {\faStream\enspace step};
+\fill[dataM] (133.9,84) rectangle (175.1,90.2);
+\foreach \a [count=\i] in {step\_idx, role, kind, tool\_name, tool\_args, text}
+  \node[attr] at (135.5,{100.3-(\i-1)*6.6}) {\a};
+\draw[dataA, line width=0.5pt] (133.5,63.2) rectangle (175.5,113);
+% one run has many steps
+\draw[dataA, line width=0.6pt] (121.5,100.3) -- (133.5,100.3);
+\draw[dataA, line width=0.6pt] (130,100.3) -- (133.5,103.1) (130,100.3) -- (133.5,97.5);
+\node[txt, text=dataA] at (124.2,96.6) {1};
+\node[txt, text=dataA] at (130.6,95.6) {n};
+% step kinds, with the corpus count of each
+\draw[dataA, line width=0.5pt] (175.5,87.1) -- (176.9,87.1) -- (176.9,23.1) -- (175.6,23.1)
+  (176.9,43.5) -- (175.6,43.5) (176.9,33.3) -- (175.6,33.3);
+\foreach \k/\ic/\c [count=\i] in {message/\faCommentDots/\corpusMessages, tool\_call/\faWrench/\corpusToolCalls,
+                                  observation/\faEye/\corpusObservations} {
+  \pgfmathsetmacro{\yy}{43.5-(\i-1)*10.2}
+  \fill[dataM, rounded corners=1.5pt] (79.5,{\yy-3.9}) rectangle (140.5,{\yy+3.9});
+  \node[lft, text=dataA] at (81.5,\yy) {\ic};
+  \node[attr] at (90.5,\yy) {\k};
+  \node[txt, anchor=east] at (174.5,\yy) {\c};
+}
+\node[nte] at (80,9.6) {step kinds, corpus counts};
+
+\draw[flow] (179.2,65) -- (185.8,65);
+
+% ================================================================ 3. layouts x engines (x 186.5 to 338.5)
+\panel{186.5}{338.5}{storA}{storF}{3}{\nLayouts{} layouts $\times$ \nEngines{} engines}
+% L1: one record per run; the step list is one nested column
+\node[lft] at (190.5,110) {\textbf{L1} nested};
+\node[attr, text=storA] at (190.5,102.3) {runs};
+\foreach \r in {0,1} {
+  \fill[storM] (209,{99.5-\r*7.2}) rectangle (217.5,{105-\r*7.2});
+  \fill[storM] (218.5,{99.5-\r*7.2}) rectangle (224.5,{105-\r*7.2});
+  \draw[storA, line width=0.4pt, fill=white] (225.5,{99.5-\r*7.2}) rectangle (255.5,{105-\r*7.2});
+  \foreach \s in {0,...,3} \fill[storA!70] ({227.5+\s*7},{100.8-\r*7.2}) rectangle ({233+\s*7},{103.7-\r*7.2});
+}
+\node[attr, text=storA, anchor=east] at (255.5,88.6) {steps[\,]};
+% L2: runs and steps tables, the text in the step row
+\node[lft] at (190.5,79) {\textbf{L2} normalized};
+\node[attr, text=storA] at (190.5,71.5) {runs};
+\foreach \r in {0,1} \fill[storM] (209,{68.4-\r*6}) rectangle (221,{73.2-\r*6});
+\node[attr, text=storA] at (225.5,71.5) {steps};
+\foreach \r in {0,...,3} {
+  \fill[storM] (225.5,{63.4-\r*4.6}) rectangle (237.5,{67-\r*4.6});
+  \draw[storA!60, line width=0.3pt] (239.5,{65.2-\r*4.6}) -- (253.5,{65.2-\r*4.6});
+}
+\draw[storA, line width=0.4pt] (225.5,49.6) rectangle (255.5,67);
+\node[attr, text=storA, anchor=east] at (255.5,44.2) {text};
+% L3: a step holds the hash of its text; blobs store each distinct text once
+\node[lft] at (190.5,35.5) {\textbf{L3} content-addressed};
+\node[attr, text=storA] at (190.5,27.6) {steps};
+\foreach \r in {0,1,2} {
+  \fill[storM] (190.5,{19.6-\r*5.4}) rectangle (201.5,{23.2-\r*5.4});
+  \node[font=\fsB\bfseries, text=storA, inner sep=0pt] at (204.5,{21.4-\r*5.4}) {\#};
+}
+\node[attr, text=storA] at (225.5,27.6) {blobs};
+\foreach \r in {0,1} \draw[storA!60, line width=0.3pt] (227.5,{20.6-\r*6.2}) -- (253.5,{20.6-\r*6.2});
+\draw[storA, line width=0.4pt] (225.5,11.3) rectangle (255.5,23.7);
+\draw[tip, storA] (207.6,21.4) -- (225.1,20.6);
+\draw[tip, storA] (207.6,16) -- (225.1,14.4);
+\draw[tip, storA] (207.6,10.6) -- (225.1,20.0);
+\node[nte] at (190.5,4.6) {\prepBlobSharePct\,\% distinct texts};
+% engine x layout matrix (base blocks of agg.json)
+\foreach \l [count=\i] in {L1, L2, L3} \node[txt] at ({312+(\i-1)*10.5},110) {\l};
+\foreach \c/\nm/\ic/\a/\b/\d [count=\i] in \figEngines {
+  \pgfmathsetmacro{\yy}{101-(\i-1)*9.7}
+  \node[font=\fontsize{7.4}{8}\selectfont, text=\c, inner sep=0pt] at (264,\yy) {\ic};
+  \node[lft] at (269,\yy) {\nm};
+  \foreach \h [count=\j] in {\a,\b,\d} {
+    \ifnum\h=1 \fill[\c, draw=ink, line width=0.3pt] ({312+(\j-1)*10.5},\yy) circle (2.5pt);
+    \else \draw[black!35, line width=0.5pt] ({312+(\j-1)*10.5-1.8},\yy) -- ({312+(\j-1)*10.5+1.8},\yy); \fi
+  }
+}
+\draw[storA!40, line width=0.4pt] (260,76.4) -- (336,76.4);
+\draw[storA!40, line width=0.4pt] (260,57) -- (336,57);
+\node[lft] at (260,42) {\faDatabase\,embedded\enspace\faServer\,server};
+\node[lft] at (260,33.8) {\faFile\,file\enspace\faFileCode\,script};
+\node[lft] at (260,22) {\textbf{\nBaseCombos} engine--layout pairs,};
+\node[lft] at (260,13.8) {\textbf{\nVariants} variants: indexes,};
+\node[lft] at (260,5.6) {compression};
+
+\draw[flow] (339.2,65) -- (345.8,65);
+
+% ================================================================ 4. queries x scales (x 346.5 to 442.5)
+\panel{346.5}{442.5}{measA}{measF}{4}{\nQueries{} queries $\times$ \nScales{} scales}
+\foreach \l/\nm/\n [count=\i] in \figClasses {
+  \pgfmathsetmacro{\yy}{109.6-(\i-1)*8.1}
+  \node[fill=measA, text=white, rounded corners=1pt, minimum size=6.6pt, inner sep=0pt, font=\fsB\bfseries]
+    at (353.5,\yy) {\l};
+  \node[lft] at (359,\yy) {\nm};
+  \foreach \j in {1,...,\n} \fill[measA] ({438-(\j-1)*3.9},\yy) circle (1.35pt);
+}
+\draw[measA!45, line width=0.4pt] (350,47.3) -- (439,47.3);
+% scales: square area proportional to steps; s001 and s010 nest in s100; x4 = \figReplicas copies of s100
+\def\sa{\figSideSOneZeroZero}
+\coordinate (g) at (411,8.5);
+\foreach \cx/\cy in {1/0, 0/1, 1/1}
+  \draw[measA, line width=0.4pt, fill=white] ($(g)+({\cx*(\sa+1.2)},{\cy*(\sa+1.2)})$) rectangle ++(\sa,\sa);
+\draw[measA, line width=0.4pt, fill=measM] (g) rectangle ++(\sa,\sa);
+\fill[measA!60] (g) rectangle ++(\figSideSZeroOneZero,\figSideSZeroOneZero);
+\fill[ink] (g) rectangle ++(\figSideSZeroZeroOne,\figSideSZeroZeroOne);
+\node[nte] at (350,40.2) {runs per scale};
+\foreach \sc/\m/\sw [count=\i] in {x4/\scaleXFourRuns/white, s100/\scaleSOneZeroZeroRuns/measM,
+                                   s010/\scaleSZeroOneZeroRuns/measA!60, s001/\scaleSZeroZeroOneRuns/ink} {
+  \pgfmathsetmacro{\yy}{31.8-(\i-1)*8.3}
+  \ifnum\i=1 % x4: the 2 x 2 glyph in small
+    \foreach \cx/\cy/\f in {0/0/measM, 1/0/white, 0/1/white, 1/1/white}
+      \draw[measA, line width=0.35pt, fill=\f] ({350.5+\cx*2.6},{\yy-2.4+\cy*2.6}) rectangle ++(2.2,2.2);
+  \else
+    \draw[measA, line width=0.4pt, fill=\sw] (350.5,{\yy-2.4}) rectangle ++(4.8,4.8);
+  \fi
+  \node[lft] at (358,\yy) {\texttt{\sc}: \m};
+}
+
+\draw[flow] (443.2,65) -- (449.8,65);
+
+% ================================================================ 5. readout (x 450.5 to 515.5)
+\panel{450.5}{515.5}{measA}{measF}{5}{Readout}
+\node[lft] at (454.5,110) {\textbf{\blocksTotal} blocks,};
+\node[lft] at (454.5,101.8) {\textbf{\cellsAllCells} cells};
+\node[lft] at (454.5,91) {\textcolor{measA}{\faLock}\enspace registered};
+\node[lft] at (454.5,82.8) {before the run};
+\chip{468.5}{71}{P1}{\verdictPOne}
+\chip{468.5}{61.3}{P2}{\verdictPTwo}
+\chip{468.5}{51.6}{P3}{\verdictPThree}
+\node[draw=black!45, dash pattern=on 1.2pt off 0.9pt, line width=0.5pt, text=black!55, rounded corners=1.5pt,
+      minimum width=25pt, minimum height=7.8pt, inner sep=0pt, font=\fsB] at (468.5,41.9) {\textbf{P4}\enspace\textendash};
+\chip{498}{71}{P5}{\verdictPFive}
+\chip{498}{61.3}{P6}{\verdictPSix}
+\chip{498}{51.6}{P7}{\verdictPSeven}
+\node[lft] at (486.5,41.9) {\faCheck\,holds};
+\node[lft] at (454.5,31.6) {\faTimes\,fails\enspace\textendash\,withdrawn};
+\node[nte] at (454.5,19.5) {same verdicts under};
+\node[nte] at (454.5,11.3) {all \sensNPolicies{} policies};
+\end{tikzpicture}
+\end{document}

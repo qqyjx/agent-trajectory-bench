@@ -1,0 +1,15 @@
+{
+ "blocks": [
+  {
+   "engine": "duckdb",
+   "layout": "L2",
+   "scale": "s100"
+  },
+  {
+   "engine": "clickhouse",
+   "layout": "L2",
+   "scale": "s100"
+  }
+ ],
+ "schema": 1
+}

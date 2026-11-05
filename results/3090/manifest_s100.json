@@ -1,0 +1,138 @@
+{
+ "bytes": 2437936724,
+ "excluded_runs": 2020,
+ "fraction": 1.0,
+ "ids_sha256": "af046acd9e8d5bfbae872ee469496b6115a56d5ef4a1ab96d1b82f8da46b2301",
+ "name": "s100",
+ "note": "selection: frac(run_id) < fraction; replica j rewrites run_id to run_id#r<j> (j=0 keeps the id); replicas repeat identical content",
+ "replicas": 1,
+ "runs": 164480,
+ "salt": "ICDE2027-5/scale-v1/",
+ "source_dir": "/data/run/ICDE2027-5/unified_full",
+ "sources": {
+  "gelato_osworld": {
+   "files": {
+    "part-0000.parquet": {
+     "bytes": 2906872,
+     "sha256": "59aaaadb744c64f5bcf3dd2ee4d10260724204ce6a27571e8fff7f2a3db113e0"
+    }
+   },
+   "ids_sha256": "e6ed4a37fc82c17c55b5c7383eab2c0210219fe4a485dc118878e853ef63d428",
+   "runs": 1866,
+   "steps": 82051
+  },
+  "nebius_sweagent": {
+   "files": {
+    "part-0000.parquet": {
+     "bytes": 75074121,
+     "sha256": "9cbfce362c4f73929e910e955ccbda63edd544c43fa78c5b32ede453c870fcad"
+    },
+    "part-0001.parquet": {
+     "bytes": 78165813,
+     "sha256": "85897b930ee98859259f1849854e69d3d3cafc6b6855a2530962ea9ee9937c81"
+    },
+    "part-0002.parquet": {
+     "bytes": 73823513,
+     "sha256": "702c8c1545b6d31f05760883be99633e6832995a93d73d2b1cac0aa544c78aec"
+    },
+    "part-0003.parquet": {
+     "bytes": 72372819,
+     "sha256": "e5deca47cb1566057ced276d55aee8197dcf7bc26667459784d6622897350088"
+    }
+   },
+   "ids_sha256": "26e77eb379417b71c21bc6e0a79e187c976701a64d5963aa3c4beb3214fd5518",
+   "runs": 79736,
+   "steps": 6401485
+  },
+  "rebench_openhands": {
+   "files": {
+    "part-0000.parquet": {
+     "bytes": 618780475,
+     "sha256": "57f65093f14f025008af849e94e1feaedc9d04e7aabb139f9092259118ba1a40"
+    },
+    "part-0001.parquet": {
+     "bytes": 618077455,
+     "sha256": "58d5522f30e5c97cd9d079d0bc40ce3dee31a3b018a4849ee33ec4f3b30b97a5"
+    },
+    "part-0002.parquet": {
+     "bytes": 615039086,
+     "sha256": "7ae0b081192a864060a49d963ea8a70d7369e4b1d51ee932503e1d375bc39aa6"
+    },
+    "part-0003.parquet": {
+     "bytes": 196660722,
+     "sha256": "98c5c0063fc91412fa3dd2b315229caab660404f239e1594217bf7d860f08460"
+    }
+   },
+   "ids_sha256": "d53f33185ab57f62487aa3d4edb51719572f84b7eeac9079c4a6ff10b2867505",
+   "runs": 66774,
+   "steps": 11722114
+  },
+  "sql_react": {
+   "files": {
+    "part-0000.parquet": {
+     "bytes": 103297,
+     "sha256": "fb6d63c776def49c98703386f7ac02031a3f61b4355d4df2f2f79e20c178f2d6"
+    }
+   },
+   "ids_sha256": "1b0c934dde6b0f2d2c20ea78849b39ab93fba053dec9621234e763a18dc1f0c1",
+   "runs": 80,
+   "steps": 1711
+  },
+  "sweagent_s3": {
+   "files": {
+    "part-0000.parquet": {
+     "bytes": 18827245,
+     "sha256": "0536362e4be4b8da0e788358b820739b5783733e1f4c5197bd2fc9a50c98fc80"
+    }
+   },
+   "ids_sha256": "27315afc21e5ffa27ae04fbe9b06ba5a666a548173269929bc97b4da310d2501",
+   "runs": 1804,
+   "steps": 156009
+  },
+  "swegym_openhands": {
+   "files": {
+    "part-0000.parquet": {
+     "bytes": 54988527,
+     "sha256": "081b6fada12f3b29e509b58700efc75893db49f3939f13991f443f13f9c33508"
+    }
+   },
+   "ids_sha256": "d5ce2204f001910b9c502c24cb3e021a618dd10395ba1635b9c396005bd90dfb",
+   "runs": 5755,
+   "steps": 269343
+  },
+  "tau_agentsuite": {
+   "files": {
+    "part-0000.parquet": {
+     "bytes": 8321071,
+     "sha256": "f2ffb9fa314b3977725a28ef32a2e8b6a68d2b82a81ddc240169eef73c1d872d"
+    }
+   },
+   "ids_sha256": "73e660b926532143cd36e0352604024c6f899a36f1db01a685f4c3a1de2134d7",
+   "runs": 4650,
+   "steps": 146912
+  },
+  "tau_sierra": {
+   "files": {
+    "part-0000.parquet": {
+     "bytes": 3130527,
+     "sha256": "b6a2e4bc3f4358a8ce004b0cb3b0a1390cfc36b959e94715dea230a54e1d3ac2"
+    }
+   },
+   "ids_sha256": "ed3a52d5eb057ed37f9d44e2e8f28944f085d260baf26112d351766b8c2cb2d9",
+   "runs": 1920,
+   "steps": 64808
+  },
+  "webarena_infinity": {
+   "files": {
+    "part-0000.parquet": {
+     "bytes": 1665181,
+     "sha256": "00e233791c70d6595d55abd452c74325872c04aa959b089d32c658d6405d5ca0"
+    }
+   },
+   "ids_sha256": "fc3ba7e1bc322b0285de74e712aa8c67048ccfee13dfd3bb62bd013218edde5e",
+   "runs": 1895,
+   "steps": 27992
+  }
+ },
+ "steps": 18872425
+}

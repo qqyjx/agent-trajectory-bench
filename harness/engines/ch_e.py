@@ -15,7 +15,7 @@ import clickhouse_connect
 from . import settings
 from .base import CLICKHOUSE, Engine
 
-CH_BIN = os.environ.get("CLICKHOUSE_BIN", "/home/qq/data6/engines/clickhouse-common-static-26.8.32.14/usr/bin/clickhouse")
+CH_BIN = os.environ.get("CLICKHOUSE_BIN", "clickhouse")
 HTTP_PORT = int(os.environ.get("CH_HTTP_PORT", "18123"))
 TCP_PORT = int(os.environ.get("CH_TCP_PORT", "19000"))
 

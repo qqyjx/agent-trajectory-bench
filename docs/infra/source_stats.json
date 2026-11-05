@@ -1,0 +1,186 @@
+{
+ "gelato_osworld": {
+  "json_bytes": 30985322,
+  "kinds": {
+   "message": 29061,
+   "observation": 32432,
+   "tool_call": 34598
+  },
+  "parquet_bytes": 3299610,
+  "roles": {
+   "assistant": 63659,
+   "tool": 32432
+  },
+  "runs": 2166,
+  "source": "gelato_osworld",
+  "steps": 96091,
+  "text_bytes": 14976826,
+  "tool_args_bytes": 5320911,
+  "tool_calls": 34598
+ },
+ "nebius_sweagent": {
+  "json_bytes": 5904915017,
+  "kinds": {
+   "message": 2275695,
+   "observation": 2035588,
+   "tool_call": 2115477
+  },
+  "parquet_bytes": 299561033,
+  "roles": {
+   "assistant": 4231100,
+   "system": 80036,
+   "user": 2115624
+  },
+  "runs": 80036,
+  "source": "nebius_sweagent",
+  "steps": 6426760,
+  "text_bytes": 4825565334,
+  "tool_args_bytes": 274629351,
+  "tool_calls": 2115477
+ },
+ "rebench_openhands": {
+  "json_bytes": 17071974202,
+  "kinds": {
+   "message": 3207644,
+   "observation": 4249707,
+   "tool_call": 4316760
+  },
+  "parquet_bytes": 2053219381,
+  "roles": {
+   "assistant": 7389950,
+   "system": 67074,
+   "tool": 4249707,
+   "user": 67380
+  },
+  "runs": 67074,
+  "source": "rebench_openhands",
+  "steps": 11774111,
+  "text_bytes": 12620115518,
+  "tool_args_bytes": 2723528682,
+  "tool_calls": 4316760
+ },
+ "sql_react": {
+  "json_bytes": 1623956,
+  "kinds": {
+   "message": 1239,
+   "observation": 821,
+   "tool_call": 821
+  },
+  "parquet_bytes": 152719,
+  "roles": {
+   "assistant": 1780,
+   "system": 140,
+   "tool": 821,
+   "user": 140
+  },
+  "runs": 140,
+  "source": "sql_react",
+  "steps": 2881,
+  "text_bytes": 1037605,
+  "tool_args_bytes": 239338,
+  "tool_calls": 821
+ },
+ "sweagent_s3": {
+  "json_bytes": 206915838,
+  "kinds": {
+   "message": 57356,
+   "observation": 53563,
+   "tool_call": 53562
+  },
+  "parquet_bytes": 19783685,
+  "roles": {
+   "assistant": 107110,
+   "system": 1904,
+   "user": 55467
+  },
+  "runs": 1904,
+  "source": "sweagent_s3",
+  "steps": 164481,
+  "text_bytes": 174662149,
+  "tool_args_bytes": 10381496,
+  "tool_calls": 53562
+ },
+ "swegym_openhands": {
+  "json_bytes": 376291899,
+  "kinds": {
+   "message": 75030,
+   "observation": 101003,
+   "tool_call": 106882
+  },
+  "parquet_bytes": 57747323,
+  "roles": {
+   "assistant": 159525,
+   "system": 6055,
+   "tool": 101003,
+   "user": 16332
+  },
+  "runs": 6055,
+  "source": "swegym_openhands",
+  "steps": 282915,
+  "text_bytes": 306333091,
+  "tool_args_bytes": 23221159,
+  "tool_calls": 106882
+ },
+ "tau_agentsuite": {
+  "json_bytes": 105752098,
+  "kinds": {
+   "message": 90354,
+   "observation": 31103,
+   "tool_call": 34758
+  },
+  "parquet_bytes": 8729055,
+  "roles": {
+   "assistant": 75579,
+   "system": 4856,
+   "tool": 31103,
+   "user": 44677
+  },
+  "runs": 4950,
+  "source": "tau_agentsuite",
+  "steps": 156215,
+  "text_bytes": 80074795,
+  "tool_args_bytes": 2868438,
+  "tool_calls": 34758
+ },
+ "tau_sierra": {
+  "json_bytes": 43785321,
+  "kinds": {
+   "message": 38226,
+   "observation": 14285,
+   "tool_call": 14285
+  },
+  "parquet_bytes": 3323740,
+  "roles": {
+   "assistant": 36520,
+   "system": 1980,
+   "tool": 14285,
+   "user": 14011
+  },
+  "runs": 1980,
+  "source": "tau_sierra",
+  "steps": 66796,
+  "text_bytes": 33230794,
+  "tool_args_bytes": 932210,
+  "tool_calls": 14285
+ },
+ "webarena_infinity": {
+  "json_bytes": 13359316,
+  "kinds": {
+   "message": 11436,
+   "observation": 9241,
+   "tool_call": 11760
+  },
+  "parquet_bytes": 1841908,
+  "roles": {
+   "assistant": 21001,
+   "tool": 9241,
+   "user": 2195
+  },
+  "runs": 2195,
+  "source": "webarena_infinity",
+  "steps": 32437,
+  "text_bytes": 8403920,
+  "tool_args_bytes": 828459,
+  "tool_calls": 11760
+ }
+}

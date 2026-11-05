@@ -1,0 +1,1 @@
+A point lookup, B metadata filter, C aggregate, D step sequence, E full text, F data screening for RL, G provenance, H harness diagnostics

@@ -1,0 +1,20 @@
+{
+ "code_id": "c2ac30752d19fdc0bb51e2e4d5e66adc3ef4902fd71633c05f3eb0594cd68b85",
+ "cores": "3-8,10-19",
+ "k": {
+  "clickhouse": 4,
+  "duckdb": 4,
+  "jsonl_zstd": 4,
+  "parquet": 4,
+  "postgres": 4,
+  "sqlite": 4
+ },
+ "params_sha256": "1d1832c958b54c0e68309cab00de113c737e779b85caffb1291aacc88a67da21",
+ "plan": {
+  "path": "docs/prereg/plan_v1.json",
+  "sha256": "281f29e913c398705c580416d612543c9f9ba3d62576b1788a0babdf2e8c59e2"
+ },
+ "prereg_commit": "0334be532581b160e3eb57a6916b4c79df96f83a",
+ "schema": 1,
+ "x2_postgres": true
+}

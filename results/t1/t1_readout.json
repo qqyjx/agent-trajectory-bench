@@ -1,0 +1,490 @@
+{
+ "blocks": {
+  "1": {
+   "clickhouse/L2": {
+    "attempt": 2,
+    "first_attempt_invalid": true,
+    "flag_reasons": [
+     "foreign CPU on NUMA node 0 5.63 cores > 4.00 cores"
+    ],
+    "flagged": true,
+    "foreign_cpu_cores_node0": 5.625711061406496,
+    "foreign_io_mbps": 1.164867413156396
+   },
+   "duckdb/L2": {
+    "attempt": 2,
+    "first_attempt_invalid": true,
+    "flag_reasons": [
+     "foreign CPU on NUMA node 0 4.41 cores > 4.00 cores"
+    ],
+    "flagged": true,
+    "foreign_cpu_cores_node0": 4.412153689267136,
+    "foreign_io_mbps": 0.9641405276568108
+   }
+  },
+  "3": {
+   "clickhouse/L2": {
+    "attempt": 2,
+    "first_attempt_invalid": true,
+    "flag_reasons": [
+     "foreign CPU on NUMA node 0 5.84 cores > 4.00 cores"
+    ],
+    "flagged": true,
+    "foreign_cpu_cores_node0": 5.840405565997395,
+    "foreign_io_mbps": 4.702782919345101
+   },
+   "duckdb/L2": {
+    "attempt": 1,
+    "first_attempt_invalid": false,
+    "flag_reasons": [],
+    "flagged": false,
+    "foreign_cpu_cores_node0": 3.4567838105125093,
+    "foreign_io_mbps": 3.7394518655931255
+   }
+  }
+ },
+ "counts_k1": {
+  "P1": {
+   "n_met": 3,
+   "n_no_result": 0,
+   "n_not_met": 5,
+   "n_not_run": 0,
+   "need": 6,
+   "of": 8,
+   "reading": "as_configured",
+   "reading_if_open_met": "as_configured"
+  },
+  "P7": {
+   "n_met": 2,
+   "n_no_result": 0,
+   "n_not_met": 1,
+   "n_not_run": 0,
+   "need": 2,
+   "of": 3,
+   "reading": "matched",
+   "reading_if_open_met": "matched"
+  }
+ },
+ "inputs": {
+  "k1_sha256": "0139a43f7de18fbd6472cf358e09657865055be2a2f18dc6491e351cba09749b",
+  "k3_sha256": "e48f27fc9bbad41009a6d4250f55c2d845bac53f2c04fc0359ee424e1a5b98d2",
+  "predictions_sha256": "1e289554fa1936d9410764a692b5828cc3a2aaa207f01a3a6b0fa0fb539e9b4c",
+  "reference_sha256": "0b69c862399483f584e77ca580ccf99e7a7cd90cd30a4f1ff67bf484dfd57b24"
+ },
+ "reading_k3": {
+  "P1": {
+   "n_met": 5,
+   "n_no_result": 0,
+   "n_not_met": 3,
+   "n_not_run": 0,
+   "need": 6,
+   "of": 8,
+   "reading": "as_configured",
+   "reading_if_open_met": "as_configured"
+  },
+  "P7": {
+   "n_met": 2,
+   "n_no_result": 0,
+   "n_not_met": 1,
+   "n_not_run": 0,
+   "need": 2,
+   "of": 3,
+   "reading": "matched",
+   "reading_if_open_met": "matched"
+  }
+ },
+ "scale": "s100",
+ "schema": 1,
+ "stops": {
+  "1": [],
+  "3": []
+ },
+ "threshold": 5.0,
+ "units": [
+  {
+   "den_cell": "duckdb/L2/s100/Q05",
+   "engine": "duckdb",
+   "k1": {
+    "cold_ms": 1296.190554043278,
+    "flagged": true,
+    "max_ms": 1213.3968140697107,
+    "median_ms": 1202.0554870832711,
+    "met": true,
+    "min_ms": 1169.869533041492,
+    "ratio": 11.803885904978989,
+    "status": "ok"
+   },
+   "k3": {
+    "cold_ms": 1848.1104979291558,
+    "flagged": false,
+    "max_ms": 476.4230640139431,
+    "median_ms": 463.69183401111513,
+    "met": true,
+    "min_ms": 449.2660779505968,
+    "ratio": 30.59990446293854,
+    "status": "ok"
+   },
+   "layout": "L2",
+   "need": 6,
+   "num_cell": "sqlite/L2/s100/Q05",
+   "num_ms": 14188.925820984878,
+   "of": 8,
+   "prediction": "P1",
+   "query": "Q05",
+   "registered_den_ms": 178.9253919851035,
+   "registered_ratio": 79.30079494902648,
+   "scale": "s100",
+   "unit": "Q05"
+  },
+  {
+   "den_cell": "duckdb/L2/s100/Q06",
+   "engine": "duckdb",
+   "k1": {
+    "cold_ms": 1348.9786939462647,
+    "flagged": true,
+    "max_ms": 1300.3335590474308,
+    "median_ms": 1295.1110389549285,
+    "met": true,
+    "min_ms": 1271.5425580972806,
+    "ratio": 5.926115438091984,
+    "status": "ok"
+   },
+   "k3": {
+    "cold_ms": 1146.0302710765973,
+    "flagged": false,
+    "max_ms": 542.3558610491455,
+    "median_ms": 515.1520019862801,
+    "met": true,
+    "min_ms": 502.33466795179993,
+    "ratio": 14.898471698453298,
+    "status": "ok"
+   },
+   "layout": "L2",
+   "need": 6,
+   "num_cell": "postgres/L2/s100/Q06",
+   "num_ms": 7674.977521994151,
+   "of": 8,
+   "prediction": "P1",
+   "query": "Q06",
+   "registered_den_ms": 148.03916699020192,
+   "registered_ratio": 51.84423607640352,
+   "scale": "s100",
+   "unit": "Q06"
+  },
+  {
+   "den_cell": "clickhouse/L2/s100/Q07",
+   "engine": "clickhouse",
+   "k1": {
+    "cold_ms": 19.874874036759138,
+    "flagged": true,
+    "max_ms": 80.23033197969198,
+    "median_ms": 19.832313992083073,
+    "met": false,
+    "min_ms": 16.11570396926254,
+    "ratio": 1.875882915699783,
+    "status": "ok"
+   },
+   "k3": {
+    "cold_ms": 14.059061999432743,
+    "flagged": true,
+    "max_ms": 79.12571099586785,
+    "median_ms": 18.090065103024244,
+    "met": false,
+    "min_ms": 16.426195041276515,
+    "ratio": 2.0565486516863274,
+    "status": "ok"
+   },
+   "layout": "L2",
+   "need": 6,
+   "num_cell": "postgres/L2/s100/Q07",
+   "num_ms": 37.203098996542394,
+   "of": 8,
+   "prediction": "P1",
+   "query": "Q07",
+   "registered_den_ms": 10.888938966672868,
+   "registered_ratio": 3.4165954194809727,
+   "scale": "s100",
+   "unit": "Q07"
+  },
+  {
+   "den_cell": "duckdb/L2/s100/Q08",
+   "engine": "duckdb",
+   "k1": {
+    "cold_ms": 2462.4747439520434,
+    "flagged": true,
+    "max_ms": 2451.77915901877,
+    "median_ms": 2423.48368500825,
+    "met": false,
+    "min_ms": 2384.783602086827,
+    "ratio": 2.4777522919366257,
+    "status": "ok"
+   },
+   "k3": {
+    "cold_ms": 1119.7265239898115,
+    "flagged": false,
+    "max_ms": 1110.658967983909,
+    "median_ms": 915.9250390948728,
+    "met": true,
+    "min_ms": 868.1420420762151,
+    "ratio": 6.5559865695278,
+    "status": "ok"
+   },
+   "layout": "L2",
+   "need": 6,
+   "num_cell": "postgres/L2/s100/Q08",
+   "num_ms": 6004.792255000211,
+   "of": 8,
+   "prediction": "P1",
+   "query": "Q08",
+   "registered_den_ms": 339.07709596678615,
+   "registered_ratio": 17.70922402729438,
+   "scale": "s100",
+   "unit": "Q08"
+  },
+  {
+   "den_cell": "duckdb/L2/s100/Q09",
+   "engine": "duckdb",
+   "k1": {
+    "cold_ms": 12137.737956014462,
+    "flagged": true,
+    "max_ms": 9008.132006041706,
+    "median_ms": 8949.661309015937,
+    "met": false,
+    "min_ms": 8832.816072972491,
+    "ratio": 1.261407573002187,
+    "status": "ok"
+   },
+   "k3": {
+    "cold_ms": 10133.288874989375,
+    "flagged": false,
+    "max_ms": 3610.4490500874817,
+    "median_ms": 3570.518688997254,
+    "met": false,
+    "min_ms": 3462.770590907894,
+    "ratio": 3.161773270025321,
+    "status": "ok"
+   },
+   "layout": "L2",
+   "need": 6,
+   "num_cell": "postgres/L2/s100/Q09",
+   "num_ms": 11289.170550997369,
+   "of": 8,
+   "prediction": "P1",
+   "query": "Q09",
+   "registered_den_ms": 1954.9982249736786,
+   "registered_ratio": 5.774517033717185,
+   "scale": "s100",
+   "unit": "Q09"
+  },
+  {
+   "den_cell": "duckdb/L2/s100/Q10",
+   "engine": "duckdb",
+   "k1": {
+    "cold_ms": 514.1985570080578,
+    "flagged": true,
+    "max_ms": 538.6026320047677,
+    "median_ms": 529.7112009720877,
+    "met": true,
+    "min_ms": 515.6904259929433,
+    "ratio": 8.013335272466394,
+    "status": "ok"
+   },
+   "k3": {
+    "cold_ms": 228.39314304292202,
+    "flagged": false,
+    "max_ms": 412.34562499448657,
+    "median_ms": 232.29453898966312,
+    "met": true,
+    "min_ms": 228.31042599864304,
+    "ratio": 18.273152134493582,
+    "status": "ok"
+   },
+   "layout": "L2",
+   "need": 6,
+   "num_cell": "postgres/L2/s100/Q10",
+   "num_ms": 4244.753450970165,
+   "of": 8,
+   "prediction": "P1",
+   "query": "Q10",
+   "registered_den_ms": 90.79917694907635,
+   "registered_ratio": 46.74880977556421,
+   "scale": "s100",
+   "unit": "Q10"
+  },
+  {
+   "den_cell": "duckdb/L2/s100/Q13",
+   "engine": "duckdb",
+   "k1": {
+    "cold_ms": 58534.43143493496,
+    "flagged": true,
+    "max_ms": 42995.84768002387,
+    "median_ms": 41671.07426607981,
+    "met": false,
+    "min_ms": 36967.50028990209,
+    "ratio": 0.6823511881759383,
+    "status": "ok"
+   },
+   "k3": {
+    "cold_ms": 135107.81559196766,
+    "flagged": false,
+    "max_ms": 14019.842062029056,
+    "median_ms": 13382.813822012395,
+    "met": false,
+    "min_ms": 12556.093619088642,
+    "ratio": 2.124688231951479,
+    "status": "ok"
+   },
+   "layout": "L2",
+   "need": 6,
+   "num_cell": "postgres/L2/s100/Q13",
+   "num_ms": 28434.307038027328,
+   "of": 8,
+   "prediction": "P1",
+   "query": "Q13",
+   "registered_den_ms": 4585.092281980906,
+   "registered_ratio": 6.201468866782067,
+   "scale": "s100",
+   "unit": "Q13"
+  },
+  {
+   "den_cell": "duckdb/L2/s100/Q14",
+   "engine": "duckdb",
+   "k1": {
+    "cold_ms": 5508.049892028794,
+    "flagged": true,
+    "max_ms": 4116.698976024054,
+    "median_ms": 4014.402729924768,
+    "met": false,
+    "min_ms": 3885.976647026837,
+    "ratio": 2.4903483473337142,
+    "status": "ok"
+   },
+   "k3": {
+    "cold_ms": 2159.94973492343,
+    "flagged": false,
+    "max_ms": 1395.889717969112,
+    "median_ms": 1372.157315025106,
+    "met": true,
+    "min_ms": 1335.012300987728,
+    "ratio": 7.2857981330057475,
+    "status": "ok"
+   },
+   "layout": "L2",
+   "need": 6,
+   "num_cell": "sqlite/L2/s100/Q14",
+   "num_ms": 9997.261204000097,
+   "of": 8,
+   "prediction": "P1",
+   "query": "Q14",
+   "registered_den_ms": 897.476488025859,
+   "registered_ratio": 11.139301516400334,
+   "scale": "s100",
+   "unit": "Q14"
+  },
+  {
+   "den_cell": "duckdb/L2/s100/Q17",
+   "engine": "duckdb",
+   "k1": {
+    "cold_ms": 630.1816779887304,
+    "flagged": true,
+    "max_ms": 614.3640009686351,
+    "median_ms": 601.2025689706206,
+    "met": false,
+    "min_ms": 587.3007870977744,
+    "ratio": 0.032634411452493545,
+    "status": "ok"
+   },
+   "k3": {
+    "cold_ms": 377.36926099751145,
+    "flagged": false,
+    "max_ms": 230.60639400500804,
+    "median_ms": 207.44701800867915,
+    "met": false,
+    "min_ms": 201.27424702513963,
+    "ratio": 0.09457784542008942,
+    "status": "ok"
+   },
+   "layout": "L2",
+   "need": 2,
+   "num_cell": "postgres/L2/s100/Q17",
+   "num_ms": 19.61989200208336,
+   "of": 3,
+   "prediction": "P7",
+   "query": "Q17",
+   "registered_den_ms": 35.235724004451185,
+   "registered_ratio": 0.5568181882570331,
+   "scale": "s100",
+   "unit": "Q17"
+  },
+  {
+   "den_cell": "duckdb/L2/s100/Q18",
+   "engine": "duckdb",
+   "k1": {
+    "cold_ms": 1090.5298880534247,
+    "flagged": true,
+    "max_ms": 1087.8569210181013,
+    "median_ms": 1051.752998959273,
+    "met": true,
+    "min_ms": 1027.6961560593918,
+    "ratio": 21.02991910444496,
+    "status": "ok"
+   },
+   "k3": {
+    "cold_ms": 416.6922529693693,
+    "flagged": false,
+    "max_ms": 386.8728559464216,
+    "median_ms": 381.784577970393,
+    "met": true,
+    "min_ms": 366.8054969748482,
+    "ratio": 57.933928613759115,
+    "status": "ok"
+   },
+   "layout": "L2",
+   "need": 2,
+   "num_cell": "postgres/L2/s100/Q18",
+   "num_ms": 22118.2804859709,
+   "of": 3,
+   "prediction": "P7",
+   "query": "Q18",
+   "registered_den_ms": 153.9434909936972,
+   "registered_ratio": 143.67791936637627,
+   "scale": "s100",
+   "unit": "Q18"
+  },
+  {
+   "den_cell": "clickhouse/L2/s100/Q19",
+   "engine": "clickhouse",
+   "k1": {
+    "cold_ms": 4376.868539024144,
+    "flagged": true,
+    "max_ms": 4004.6500300522894,
+    "median_ms": 3899.302138015628,
+    "met": true,
+    "min_ms": 3808.1450780155137,
+    "ratio": 7.659508290671146,
+    "status": "ok"
+   },
+   "k3": {
+    "cold_ms": 2591.474571963772,
+    "flagged": true,
+    "max_ms": 2105.146029032767,
+    "median_ms": 1915.050846990198,
+    "met": true,
+    "min_ms": 1888.5595930041745,
+    "ratio": 15.59579324011301,
+    "status": "ok"
+   },
+   "layout": "L2",
+   "need": 2,
+   "num_cell": "postgres/L2/s100/Q19",
+   "num_ms": 29866.737053962424,
+   "of": 3,
+   "prediction": "P7",
+   "query": "Q19",
+   "registered_den_ms": 931.4580810023472,
+   "registered_ratio": 32.06449937266384,
+   "scale": "s100",
+   "unit": "Q19"
+  }
+ ]
+}

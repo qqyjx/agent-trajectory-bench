@@ -1,0 +1,28 @@
+{
+ "obs": "Your command ran successfully and did not produce any output.\n(Open file: /construct/test_compile_binexpr_bitwise_and.py)\n(Current directory: /)\nbash-$",
+ "run": "swegym_openhands:00-01680",
+ "runs": [
+  "nebius_sweagent:00-05015",
+  "nebius_sweagent:03-04061",
+  "nebius_sweagent:03-04253",
+  "nebius_sweagent:05-05741",
+  "nebius_sweagent:07-01457",
+  "nebius_sweagent:07-05743",
+  "nebius_sweagent:08-03058",
+  "nebius_sweagent:09-06066",
+  "nebius_sweagent:10-03925",
+  "nebius_sweagent:11-00949",
+  "nebius_sweagent:11-04447",
+  "rebench_openhands:09263",
+  "rebench_openhands:11760",
+  "rebench_openhands:15646",
+  "rebench_openhands:16879",
+  "rebench_openhands:30751",
+  "rebench_openhands:66176",
+  "sweagent_s3:20240402_sweagent_claude3opus/trajs/django__django-14500",
+  "swegym_openhands:01-01084",
+  "webarena_infinity:gemini/paypal-my-wallet/task_m11"
+ ],
+ "src": "nebius_sweagent",
+ "task": "mercadona__rele-188"
+}
