@@ -1,0 +1,7 @@
+# SWE-Gym__OpenHands-Sampled-Trajectories
+# files: 5  bytes: 301101058
+e7a120ab07b1bc5b486be249e9fc6c83d59448d0093e1dfebe95d1566d9cafc0  2461  .gitattributes
+45e76541e88ef9a50192e77137a4622c6f38fbe299fbbae4beb2bbb0d135d8d3  2988  README.md
+29d038b0c34eb0e50a19730f3cf3daa5a156c2d7e9c871c01b568acbab6aae07  70817777  data/train.raw-00000-of-00003.parquet
+64a5d435b777a47e2544de1cc3bf61e5452bab1237fc43e70220e13f2f901516  78471672  data/train.raw-00001-of-00003.parquet
+1e388384f0dbf65421b53ef37d4f92c10e1e458f597bf61326fa047b8e21b597  151806160  data/train.raw-00002-of-00003.parquet
