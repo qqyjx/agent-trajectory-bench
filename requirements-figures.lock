@@ -1,0 +1,17 @@
+# Environment of the figures and of scripts/regenerate_from_results.sh (Python 3.10, linux x86_64).
+# Recorded for the shipped PDFs (paper/figures/README.md): matplotlib 3.10.1, numpy 2.2.6, PyMuPDF 1.27.2.2.
+# The other versions were resolved on 2026-12-25; the study did not record them.
+contourpy==1.3.2
+cycler==0.12.1
+fonttools==4.65.0
+kiwisolver==1.5.1
+matplotlib==3.10.1
+numpy==2.2.6
+packaging==26.4
+pillow==12.3.0
+psutil==7.2.2
+pymupdf==1.27.2.2
+pyparsing==3.3.4
+python-dateutil==3.0.0
+six==1.17.0
+tzdata==2026.6

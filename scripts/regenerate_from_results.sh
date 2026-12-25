@@ -1,9 +1,11 @@
 #!/bin/bash
 # Regenerate every number, table macro and figure of the paper from results/ (including check T1). No measurement is made.
 # usage: bash scripts/regenerate_from_results.sh        (from any directory)
-# Needs: Python 3.10 or newer with PyMuPDF and matplotlib (figures), pdflatex (figure F1). The readout and
+# Needs: the packages of requirements-figures.lock, and pdflatex with TikZ and Times fonts (figures). The readout and
 # the macros need the standard library only (the readout imports harness.bench, which imports psutil).
-# Environment: ALLOW_TOOLCHAIN_DIFF=1 turns a PDF sha256 difference into a warning (other TeX Live or matplotlib).
+# The numbers, the macros and the text of the figures must match. The bytes of the PDFs also depend on the TeX Live
+# release, so a difference there is only reported. Environment: STRICT_FIGURES=1 makes it an error.
+# The script overwrites the PDFs in paper/figures; `git checkout paper/figures` brings the shipped files back.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export PYTHONDONTWRITEBYTECODE=1
@@ -38,10 +40,14 @@ step "5. figures F1, F4 to F7"
 python3 paper/figures/gen_figures.py > /dev/null
 python3 paper/figures/verify_figures.py --rebuild --selftest | tail -14
 
-step "6. generated files against expected/SHA256SUMS"
-cd paper
-if sha256sum -c ../expected/SHA256SUMS; then
+step "6. generated files against expected/"
+(cd paper && grep '\.tex$' ../expected/SHA256SUMS | sha256sum -c -)
+python3 scripts/figure_text.py --check
+if (cd paper && grep '\.pdf$' ../expected/SHA256SUMS | sha256sum -c - 2>/dev/null); then
   echo "all generated files match"
+elif [ "${STRICT_FIGURES:-0}" = 1 ]; then
+  echo "FAIL: the bytes of a figure differ" >&2; exit 1
 else
-  if [ "${ALLOW_TOOLCHAIN_DIFF:-0}" = 1 ]; then echo "WARNING: some files differ (toolchain)"; else echo "FAIL: generated files differ"; exit 1; fi
+  echo "NOTE: the numbers, the macros and the figure text match. The bytes of the figures marked FAILED differ, which is"
+  echo "      expected with a TeX Live release other than 2022 (paper/figures/README.md)."
 fi
