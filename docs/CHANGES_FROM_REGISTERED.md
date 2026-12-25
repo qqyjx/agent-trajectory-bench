@@ -4,7 +4,7 @@ The harness of the timing run is the tag `registered-harness`. Its tree hash is
 `8898f85b244549fc96e30bc014efbdd20401c086` and its code identifier is
 `c2ac30752d19fdc0bb51e2e4d5e66adc3ef4902fd71633c05f3eb0594cd68b85` (`docs/prereg/REGISTERED_CODE_ID`).
 
-The head of this repository differs from it in two default values. Nothing else under `harness/` changed.
+The head of this repository differs from it in two default values and in one host name in a comment. Nothing else under `harness/` changed.
 
     git diff registered-harness HEAD -- harness
 
@@ -37,9 +37,9 @@ index 40b7da3..e11abf9 100644
      # name: (agent_type, framework)
 ```
 
-At the head, `git rev-parse HEAD:harness` gives `6955ea22f9fb39c35be7fee9d1c2e09e9e417cb3` and `python3 -m harness.codeid` gives
-`c590fb48ab210df5ce5674a827f5eb2cdb78c92b7a4db4be9dd0deb1bb475c60`. This value differs from the registered identifier. The registered-run guard compares the two,
+At the head, `git rev-parse HEAD:harness` gives `6107d12fd5275cf47d03326962b0c91f3e7dac83` and `python3 -m harness.codeid` gives
+`8c7993a1ee3d15aa39f6cac6ca233e8c01cf5684faac887582c99d645aa9df02`. This value differs from the registered identifier. The registered-run guard compares the two,
 so `scripts/make_replication_a0.py` writes the new identifier for a rerun (README, section "Rerun on another host").
 To work with the registered identifier, check out the tag.
 
-A later change replaces a host name in the first comment line of `harness/hostguard.py`. It changes no code.
+The diff above leaves out the host name: it is in the first comment line of `harness/hostguard.py`. It changes no code.

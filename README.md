@@ -62,7 +62,7 @@ The command does six things:
 5. It rebuilds the five figures twice and runs the figure checks, including a self-test whose cases must fail.
 6. It compares `paper/macros.tex` with its sha256 and the words of each figure with `expected/figure_text.txt`. It also compares the bytes of the figures with `expected/SHA256SUMS`.
 
-Needs: Python 3.10 to 3.13, `requirements-figures.lock`, and `pdflatex` with TikZ, fontawesome5 and Times fonts. On Ubuntu 24.04 the packages `texlive-latex-extra`, `texlive-fonts-extra`, `texlive-fonts-recommended`, `texlive-pictures` and `cm-super` were enough.
+Needs: Python 3.10 to 3.13, `requirements-figures.lock`, and `pdflatex` with TikZ, fontawesome5 and Times fonts. Tested on Ubuntu 24.04 (TeX Live 2023) with `texlive-latex-extra`, `texlive-fonts-extra`, `texlive-fonts-recommended`, `texlive-pictures` and `cm-super` installed.
 
 What can differ on another machine:
 
@@ -143,7 +143,7 @@ These facts change how some times are read.
 
 - **Text length (Q01, Q05, Q19).** L2 and L3 store the length of each step text in the column `text_len`. The L1 view computes it from the text at query time (`harness/engines/`). Q05 and Q19 therefore need the text in L1 only. P3 still fails without these three queries.
 - **Full-text index (Q11, Q12).** The databases run the SQL that `harness/queries/defs.py` writes for their dialect. The three index variants are the exception: `harness/engines/variants.py` rewrites Q11 and Q12 so that the index can be used (SQLite `MATCH`, PostgreSQL `LIKE` and `ILIKE`, ClickHouse `LIKE`). P5 compares the index together with this rewrite against the query without index.
-- **Repeats on ClickHouse (Q15).** On L2 at `s100`, the first execution of Q15 took 2,265 ms. The five timed repeats have a median of 18.4 ms, and none of the executions read from disk. ClickHouse 26.8 has the query condition cache on by default, and the harness does not turn it off. On a corpus of 518,901 steps, the first execution read all rows and the repeats read 98,304; with `use_query_condition_cache=0` every execution read all rows. The timing run holds no record of this cache, so its role there is inferred. With the first execution in place of the repeats of this query, all six verdicts stay the same. Every median of this study is a time of repeated executions; the first execution is the record with `kind` `cold`.
+- **Repeats on ClickHouse (Q15).** On L2 at `s100`, the first execution of Q15 took 2,265 ms. The five timed repeats have a median of 18.4 ms, and none of the executions read from disk. ClickHouse 26.8 has the query condition cache on by default, and the harness does not turn it off. In a later check on six of the nine sources (518,901 steps), the first execution read all rows and the repeats read 98,304; with `use_query_condition_cache=0` every execution read all rows. The timing run holds no record of this cache, so its role there is inferred. With the first execution in place of the repeats of this query, all six verdicts stay the same. Every median of this study is a time of repeated executions; the first execution is the record with `kind` `cold`.
 
 ## Tests
 
@@ -155,6 +155,10 @@ What the tests need:
 - 16 cores: six cases of `tests/test_a0.py` need the logical cores 0 to 15, and one case of `tests/test_interference.py` needs cores 0, 1, 5 and 6. On a host without them they are skipped.
 - A normal user. As root, `pgserver` starts PostgreSQL under another account, so that account must be able to read the environment and `TMPDIR`. A directory below `/root` does not work.
 - `TMPDIR` must be a short path: the PostgreSQL socket path of `pgserver` has a length limit.
+
+Result of the current version (2026-12-25, environment of `engines/install.sh`, 4 cores, normal user): 227 passed, 22 skipped, 0 failed.
+The skipped cases: 14 need sources that were not downloaded, 7 need cores that the host does not have, and 1 needs more memory (ClickHouse lowers its memory limit on a small machine).
+With 16 cores emulated (the affinity calls return cores 0 to 15), the six skipped cases of `tests/test_a0.py` pass as well.
 
 Result while this package was built (2026-11-03, Python 3.10.12, packages from `requirements.lock`, ClickHouse 26.8.32.14):
 
@@ -192,8 +196,11 @@ ClickHouse tarball checksums, recorded by the study and checked again while this
     sha256  62f40a36995fd39ff757de8ebc2d95ebb19cd994cc1d4a20255db60859625291
     sha512  e94526ac18336b30c61cb4206b01b5ca34dce539246f7cffb645393c26b2cc1e3a915faaeb1ae97e02719023d0bfa0ece72901ac006d51d2e3aed16ebde82ccc
 
-Not run while this package was built: the `uv venv --python 3.10.21` step of `engines/install.sh`.
-The lock file was installed with `pip` in a Python 3.10.12 environment to run the tests.
+`engines/install.sh` needs `uv`, `curl`, a C compiler and `make`. An old `uv` does not know Python 3.10.21: 0.11.32 fails, 0.14.0 works.
+
+`pgserver` does not contain `pg_trgm`, which the block `postgres/L2/trgm` needs (ablation X2 and prediction P5). The script builds it from the PostgreSQL 16.2 source. How it was installed on the timing host is not recorded.
+
+The script was run from a clean clone on 2026-12-25 (Ubuntu 24.04, `uv` 0.14.0, gcc 13.3.0). The ClickHouse download step was not part of that run: `packages.clickhouse.com` was not reachable, and the same file from the ClickHouse releases on GitHub passed both checksums.
 
 ## SQLite version
 
@@ -249,6 +256,17 @@ Not tested: a timing run itself. No timing host was used.
 - The two T1 timing files (`results/t1/`) have the same replacements (`docs/REDACTION.md`). `results/t1/t1_readout.json` records the sha256 of the published copies.
 - `scripts/t1_preflight.py` has the default paths of the authors' coordination file and run directory. `tests/test_t1.py` loads it, so it is copied unchanged. Pass `--coord-file` and `--root` to use other paths.
 
+## Changes after the first release
+
+2026-12-25. No file in `results/`, `data/`, `harness/` or `docs/prereg/` changed, and `paper/macros.tex` and the figures are the same files.
+
+- `engines/install.sh` installs `pg_trgm`. Before, the block `postgres/L2/trgm` stopped with an error on a new host.
+- `requirements-figures.lock` pins the packages of the figures.
+- `scripts/regenerate_from_results.sh` compares the words of the figures and only reports a difference in the bytes of a PDF. Before, it failed with another TeX Live release. `STRICT_FIGURES=1` replaces `ALLOW_TOOLCHAIN_DIFF`.
+- Seven tests are skipped on a host without the cores that they pin to. The PostgreSQL index test of `tests/test_ablations.py` is skipped where `pg_trgm` is missing. With `pg_trgm` it failed, because PostgreSQL prefers a scan of the primary key on the small test corpus; the test now turns plain index scans off.
+- Corrected statements: the readout policy was fixed after the timing run and before the timing records were read, not registered before the run (this file and `paper/figures/README.md`); the number of macros is 2,768; the identifiers of the head in `docs/CHANGES_FROM_REGISTERED.md`; a sentence of `DATA_NOTICE.md` that called the repository private.
+- New: section "Notes on single queries".
+
 ## Files left out
 
 - `docs/infra/INFRA_3090.md` (the pre-registration infrastructure record of the timing host) is not shipped. It names the server account, run paths and other jobs on the shared host. No macro reads it. The paper names the rotational disk in prose, with this file as the source in a comment.
@@ -262,7 +280,7 @@ Status of the ten items of the reproduction list that the authors kept during de
 |---|---|---|
 | 1 | README with run order | This file. |
 | 2 | One driver script | `run_all.sh`. Stages 7 to 9 were run. Stages 1 to 6 were not run: they need days and the full corpus. |
-| 3 | Engine installation in one place | `engines/install.sh`. ClickHouse checksums verified. The `uv` step was not run. |
+| 3 | Engine installation in one place | `engines/install.sh`. Run from a clean clone on 2026-12-25, except the ClickHouse download (section Engines). |
 | 4 | Hardware record | `hardware/timing_host.md`, with a list of what no record holds. |
 | 5 | License and data note | `LICENSE` (MIT), `DATA_NOTICE.md`. |
 | 6 | Archived release with a DOI | Missing. The repository is public; the archive needs the authors' decision. |
