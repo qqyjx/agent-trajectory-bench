@@ -106,7 +106,12 @@ stage_readout() {
 }
 
 stage_macros() { sh scripts/build_macros.sh --verify; }
-stage_figures() { $PY paper/figures/gen_figures.py >/dev/null && $PY paper/figures/verify_figures.py --rebuild --selftest | tail -14; }
+stage_figures() {
+  # matplotlib and PyMuPDF are not in the timing environment (requirements-figures.lock, README section Regenerate)
+  local fig=${FIG_PY:-$ICDE/venv-figures/bin/python}
+  [ -x "$fig" ] || fig=$PY
+  "$fig" paper/figures/gen_figures.py >/dev/null && "$fig" paper/figures/verify_figures.py --rebuild --selftest | tail -14
+}
 
 for s in "${STAGES[@]}"; do
   say "stage $s"

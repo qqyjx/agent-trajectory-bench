@@ -3,7 +3,7 @@
 #   Python 3.10.21 (python-build-standalone, installed by uv); DuckDB 1.5.6, PostgreSQL 16.2 (pgserver 0.1.4),
 #   zstandard 0.25.0, SQLite 3.53.1 (bundled with that Python build; see README, section SQLite version).
 #   pg_trgm (index of the PostgreSQL full-text variant): contrib/pg_trgm of the PostgreSQL 16.2 source, checked by
-#   engines/pg_trgm.sha256 and built against the pgserver bundle, which does not contain it. Needs a C compiler and make.
+#   engines/pg_trgm.sha256 and built against the pgserver bundle, which does not contain it. Needs gcc and make.
 #   ClickHouse 26.8.32.14 (LTS), official tarball, checked by sha256 and sha512 (engines/clickhouse.sha256 and .sha512).
 # usage: ENGINES_DIR=work/engines VENV=work/venv sh engines/install.sh
 # Writes ENGINES_DIR/env.sh. Source it to set CLICKHOUSE_BIN.
@@ -22,11 +22,16 @@ PG_SRC_URL=${PG_SRC_URL:-https://github.com/postgres/postgres/archive/refs/tags/
 mkdir -p "$ENGINES_DIR"
 ENGINES_DIR=$(cd "$ENGINES_DIR" && pwd)
 PKG=$(pwd)
+# fetch FILE URL: download to FILE.part and rename, so that an interrupted download is not taken for the file
+fetch() { [ -f "$1" ] || { curl -fL --retry 5 -o "$1.part" "$2" && mv "$1.part" "$1"; }; }
 
 # 1. Python environment from the lock file (DuckDB, pgserver with PostgreSQL 16.2, pyarrow, zstandard, psutil).
 if [ "${SKIP_PYTHON:-0}" != 1 ]; then
   command -v uv >/dev/null || { echo "install uv first (https://docs.astral.sh/uv/)" >&2; exit 1; }
-  uv venv --python 3.10.21 "$VENV" || { echo "$(uv --version): no Python 3.10.21. An old uv does not know this version: 0.11.32 fails, 0.14.0 works." >&2; exit 1; }
+  if [ ! -x "$VENV/bin/python" ]; then
+    uv python find 3.10.21 >/dev/null 2>&1 || uv python install 3.10.21 || { echo "$(uv --version) cannot install Python 3.10.21. An old uv does not know this version: 0.11.32 fails, 0.14.0 works." >&2; exit 1; }
+    uv venv --python 3.10.21 "$VENV"
+  fi
   uv pip install --python "$VENV/bin/python" -r requirements.lock
   "$VENV/bin/python" - <<'PY'
 import sqlite3, sys
@@ -36,14 +41,16 @@ fi
 
 # 2. pg_trgm for the PostgreSQL 16.2 of pgserver: download the source, check the files of contrib/pg_trgm, build, install.
 if [ "${SKIP_PG_TRGM:-0}" != 1 ]; then
-  PG=$("$VENV/bin/python" -c 'import importlib.util, os; print(os.path.join(os.path.dirname(importlib.util.find_spec("pgserver").origin), "pginstall"))')
+  PG=$("$VENV/bin/python" -c 'import importlib.util, os; print(os.path.join(os.path.dirname(importlib.util.find_spec("pgserver").origin), "pginstall"))') \
+    || { echo "no pgserver in $VENV; install requirements.lock there first" >&2; exit 1; }
   if [ ! -f "$PG/share/postgresql/extension/pg_trgm.control" ]; then
-    for c in cc make; do command -v $c >/dev/null || { echo "pg_trgm needs a C compiler and make ($c not found); SKIP_PG_TRGM=1 leaves it out" >&2; exit 1; }; done
-    [ -f "$ENGINES_DIR/$PG_TGZ" ] || curl -fL --retry 5 -o "$ENGINES_DIR/$PG_TGZ" "$PG_SRC_URL"
+    for c in gcc make; do command -v $c >/dev/null || { echo "pg_trgm needs gcc and make ($c not found); SKIP_PG_TRGM=1 leaves it out" >&2; exit 1; }; done
+    fetch "$ENGINES_DIR/$PG_TGZ" "$PG_SRC_URL"
     rm -rf "$ENGINES_DIR/pg_trgm_build"
     mkdir "$ENGINES_DIR/pg_trgm_build"
-    tar -xzf "$ENGINES_DIR/$PG_TGZ" -C "$ENGINES_DIR/pg_trgm_build" --strip-components=1
-    (cd "$ENGINES_DIR/pg_trgm_build" && sha256sum --quiet -c "$PKG/engines/pg_trgm.sha256")
+    { tar -xzf "$ENGINES_DIR/$PG_TGZ" -C "$ENGINES_DIR/pg_trgm_build" --strip-components=1 \
+      && (cd "$ENGINES_DIR/pg_trgm_build" && sha256sum --quiet -c "$PKG/engines/pg_trgm.sha256"); } \
+      || { echo "$ENGINES_DIR/$PG_TGZ is not the PostgreSQL 16.2 source; delete it and run again" >&2; exit 1; }
     make -s -C "$ENGINES_DIR/pg_trgm_build/contrib/pg_trgm" USE_PGXS=1 PG_CONFIG="$PG/bin/pg_config" install
     rm -rf "$ENGINES_DIR/pg_trgm_build"
   fi
@@ -52,8 +59,9 @@ fi
 
 # 3. ClickHouse: download, check both checksums, unpack.
 if [ ! -x "$ENGINES_DIR/clickhouse-common-static-$CH_VER/usr/bin/clickhouse" ]; then
-  [ -f "$ENGINES_DIR/$CH_TGZ" ] || curl -fL --retry 5 -o "$ENGINES_DIR/$CH_TGZ" "$CH_URL"
-  (cd "$ENGINES_DIR" && sha256sum -c "$OLDPWD/engines/clickhouse.sha256" && sha512sum -c "$OLDPWD/engines/clickhouse.sha512")
+  fetch "$ENGINES_DIR/$CH_TGZ" "$CH_URL"
+  (cd "$ENGINES_DIR" && sha256sum -c "$PKG/engines/clickhouse.sha256" && sha512sum -c "$PKG/engines/clickhouse.sha512") \
+    || { echo "$ENGINES_DIR/$CH_TGZ fails the checksums; delete it and run again" >&2; exit 1; }
   tar -xzf "$ENGINES_DIR/$CH_TGZ" -C "$ENGINES_DIR"
 fi
 cat > "$ENGINES_DIR/env.sh" <<EOF

@@ -40,6 +40,6 @@ index 40b7da3..e11abf9 100644
 At the head, `git rev-parse HEAD:harness` gives `6107d12fd5275cf47d03326962b0c91f3e7dac83` and `python3 -m harness.codeid` gives
 `8c7993a1ee3d15aa39f6cac6ca233e8c01cf5684faac887582c99d645aa9df02`. This value differs from the registered identifier. The registered-run guard compares the two,
 so `scripts/make_replication_a0.py` writes the new identifier for a rerun (README, section "Rerun on another host").
-To work with the registered identifier, check out the tag.
+To work with the registered identifier, use a worktree of the tag (README, section "Code identity").
 
 The diff above leaves out the host name: it is in the first comment line of `harness/hostguard.py`. It changes no code.

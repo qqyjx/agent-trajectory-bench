@@ -5,7 +5,7 @@ The authors replaced these strings before publication. No number, timing, digest
 - Accounts of the shared host, in the `user` field of `busiest_other_processes`: neutral labels `u1`, `u2`, ...
 - Process names of the shared host, in the `comm` field of `busiest_other_processes`: neutral labels `p1`, `p2`, ...
 - The run directory and the account of the authors in paths and records: `/data/run` and `user`.
-- Names of a second host and of other projects of the authors, and one note on who wrote the plan.
+- Names of a second host and of other projects of the authors, and one note on who wrote the plan. The name of one other project, which ran on the second NUMA node of the timing host, stays in `docs/prereg/PREREG_V1.md` and in three code comments.
 
 The registered files keep their original sha256 below. The authors hold the originals and give them to the Reproducibility Committee on request.
 `scripts/regenerate_from_results.sh` rebuilds `agg.json`, `predictions.json`, the T1 readout and every macro from the published copies, byte for byte.

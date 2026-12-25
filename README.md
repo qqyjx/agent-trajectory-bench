@@ -17,7 +17,7 @@ Status of this repository:
 - Six systems store it: DuckDB, ClickHouse, Parquet files read by DuckDB, PostgreSQL, SQLite, and JSONL with zstd read by a Python script.
 - 19 queries in 8 classes (`harness/queries/defs.py`) run at 4 scales: 1 %, 10 % and 100 % of the corpus (`s001`, `s010`, `s100`) and 4 copies of the 100 % point (`x4`).
 - Ablations (full-text index, compression, PostgreSQL GIN index) run at `s100`.
-- The predictions P1 to P7 with their criteria and the timing protocol were registered before the timing run (`docs/prereg/PREREG_V1.md`, in Chinese).
+- The predictions P1 to P3 and P5 to P7 with their criteria and the timing protocol were registered before the timing run (`docs/prereg/PREREG_V1.md`, in Chinese). The same text withdraws P4 (size of L3), because the sizes were known before the registration.
 - The readout policy (`results/readout_20261029/POLICY.json`: flagged blocks, timeouts, undetermined units, the unit of P6) was fixed after the timing run and before the timing records were read. It was committed on 2026-10-29 at 19:55 PDT. The last timing record is of 07:37 PDT, and the file was copied from the timing host from 19:58 PDT (`results/readout_20261029/RECORD.md`). The predictions have the same verdicts under all 16 policies.
 - The registered run has 71 blocks and 1349 cells (71 blocks x 19 queries). One block ran twice because of interference.
 
@@ -25,7 +25,7 @@ Status of this repository:
 
 | Path | Content |
 |---|---|
-| `harness/` | Converters, scale generator, engine adapters, queries, timing harness, readout. Byte-identical to the registered code; see "Code identity". |
+| `harness/` | Converters, scale generator, engine adapters, queries, timing harness, readout. The registered code, except for two default values and one comment; the tag `registered-harness` is byte-identical. See "Code identity". |
 | `scripts/` | Fetch, macros (`gen_macros.py`, `macros_extra.py`, `macros_review.py`), predictions, check T1 (`t1_*`), record checks, rerun helpers. |
 | `tests/` | The unit tests of the harness (need the lock environment and the ClickHouse binary). |
 | `download/` | One download script per source, `SOURCES.tsv` with URLs, licenses and manifest hashes. |
@@ -58,7 +58,7 @@ The command does six things:
 1. It checks `results/` against `results/SHA256SUMS`.
 2. It runs the readout on `results/v1/timing_registered.jsonl` and compares `agg.json` and `predictions.json` byte for byte with `results/v1/`.
 3. It runs the readout of check T1 (`docs/prereg/CHECK_T1_THREADS.md`) on the two files `results/t1/timing_t1_k3.jsonl` and `results/t1/timing_t1_k1.jsonl`. It compares `t1_readout.json` and `t1_macros.tex` byte for byte with `results/t1/` and checks the two timing files against their registered sha256 (`results/t1/SHA256SUMS_copy.txt`).
-4. It writes `paper/macros.tex` and checks it against the regenerated text. The check compares the whole file byte for byte.
+4. It regenerates the macros in a temporary directory and compares them byte for byte with `paper/macros.tex`.
 5. It rebuilds the five figures twice and runs the figure checks, including a self-test whose cases must fail.
 6. It compares `paper/macros.tex` with its sha256 and the words of each figure with `expected/figure_text.txt`. It also compares the bytes of the figures with `expected/SHA256SUMS`.
 
@@ -87,7 +87,7 @@ The run directory is `work/` (variable `ICDE`). It needs up to 400 GB.
 | 6 | `timing` | The registered run: 72 block attempts under the host guard. | 72.5 h from the first block start to the last block record. Sum of `block_seconds`: 72.1 h = 0.31 h (`s001`) + 1.50 h (`s010`) + 17.41 h (`s100`) + 52.91 h (`x4`). |
 | 7 | `readout` | `agg.json` and `predictions.json` from the timing records. | About 1 s. |
 | 8 | `macros` | `paper/macros.tex` from the readout outputs. | Less than 1 s. |
-| 9 | `figures` | The five figure PDFs and their checks. | About 6 s. |
+| 9 | `figures` | The five figure PDFs and their checks. Uses the environment `work/venv-figures` of the section above. | About 6 s. |
 
 Sources of the times:
 
@@ -143,12 +143,12 @@ These facts change how some times are read.
 
 - **Text length (Q01, Q05, Q19).** L2 and L3 store the length of each step text in the column `text_len`. The L1 view computes it from the text at query time (`harness/engines/`). Q05 and Q19 therefore need the text in L1 only. P3 still fails without these three queries.
 - **Full-text index (Q11, Q12).** The databases run the SQL that `harness/queries/defs.py` writes for their dialect. The three index variants are the exception: `harness/engines/variants.py` rewrites Q11 and Q12 so that the index can be used (SQLite `MATCH`, PostgreSQL `LIKE` and `ILIKE`, ClickHouse `LIKE`). P5 compares the index together with this rewrite against the query without index.
-- **Repeats on ClickHouse (Q15).** On L2 at `s100`, the first execution of Q15 took 2,265 ms. The five timed repeats have a median of 18.4 ms, and none of the executions read from disk. ClickHouse 26.8 has the query condition cache on by default, and the harness does not turn it off. In a later check on six of the nine sources (518,901 steps), the first execution read all rows and the repeats read 98,304; with `use_query_condition_cache=0` every execution read all rows. The timing run holds no record of this cache, so its role there is inferred. With the first execution in place of the repeats of this query, all six verdicts stay the same. Every median of this study is a time of repeated executions; the first execution is the record with `kind` `cold`.
+- **Repeats on ClickHouse (Q15).** On L2 at `s100`, the first execution of Q15 took 2,265 ms. The five timed repeats have a median of 18.4 ms, and none of the executions read from disk. ClickHouse 26.8 has the query condition cache on by default, and the harness does not turn it off. The authors checked this later on six of the nine sources (`gelato_osworld`, `sql_react`, `sweagent_s3`, `tau_agentsuite`, `tau_sierra`, `webarena_infinity`; 518,901 steps): the first execution read all rows and the repeats read 98,304; with `use_query_condition_cache=0` every execution read all rows. That check is not part of this package. The timing run holds no record of this cache, so its role there is inferred. With the first execution in place of the repeats of this query, all six verdicts stay the same. Every median of this study is a time of repeated executions; the first execution is the record with `kind` `cold`.
 
 ## Tests
 
     . work/venv/bin/activate && . work/engines/env.sh      # both written by engines/install.sh
-    TMPDIR=<short path> python3 -m pytest -q tests
+    TRAJ_DATA_ROOT=$PWD/data TMPDIR=<short path> python3 -m pytest -q tests
 
 What the tests need:
 
@@ -163,7 +163,7 @@ With 16 cores emulated (the affinity calls return cores 0 to 15), the six skippe
 Result while this package was built (2026-11-03, Python 3.10.12, packages from `requirements.lock`, ClickHouse 26.8.32.14):
 
 - Harness byte-identical to the registered code: 221 passed, 2 skipped, 608 s. The tests that read real sources ran against a local copy of the raw files.
-- After the path change: `tests/test_ingest.py` (18 passed, with `TRAJ_DATA_ROOT` set to that copy), `test_codeid.py`, `test_a0.py` and `test_settings.py` (46 passed, 15 skipped because the sources are not downloaded).
+- After the path change: `tests/test_ingest.py` (18 passed, with `TRAJ_DATA_ROOT` set to that copy), `test_codeid.py`, `test_a0.py` and `test_settings.py` (46 passed, 15 skipped, 14 of them because the sources are not downloaded).
 - With the shipped traces, the two `sql_react` cases of `tests/test_ingest.py` pass (run with `TRAJ_DATA_ROOT=$PWD/data`, 2026-11-03). The other source cases stay skipped until those sources are downloaded.
 - `tests/test_gen_macros.py`: 10 passed (2026-11-03, in an environment without the engine packages). `tests/test_t1.py` imports `duckdb` through `tests/test_timing.py` and needs the lock environment.
 
@@ -196,7 +196,7 @@ ClickHouse tarball checksums, recorded by the study and checked again while this
     sha256  62f40a36995fd39ff757de8ebc2d95ebb19cd994cc1d4a20255db60859625291
     sha512  e94526ac18336b30c61cb4206b01b5ca34dce539246f7cffb645393c26b2cc1e3a915faaeb1ae97e02719023d0bfa0ece72901ac006d51d2e3aed16ebde82ccc
 
-`engines/install.sh` needs `uv`, `curl`, a C compiler and `make`. An old `uv` does not know Python 3.10.21: 0.11.32 fails, 0.14.0 works.
+`engines/install.sh` needs `uv`, `curl`, `gcc` and `make`. After an error it can run again; it keeps the finished steps. An old `uv` does not know Python 3.10.21: 0.11.32 fails, 0.14.0 works.
 
 `pgserver` does not contain `pg_trgm`, which the block `postgres/L2/trgm` needs (ablation X2 and prediction P5). The script builds it from the PostgreSQL 16.2 source. How it was installed on the timing host is not recorded.
 
@@ -221,7 +221,10 @@ Another Python build can bundle another SQLite. `engines/install.sh` prints the 
 The harness is byte-identical to the code of the registered run at the tag `registered-harness`:
 
 - `git rev-parse registered-harness:harness` gives `8898f85b244549fc96e30bc014efbdd20401c086`, the `harness_tree` in the `env` record of the timing run.
-- `python3 -m harness.codeid` after `git checkout registered-harness` gives `c2ac30752d19fdc0bb51e2e4d5e66adc3ef4902fd71633c05f3eb0594cd68b85`, the registered code identifier (`docs/prereg/REGISTERED_CODE_ID`).
+- `python3 -m harness.codeid` at that tag gives `c2ac30752d19fdc0bb51e2e4d5e66adc3ef4902fd71633c05f3eb0594cd68b85`, the registered code identifier (`docs/prereg/REGISTERED_CODE_ID`). Python must not write bytecode there, because the tag has no `.gitignore` and the identifier refuses a tree with new files:
+
+      git worktree add work/registered registered-harness
+      (cd work/registered && PYTHONDONTWRITEBYTECODE=1 python3 -m harness.codeid)
 
 Two later changes touch the harness. The first changes two default values in `harness/engines/ch_e.py` and `harness/ingest/sources.py`. The second replaces a host name in a comment of `harness/hostguard.py`.
 The old defaults pointed into a home directory. The environment variables `CLICKHOUSE_BIN` and `TRAJ_DATA_ROOT` override both defaults, and `config/env.sh` sets them, so behavior under the driver is unchanged.

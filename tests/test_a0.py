@@ -59,7 +59,10 @@ def reg(tmp_path, monkeypatch):
            "HOSTGUARD_MIN_AVAIL_GB": "16", "HOSTGUARD_MAX_RSS_GB": "48", "HOSTGUARD_WRAPPER_PID": str(os.getpid()),
            "HOSTGUARD_PAUSE_FILE": "/x/p", "HOSTGUARD_EVENTS": "/x/e"}
     pinned = os.sched_getaffinity(0)
-    os.sched_setaffinity(0, set(range(16)))
+    try:
+        os.sched_setaffinity(0, set(range(16)))
+    except OSError:  # the host has none of these cores; the tests that need them carry needs_16_cores
+        pass
     yield {"repo": repo, "commit": prereg_commit, "head": subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip(),
            "params": str(params), "plan": str(plan), "env": env, "cpulist": str(cpulist), "a0": a0}
     os.sched_setaffinity(0, pinned)
