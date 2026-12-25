@@ -81,6 +81,7 @@ def cm(x):
 
 MIN_PT = 6.95  # smallest text size in matplotlib points (7 TeX pt = 6.97 bp); ticks, labels and legends use 8 pt
 
+matplotlib.rcdefaults()  # a matplotlibrc of the user must not change the figures (figure.dpi moves the legend of F4)
 plt.rcParams.update({
     "text.usetex": True,
     "font.family": "serif",

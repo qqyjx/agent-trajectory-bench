@@ -8,9 +8,11 @@ import pytest
 
 from harness import codeid, prereg_a0
 from harness.prereg_a0 import A0Error
+from tests.cores import can_pin
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CORES = "0-15"
+needs_16_cores = pytest.mark.skipif(not can_pin(set(range(16))), reason="the registered run uses 16 cores; this host does not offer cores 0 to 15")
 
 
 def git(repo, *a):
@@ -57,7 +59,10 @@ def reg(tmp_path, monkeypatch):
            "HOSTGUARD_MIN_AVAIL_GB": "16", "HOSTGUARD_MAX_RSS_GB": "48", "HOSTGUARD_WRAPPER_PID": str(os.getpid()),
            "HOSTGUARD_PAUSE_FILE": "/x/p", "HOSTGUARD_EVENTS": "/x/e"}
     pinned = os.sched_getaffinity(0)
-    os.sched_setaffinity(0, set(range(16)))
+    try:
+        os.sched_setaffinity(0, set(range(16)))
+    except OSError:  # the host has none of these cores; the tests that need them carry needs_16_cores
+        pass
     yield {"repo": repo, "commit": prereg_commit, "head": subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip(),
            "params": str(params), "plan": str(plan), "env": env, "cpulist": str(cpulist), "a0": a0}
     os.sched_setaffinity(0, pinned)
@@ -71,6 +76,7 @@ def call(r, **over):
     return prereg_a0.check_registered_run(str(r["repo"]), **kw)
 
 
+@needs_16_cores
 def test_a_matching_run_is_accepted(reg):
     a0 = call(reg)
     assert a0["cores"] == list(range(16)) and a0["prereg_commit"] == reg["commit"] and a0["k"]["duckdb"] == 4
@@ -110,6 +116,7 @@ def test_cores_must_be_16_distinct_cores_on_node_0_and_equal_to_a0(reg, tmp_path
         prereg_a0.check_cores("24-39", list(range(24, 40)), str(full))  # node 1 (PROCTOR's cores)
 
 
+@needs_16_cores
 def test_the_node_0_list_is_read_at_run_time(reg, tmp_path):
     p = tmp_path / "cl"
     p.write_text("0-7\n")
@@ -221,6 +228,7 @@ def test_schema_rejects_extra_and_missing_fields(tmp_path):
         prereg_a0.load(str(p))
 
 
+@needs_16_cores
 def test_timing_main_refuses_before_any_work_in_registered_mode(reg, tmp_path, monkeypatch):
     """The driver calls the check: with a bad flag nothing is written."""
     from harness.bench import timing
@@ -302,6 +310,7 @@ def registered_setup(reg, tmp_path, monkeypatch):
             "root": root, "stale": stale, "params": params, "plan": plan}
 
 
+@needs_16_cores
 def test_a_registered_run_end_to_end(reg, tmp_path, monkeypatch):
     """Registered mode: reload of every block (stale directories are deleted), markers, thresholds, plan from A0."""
     from harness.bench import interference, timing
@@ -401,12 +410,14 @@ def test_registered_check_validates_the_plan_file(reg):
         call(reg)
 
 
+@needs_16_cores
 def test_prereg_merged_must_equal_the_prereg_commit_of_a0(reg):
     with pytest.raises(A0Error, match="is not the prereg_commit of A0.json"):
         call(reg, prereg_commit=reg["head"])  # a later commit that also holds PREREG_V1.md
     assert call(reg)["prereg_commit"] == reg["commit"]
 
 
+@needs_16_cores
 def test_a_live_setting_that_differs_refuses_the_registered_run(reg, tmp_path, monkeypatch):
     """R2/R3: eng.settings() read back at block start must equal PREREG. The registered run stops at that block
     (SystemExit, like an engine-version mismatch); the refusal is recorded; nothing is timed or loaded after it."""

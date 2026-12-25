@@ -10,6 +10,7 @@ import pytest
 
 from harness.bench import interference, timing
 from harness.bench import readout as ro
+from tests.cores import can_pin
 from tests.test_resume import args, query_keys, recs
 from tests.test_timing import data_root  # noqa: F401  (fixture)
 
@@ -71,6 +72,7 @@ def test_our_cpu_and_io_are_subtracted_from_the_host_totals(monkeypatch):
     assert m.stop() is rec  # idempotent
 
 
+@pytest.mark.skipif(not can_pin({0, 1, 5, 6}), reason="the test loads cores 0, 1, 5 and 6; this host does not offer them")
 def test_cpu_on_other_nodes_does_not_count_for_the_rule():
     """Burners pinned to cores 5 and 6 are foreign on the host but not on a node 0 of cores {0, 1}."""
     m = interference.Monitor(interval=0.2, node0={0, 1}).start()

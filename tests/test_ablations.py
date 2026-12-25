@@ -106,10 +106,15 @@ def test_postgres_trigram_variant(prepared):  # noqa: F811
         pytest.skip("the pgserver 0.1.4 bundle has no pg_trgm extension: the code path refuses with a clear error; "
                     "it cannot be run here (registration question, see the report)")
     eng = check_all(PgEngine, "L2", "trgm", prepared, wd="w_trgm")
+    # On these 331 steps the planner prefers a sequential scan or a scan of the primary key, so both are off. The index
+    # is partial (observations only) and can also be read whole, without a condition on the text. The index condition
+    # shows that the rewritten predicate uses the trigrams.
     eng.con.cursor().execute("SET enable_seqscan = off")
+    eng.con.cursor().execute("SET enable_indexscan = off")
     cur = eng.con.cursor()
     cur.execute("EXPLAIN " + variants.rewrite("postgres", "trgm", "Q11", "", prepared[1]))
-    assert "steps_text_trgm" in " ".join(r[0] for r in cur.fetchall())
+    plan = " ".join(r[0] for r in cur.fetchall())
+    assert "steps_text_trgm" in plan and "Index Cond: (text ~~ '%Traceback%'::text)" in plan
     eng.close()
 
 

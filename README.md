@@ -17,19 +17,20 @@ Status of this repository:
 - Six systems store it: DuckDB, ClickHouse, Parquet files read by DuckDB, PostgreSQL, SQLite, and JSONL with zstd read by a Python script.
 - 19 queries in 8 classes (`harness/queries/defs.py`) run at 4 scales: 1 %, 10 % and 100 % of the corpus (`s001`, `s010`, `s100`) and 4 copies of the 100 % point (`x4`).
 - Ablations (full-text index, compression, PostgreSQL GIN index) run at `s100`.
-- The predictions P1 to P7, the timing protocol and the readout rules were registered before the timing run (`docs/prereg/PREREG_V1.md`, in Chinese).
+- The predictions P1 to P3 and P5 to P7 with their criteria and the timing protocol were registered before the timing run (`docs/prereg/PREREG_V1.md`, in Chinese). The same text withdraws P4 (size of L3), because the sizes were known before the registration.
+- The readout policy (`results/readout_20261029/POLICY.json`: flagged blocks, timeouts, undetermined units, the unit of P6) was fixed after the timing run and before the timing records were read. It was committed on 2026-10-29 at 19:55 PDT. The last timing record is of 07:37 PDT, and the file was copied from the timing host from 19:58 PDT (`results/readout_20261029/RECORD.md`). The predictions have the same verdicts under all 16 policies.
 - The registered run has 71 blocks and 1349 cells (71 blocks x 19 queries). One block ran twice because of interference.
 
 ## What the package contains
 
 | Path | Content |
 |---|---|
-| `harness/` | Converters, scale generator, engine adapters, queries, timing harness, readout. Byte-identical to the registered code; see "Code identity". |
+| `harness/` | Converters, scale generator, engine adapters, queries, timing harness, readout. The registered code, except for two default values and one comment; the tag `registered-harness` is byte-identical. See "Code identity". |
 | `scripts/` | Fetch, macros (`gen_macros.py`, `macros_extra.py`, `macros_review.py`), predictions, check T1 (`t1_*`), record checks, rerun helpers. |
 | `tests/` | The unit tests of the harness (need the lock environment and the ClickHouse binary). |
 | `download/` | One download script per source, `SOURCES.tsv` with URLs, licenses and manifest hashes. |
 | `docs/infra/source_manifests/` | sha256 and size of every raw file of every source. |
-| `engines/` | Engine installation with pinned versions and the ClickHouse checksums. |
+| `engines/` | Engine installation with pinned versions, and the checksums of ClickHouse and of the `pg_trgm` source. |
 | `config/env.sh` | Run directory and host-guard limits. |
 | `data/sql_traces/` | The 140 traces of the source `sql_react` (1,795,929 bytes), checked against `docs/infra/source_manifests/sql_traces.sha256`. `data/splits/` holds the development split. |
 | `run_all.sh` | Driver for the full rerun, nine stages. |
@@ -37,7 +38,8 @@ Status of this repository:
 | `docs/prereg/` | Registered protocol, amendment A0, query parameters, block plan, registered code identifier. |
 | `results/` | Raw timing records, readout outputs, policy, scale records, and the records of check T1 (`results/t1/`), with `results/SHA256SUMS`. |
 | `paper/macros.tex`, `paper/figures/` | Generated number macros (2,768 macros, from the paper repository commit `1372694`) and figure scripts, with the five figure PDFs. The paper sources and the paper PDF are not part of the package. |
-| `expected/SHA256SUMS` | sha256 of every generated file. |
+| `expected/` | `SHA256SUMS`: sha256 of every generated file. `figure_content.txt`: the drawn shapes and the words of each figure, with positions. |
+| `requirements.lock`, `requirements-figures.lock` | Python packages of the timing environment, and of the figures. |
 
 The package contains one of the nine trajectory sources, `sql_react`. It does not contain the other eight. See `DATA_NOTICE.md`.
 Timings and smoke records of the development subset are not included, because the registration states that the authors saw them before the registration.
@@ -45,8 +47,10 @@ Timings and smoke records of the development subset are not included, because th
 
 ## Regenerate every number and figure from results/
 
-This needs no measurement. It takes about 7 seconds.
+This needs no measurement. It takes less than a minute.
 
+    python3 -m venv work/venv-figures && . work/venv-figures/bin/activate
+    pip install -r requirements-figures.lock
     bash scripts/regenerate_from_results.sh
 
 The command does six things:
@@ -54,13 +58,18 @@ The command does six things:
 1. It checks `results/` against `results/SHA256SUMS`.
 2. It runs the readout on `results/v1/timing_registered.jsonl` and compares `agg.json` and `predictions.json` byte for byte with `results/v1/`.
 3. It runs the readout of check T1 (`docs/prereg/CHECK_T1_THREADS.md`) on the two files `results/t1/timing_t1_k3.jsonl` and `results/t1/timing_t1_k1.jsonl`. It compares `t1_readout.json` and `t1_macros.tex` byte for byte with `results/t1/` and checks the two timing files against their registered sha256 (`results/t1/SHA256SUMS_copy.txt`).
-4. It writes `paper/macros.tex` and checks it against the regenerated text. The check compares the whole file byte for byte.
+4. It regenerates the macros in a temporary directory and compares them byte for byte with `paper/macros.tex`.
 5. It rebuilds the five figures twice and runs the figure checks, including a self-test whose cases must fail.
-6. It compares `paper/macros.tex` and the figure files with `expected/SHA256SUMS`.
+6. It compares `paper/macros.tex` with its sha256. It compares the shapes (bars, lines, markers) and the words of each figure with `expected/figure_content.txt`; a position may differ by at most 0.05 pt. It also compares the bytes of the figures with `expected/SHA256SUMS`.
 
-Needs: Python 3.10 or newer, `psutil`, PyMuPDF, matplotlib with LaTeX text (`text.usetex`), `pdflatex` with TikZ and Times fonts.
-The figure PDFs are byte-identical only with the toolchain named in `paper/figures/README.md`. With another toolchain, set `ALLOW_TOOLCHAIN_DIFF=1` to turn the hash comparison of step 6 into a warning; the other checks still apply.
-The macros check does not depend on the toolchain.
+Needs: Python 3.10 to 3.13, `requirements-figures.lock`, and `pdflatex` with TikZ, fontawesome5 and Times fonts. Tested on Ubuntu 24.04 (TeX Live 2023) with `texlive-latex-extra`, `texlive-fonts-extra`, `texlive-fonts-recommended`, `texlive-pictures` and `cm-super` installed.
+
+What can differ on another machine:
+
+- The numbers, the macros, and the shapes and words of the figures must match. A difference there is an error, and the script exits with 1.
+- The bytes of a figure PDF also depend on the versions of the embedded fonts (`paper/figures/README.md`). If only the bytes differ, the script reports it and does not fail. `STRICT_FIGURES=1` makes it an error.
+- Use the locked matplotlib. With matplotlib 3.11.2, step 5 stops because two rebuilds of the same figure differ.
+- The script overwrites the PDFs in `paper/figures/`. `git checkout paper/figures` brings the shipped files back.
 
 ## Run order and run time
 
@@ -78,7 +87,7 @@ The run directory is `work/` (variable `ICDE`). It needs up to 400 GB.
 | 6 | `timing` | The registered run: 72 block attempts under the host guard. | 72.5 h from the first block start to the last block record. Sum of `block_seconds`: 72.1 h = 0.31 h (`s001`) + 1.50 h (`s010`) + 17.41 h (`s100`) + 52.91 h (`x4`). |
 | 7 | `readout` | `agg.json` and `predictions.json` from the timing records. | About 1 s. |
 | 8 | `macros` | `paper/macros.tex` from the readout outputs. | Less than 1 s. |
-| 9 | `figures` | The five figure PDFs and their checks. | About 6 s. |
+| 9 | `figures` | The five figure PDFs and their checks. Uses the environment `work/venv-figures` of the section above. | About 6 s. |
 
 Sources of the times:
 
@@ -89,7 +98,7 @@ Sources of the times:
 
 ## Where each table and figure comes from
 
-Every number in the paper text and tables is a LaTeX macro of `paper/macros.tex` (2,769 macros).
+Every number in the paper text and tables is a LaTeX macro of `paper/macros.tex` (2,768 macros).
 The last field of each macro line is a comment that names the source key, for example `predictions.json:predictions.P1.n_true`.
 Macros are generated by `scripts/gen_macros.py`, `scripts/macros_extra.py` and `scripts/macros_review.py`. No number is typed by hand.
 
@@ -128,18 +137,35 @@ Data flow:
 The table labels and macro families were read from the paper sources at packaging time.
 The element-to-source list of each figure is in `paper/figures/README.md`.
 
+## Notes on single queries
+
+These facts change how some times are read.
+
+- **Text length (Q01, Q05, Q19).** L2 and L3 store the length of each step text in the column `text_len`. The L1 view computes it from the text at query time (`harness/engines/`). Q05 and Q19 therefore need the text in L1 only. P3 still fails without these three queries.
+- **Full-text index (Q11, Q12).** The databases run the SQL that `harness/queries/defs.py` writes for their dialect. The three index variants are the exception: `harness/engines/variants.py` rewrites Q11 and Q12 so that the index can be used (SQLite `MATCH`, PostgreSQL `LIKE` and `ILIKE`, ClickHouse `LIKE`). P5 compares the index together with this rewrite against the query without index.
+- **Repeats on ClickHouse (Q15).** On L2 at `s100`, the first execution of Q15 took 2,265 ms. The five timed repeats have a median of 18.4 ms, and none of the executions read from disk. ClickHouse 26.8 has the query condition cache on by default, and the harness does not turn it off. The authors checked this later on six of the nine sources (`gelato_osworld`, `sql_react`, `sweagent_s3`, `tau_agentsuite`, `tau_sierra`, `webarena_infinity`; 518,901 steps): the first execution read all rows and the repeats read 98,304; with `use_query_condition_cache=0` every execution read all rows. The repeats of Q03 read no rows in this check. The check did not search for the registered text: `derive_params` picks the most frequent repeated observation of the data at hand, and on the six sources that is another text than the one in `docs/prereg/params_a0.json`. That check is not part of this package. The timing run holds no record of this cache, so its role there is inferred. With the first execution in place of the repeats of this query, all six verdicts stay the same. Every median of this study is a time of repeated executions; the first execution is the record with `kind` `cold`.
+
 ## Tests
 
-    pip install -r requirements.lock
-    CLICKHOUSE_BIN=<path of the clickhouse binary> TMPDIR=<short path> python3 -m pytest -q tests
+    . work/venv/bin/activate && . work/engines/env.sh      # both written by engines/install.sh
+    TRAJ_DATA_ROOT=$PWD/data TMPDIR=<short path> python3 -m pytest -q tests
+
+What the tests need:
+
+- 16 cores: six cases of `tests/test_a0.py` need the logical cores 0 to 15, and one case of `tests/test_interference.py` needs cores 0, 1, 5 and 6. On a host without them they are skipped.
+- A normal user. As root, `pgserver` starts PostgreSQL under another account, so that account must be able to read the environment and `TMPDIR`. A directory below `/root` does not work.
+- `TMPDIR` must be a short path: the PostgreSQL socket path of `pgserver` has a length limit.
+
+Result of the current version (2026-12-25, environment of `engines/install.sh`, 4 cores, normal user): 229 passed, 20 skipped, 0 failed.
+The skipped cases: 12 need sources that were not downloaded, 7 need cores that the host does not have, and 1 needs more memory (ClickHouse lowers its memory limit on a small machine).
+With 16 cores emulated (the affinity calls return cores 0 to 15), the six skipped cases of `tests/test_a0.py` pass as well.
 
 Result while this package was built (2026-11-03, Python 3.10.12, packages from `requirements.lock`, ClickHouse 26.8.32.14):
 
 - Harness byte-identical to the registered code: 221 passed, 2 skipped, 608 s. The tests that read real sources ran against a local copy of the raw files.
-- After the path change: `tests/test_ingest.py` (18 passed, with `TRAJ_DATA_ROOT` set to that copy), `test_codeid.py`, `test_a0.py` and `test_settings.py` (46 passed, 15 skipped because the sources are not downloaded).
+- After the path change: `tests/test_ingest.py` (18 passed, with `TRAJ_DATA_ROOT` set to that copy), `test_codeid.py`, `test_a0.py` and `test_settings.py` (46 passed, 15 skipped, 14 of them because the sources are not downloaded).
 - With the shipped traces, the two `sql_react` cases of `tests/test_ingest.py` pass (run with `TRAJ_DATA_ROOT=$PWD/data`, 2026-11-03). The other source cases stay skipped until those sources are downloaded.
 - `tests/test_gen_macros.py`: 10 passed (2026-11-03, in an environment without the engine packages). `tests/test_t1.py` imports `duckdb` through `tests/test_timing.py` and needs the lock environment.
-- `TMPDIR` must be a short path: the PostgreSQL socket path of `pgserver` has a length limit.
 
 ## Hardware of the timing host
 
@@ -160,6 +186,7 @@ The full record is `hardware/timing_host.md`. In short:
 | Python | 3.10.21 | python-build-standalone, installed by `uv` |
 | DuckDB | 1.5.6 | `requirements.lock` |
 | PostgreSQL | 16.2 | `pgserver` 0.1.4 in `requirements.lock` |
+| `pg_trgm` | 1.6 | `contrib/pg_trgm` of the PostgreSQL 16.2 source, `https://github.com/postgres/postgres`, tag `REL_16_2` |
 | ClickHouse | 26.8.32.14 (LTS) | `https://packages.clickhouse.com/tgz/lts/clickhouse-common-static-26.8.32.14-amd64.tgz` |
 | SQLite | 3.53.1 | bundled with the Python build |
 | zstandard | 0.25.0 | `requirements.lock` |
@@ -169,8 +196,11 @@ ClickHouse tarball checksums, recorded by the study and checked again while this
     sha256  62f40a36995fd39ff757de8ebc2d95ebb19cd994cc1d4a20255db60859625291
     sha512  e94526ac18336b30c61cb4206b01b5ca34dce539246f7cffb645393c26b2cc1e3a915faaeb1ae97e02719023d0bfa0ece72901ac006d51d2e3aed16ebde82ccc
 
-Not run while this package was built: the `uv venv --python 3.10.21` step of `engines/install.sh`.
-The lock file was installed with `pip` in a Python 3.10.12 environment to run the tests.
+`engines/install.sh` needs `uv`, `curl`, `gcc` and `make`. After an error it can run again; it keeps the finished steps. An old `uv` does not know Python 3.10.21: 0.11.32 fails, 0.14.0 works.
+
+`pgserver` does not contain `pg_trgm`, which the block `postgres/L2/trgm` needs (ablation X2 and prediction P5). The script builds it from the PostgreSQL 16.2 source. How it was installed on the timing host is not recorded.
+
+The script was run from a clean clone on 2026-12-25 (Ubuntu 24.04, `uv` 0.14.0, gcc 13.3.0). The ClickHouse download step was not part of that run: `packages.clickhouse.com` was not reachable, and the same file from the ClickHouse releases on GitHub passed both checksums.
 
 ## SQLite version
 
@@ -191,7 +221,10 @@ Another Python build can bundle another SQLite. `engines/install.sh` prints the 
 The harness is byte-identical to the code of the registered run at the tag `registered-harness`:
 
 - `git rev-parse registered-harness:harness` gives `8898f85b244549fc96e30bc014efbdd20401c086`, the `harness_tree` in the `env` record of the timing run.
-- `python3 -m harness.codeid` after `git checkout registered-harness` gives `c2ac30752d19fdc0bb51e2e4d5e66adc3ef4902fd71633c05f3eb0594cd68b85`, the registered code identifier (`docs/prereg/REGISTERED_CODE_ID`).
+- `python3 -m harness.codeid` at that tag gives `c2ac30752d19fdc0bb51e2e4d5e66adc3ef4902fd71633c05f3eb0594cd68b85`, the registered code identifier (`docs/prereg/REGISTERED_CODE_ID`). Python must not write bytecode there, because the tag has no `.gitignore` and the identifier refuses a tree with new files:
+
+      git worktree add work/registered registered-harness
+      (cd work/registered && PYTHONDONTWRITEBYTECODE=1 python3 -m harness.codeid)
 
 Two later changes touch the harness. The first changes two default values in `harness/engines/ch_e.py` and `harness/ingest/sources.py`. The second replaces a host name in a comment of `harness/hostguard.py`.
 The old defaults pointed into a home directory. The environment variables `CLICKHOUSE_BIN` and `TRAJ_DATA_ROOT` override both defaults, and `config/env.sh` sets them, so behavior under the driver is unchanged.
@@ -226,6 +259,18 @@ Not tested: a timing run itself. No timing host was used.
 - The two T1 timing files (`results/t1/`) have the same replacements (`docs/REDACTION.md`). `results/t1/t1_readout.json` records the sha256 of the published copies.
 - `scripts/t1_preflight.py` has the default paths of the authors' coordination file and run directory. `tests/test_t1.py` loads it, so it is copied unchanged. Pass `--coord-file` and `--root` to use other paths.
 
+## Changes after the first release
+
+2026-12-25. No file in `results/`, `data/`, `harness/` or `docs/prereg/` changed, and `paper/macros.tex` and the figures are the same files.
+
+- `engines/install.sh` installs `pg_trgm`. Before, the block `postgres/L2/trgm` stopped with an error on a new host. The script can also run again after an error or an interrupted download.
+- `requirements-figures.lock` pins the packages of the figures. The stage `figures` of `run_all.sh` uses that environment.
+- `scripts/regenerate_from_results.sh` compares the shapes and the words of the figures and stops if one differs. If only the bytes of a PDF differ, it reports that. Before, it failed with another TeX Live release. `STRICT_FIGURES=1` replaces `ALLOW_TOOLCHAIN_DIFF`.
+- `paper/figures/gen_figures.py` ignores a `matplotlibrc` of the user. Before, the setting `figure.dpi` moved the legend of `fig_speedup.pdf`.
+- Seven tests are skipped on a host without the cores that they pin to. The PostgreSQL index test of `tests/test_ablations.py` is skipped where `pg_trgm` is missing. With `pg_trgm` it failed, because PostgreSQL prefers a scan of the primary key on the small test corpus; the test now turns plain index scans off and checks the condition of the index scan.
+- Corrected statements: the readout policy was fixed after the timing run and before the timing records were read, not registered before the run (this file and `paper/figures/README.md`); the number of macros is 2,768; P4 was withdrawn in the registered text; `harness/` differs from the registered code in two default values and one comment; the command that prints the registered code identifier; the identifiers of the head in `docs/CHANGES_FROM_REGISTERED.md`; one project name that `docs/REDACTION.md` did not mention; a sentence of `DATA_NOTICE.md` that called the repository private.
+- New: section "Notes on single queries".
+
 ## Files left out
 
 - `docs/infra/INFRA_3090.md` (the pre-registration infrastructure record of the timing host) is not shipped. It names the server account, run paths and other jobs on the shared host. No macro reads it. The paper names the rotational disk in prose, with this file as the source in a comment.
@@ -239,10 +284,10 @@ Status of the ten items of the reproduction list that the authors kept during de
 |---|---|---|
 | 1 | README with run order | This file. |
 | 2 | One driver script | `run_all.sh`. Stages 7 to 9 were run. Stages 1 to 6 were not run: they need days and the full corpus. |
-| 3 | Engine installation in one place | `engines/install.sh`. ClickHouse checksums verified. The `uv` step was not run. |
+| 3 | Engine installation in one place | `engines/install.sh`. Run from a clean clone on 2026-12-25, except the ClickHouse download (section Engines). |
 | 4 | Hardware record | `hardware/timing_host.md`, with a list of what no record holds. |
 | 5 | License and data note | `LICENSE` (MIT), `DATA_NOTICE.md`. |
-| 6 | Archived release with a DOI | Missing. It needs the public repository and the authors' decision. |
+| 6 | Archived release with a DOI | Missing. The repository is public; the archive needs the authors' decision. |
 | 7 | Figure scripts F1, F4 to F7 | `paper/figures/`. Rebuilt byte-identical. |
 | 8 | Expected-output checksums of the rerun steps | Partial. Scale manifests, reference digests and generated files have checksums. The prepared Parquet files of `s001`, `s010`, `x4` and the compression variants have none. |
 | 9 | Recorded run time of convert, scale and smoke | Missing. No record holds them. |

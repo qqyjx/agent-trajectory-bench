@@ -13,3 +13,4 @@ __pycache__/
 !/data/splits/
 /runs/smoke/**/raw/
 !/data/sql_traces/
+/work/
