@@ -156,8 +156,8 @@ What the tests need:
 - A normal user. As root, `pgserver` starts PostgreSQL under another account, so that account must be able to read the environment and `TMPDIR`. A directory below `/root` does not work.
 - `TMPDIR` must be a short path: the PostgreSQL socket path of `pgserver` has a length limit.
 
-Result of the current version (2026-12-25, environment of `engines/install.sh`, 4 cores, normal user): 227 passed, 22 skipped, 0 failed.
-The skipped cases: 14 need sources that were not downloaded, 7 need cores that the host does not have, and 1 needs more memory (ClickHouse lowers its memory limit on a small machine).
+Result of the current version (2026-12-25, environment of `engines/install.sh`, 4 cores, normal user): 229 passed, 20 skipped, 0 failed.
+The skipped cases: 12 need sources that were not downloaded, 7 need cores that the host does not have, and 1 needs more memory (ClickHouse lowers its memory limit on a small machine).
 With 16 cores emulated (the affinity calls return cores 0 to 15), the six skipped cases of `tests/test_a0.py` pass as well.
 
 Result while this package was built (2026-11-03, Python 3.10.12, packages from `requirements.lock`, ClickHouse 26.8.32.14):
@@ -263,11 +263,11 @@ Not tested: a timing run itself. No timing host was used.
 
 2026-12-25. No file in `results/`, `data/`, `harness/` or `docs/prereg/` changed, and `paper/macros.tex` and the figures are the same files.
 
-- `engines/install.sh` installs `pg_trgm`. Before, the block `postgres/L2/trgm` stopped with an error on a new host.
-- `requirements-figures.lock` pins the packages of the figures.
+- `engines/install.sh` installs `pg_trgm`. Before, the block `postgres/L2/trgm` stopped with an error on a new host. The script can also run again after an error or an interrupted download.
+- `requirements-figures.lock` pins the packages of the figures. The stage `figures` of `run_all.sh` uses that environment.
 - `scripts/regenerate_from_results.sh` compares the words of the figures and only reports a difference in the bytes of a PDF. Before, it failed with another TeX Live release. `STRICT_FIGURES=1` replaces `ALLOW_TOOLCHAIN_DIFF`.
-- Seven tests are skipped on a host without the cores that they pin to. The PostgreSQL index test of `tests/test_ablations.py` is skipped where `pg_trgm` is missing. With `pg_trgm` it failed, because PostgreSQL prefers a scan of the primary key on the small test corpus; the test now turns plain index scans off.
-- Corrected statements: the readout policy was fixed after the timing run and before the timing records were read, not registered before the run (this file and `paper/figures/README.md`); the number of macros is 2,768; the identifiers of the head in `docs/CHANGES_FROM_REGISTERED.md`; a sentence of `DATA_NOTICE.md` that called the repository private.
+- Seven tests are skipped on a host without the cores that they pin to. The PostgreSQL index test of `tests/test_ablations.py` is skipped where `pg_trgm` is missing. With `pg_trgm` it failed, because PostgreSQL prefers a scan of the primary key on the small test corpus; the test now turns plain index scans off and checks the condition of the index scan.
+- Corrected statements: the readout policy was fixed after the timing run and before the timing records were read, not registered before the run (this file and `paper/figures/README.md`); the number of macros is 2,768; P4 was withdrawn in the registered text; `harness/` differs from the registered code in two default values and one comment; the command that prints the registered code identifier; the identifiers of the head in `docs/CHANGES_FROM_REGISTERED.md`; one project name that `docs/REDACTION.md` did not mention; a sentence of `DATA_NOTICE.md` that called the repository private.
 - New: section "Notes on single queries".
 
 ## Files left out
