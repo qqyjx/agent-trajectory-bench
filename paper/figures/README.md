@@ -14,8 +14,9 @@ Tools used: Python 3.10.12, matplotlib 3.10.1 (usetex), numpy 2.2.6, pdfTeX 1.40
 fontawesome5, fix-cm, Times (ptm) and Courier (pcr); PyMuPDF 1.27.2.2 for the checks. The Python packages are in
 `requirements-figures.lock`; `requirements.lock` is the timing environment.
 
-With TeX Live 2023 and the same Python packages, `fig_overview.pdf` and `fig_speedup.pdf` have other bytes and the same
-words; the other three files are byte-identical. `expected/figure_text.txt` holds the words of the shipped files.
+With TeX Live 2023 and the same Python packages, four files are byte-identical. `fig_overview.pdf` has other bytes and the
+same shapes and words: it embeds Font Awesome 5.15.4 instead of 5.15.3, and pdfTeX 1.40.25 names the fonts differently.
+`expected/figure_content.txt` holds the shapes and words of the shipped files; `scripts/figure_content.py` compares them.
 
 | File | Role |
 |---|---|

@@ -3,8 +3,8 @@
 # usage: bash scripts/regenerate_from_results.sh        (from any directory)
 # Needs: the packages of requirements-figures.lock, and pdflatex with TikZ and Times fonts (figures). The readout and
 # the macros need the standard library only (the readout imports harness.bench, which imports psutil).
-# The numbers, the macros and the text of the figures must match. The bytes of the PDFs also depend on the TeX Live
-# release, so a difference there is only reported. Environment: STRICT_FIGURES=1 makes it an error.
+# The numbers, the macros, and the shapes and words of the figures must match. The bytes of the PDFs also depend on the
+# versions of the embedded fonts, so a difference there alone is only reported. STRICT_FIGURES=1 makes it an error.
 # The script overwrites the PDFs in paper/figures; `git checkout paper/figures` brings the shipped files back.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -42,12 +42,13 @@ python3 paper/figures/verify_figures.py --rebuild --selftest | tail -14
 
 step "6. generated files against expected/"
 (cd paper && grep '\.tex$' ../expected/SHA256SUMS | sha256sum -c -)
-python3 scripts/figure_text.py --check
+python3 scripts/figure_content.py --check
 if (cd paper && grep '\.pdf$' ../expected/SHA256SUMS | sha256sum -c - 2>/dev/null); then
   echo "all generated files match"
 elif [ "${STRICT_FIGURES:-0}" = 1 ]; then
   echo "FAIL: the bytes of a figure differ" >&2; exit 1
 else
-  echo "NOTE: the numbers, the macros and the figure text match. The bytes of the figures marked FAILED differ, which is"
-  echo "      expected with a TeX Live release other than 2022 (paper/figures/README.md)."
+  echo "NOTE: the numbers and macros match, and so do the shapes and words of every figure. The bytes of the figures marked"
+  echo "      FAILED differ. The authors have seen this for fig_overview.pdf with TeX Live 2023 (paper/figures/README.md)."
+  echo "      This script does not look for the cause of another difference."
 fi

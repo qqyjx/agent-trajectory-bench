@@ -28,4 +28,4 @@ The registered files keep their original sha256 below. The authors hold the orig
 
 `paper/macros.tex` differs from the paper repository only in the four comment lines that give the sha256 of its inputs. Every macro value is the same.
 
-The tag `registered-harness` keeps the registered code byte for byte. Its `harness/hostguard.py` therefore still names the second host in one comment.
+The tag `registered-harness` keeps the registered code byte for byte. Its `harness/hostguard.py` therefore still names the second host in one comment, and `harness/engines/ch_e.py` and `harness/ingest/sources.py` still have default paths in the home directory of an account on the timing host.

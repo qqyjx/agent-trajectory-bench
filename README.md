@@ -38,7 +38,7 @@ Status of this repository:
 | `docs/prereg/` | Registered protocol, amendment A0, query parameters, block plan, registered code identifier. |
 | `results/` | Raw timing records, readout outputs, policy, scale records, and the records of check T1 (`results/t1/`), with `results/SHA256SUMS`. |
 | `paper/macros.tex`, `paper/figures/` | Generated number macros (2,768 macros, from the paper repository commit `1372694`) and figure scripts, with the five figure PDFs. The paper sources and the paper PDF are not part of the package. |
-| `expected/` | `SHA256SUMS`: sha256 of every generated file. `figure_text.txt`: the words of each figure. |
+| `expected/` | `SHA256SUMS`: sha256 of every generated file. `figure_content.txt`: the drawn shapes and the words of each figure, with positions. |
 | `requirements.lock`, `requirements-figures.lock` | Python packages of the timing environment, and of the figures. |
 
 The package contains one of the nine trajectory sources, `sql_react`. It does not contain the other eight. See `DATA_NOTICE.md`.
@@ -60,14 +60,14 @@ The command does six things:
 3. It runs the readout of check T1 (`docs/prereg/CHECK_T1_THREADS.md`) on the two files `results/t1/timing_t1_k3.jsonl` and `results/t1/timing_t1_k1.jsonl`. It compares `t1_readout.json` and `t1_macros.tex` byte for byte with `results/t1/` and checks the two timing files against their registered sha256 (`results/t1/SHA256SUMS_copy.txt`).
 4. It regenerates the macros in a temporary directory and compares them byte for byte with `paper/macros.tex`.
 5. It rebuilds the five figures twice and runs the figure checks, including a self-test whose cases must fail.
-6. It compares `paper/macros.tex` with its sha256 and the words of each figure with `expected/figure_text.txt`. It also compares the bytes of the figures with `expected/SHA256SUMS`.
+6. It compares `paper/macros.tex` with its sha256. It compares the shapes (bars, lines, markers) and the words of each figure with `expected/figure_content.txt`; a position may differ by at most 0.05 pt. It also compares the bytes of the figures with `expected/SHA256SUMS`.
 
 Needs: Python 3.10 to 3.13, `requirements-figures.lock`, and `pdflatex` with TikZ, fontawesome5 and Times fonts. Tested on Ubuntu 24.04 (TeX Live 2023) with `texlive-latex-extra`, `texlive-fonts-extra`, `texlive-fonts-recommended`, `texlive-pictures` and `cm-super` installed.
 
 What can differ on another machine:
 
-- The numbers, the macros and the words of the figures do not depend on the machine. A difference there is an error.
-- The bytes of the figure PDFs also depend on the TeX Live release (`paper/figures/README.md`). A difference there is reported and is not an error. `STRICT_FIGURES=1` makes it one.
+- The numbers, the macros, and the shapes and words of the figures must match. A difference there is an error, and the script exits with 1.
+- The bytes of a figure PDF also depend on the versions of the embedded fonts (`paper/figures/README.md`). If only the bytes differ, the script reports it and does not fail. `STRICT_FIGURES=1` makes it an error.
 - Use the locked matplotlib. With matplotlib 3.11.2, step 5 stops because two rebuilds of the same figure differ.
 - The script overwrites the PDFs in `paper/figures/`. `git checkout paper/figures` brings the shipped files back.
 
@@ -143,7 +143,7 @@ These facts change how some times are read.
 
 - **Text length (Q01, Q05, Q19).** L2 and L3 store the length of each step text in the column `text_len`. The L1 view computes it from the text at query time (`harness/engines/`). Q05 and Q19 therefore need the text in L1 only. P3 still fails without these three queries.
 - **Full-text index (Q11, Q12).** The databases run the SQL that `harness/queries/defs.py` writes for their dialect. The three index variants are the exception: `harness/engines/variants.py` rewrites Q11 and Q12 so that the index can be used (SQLite `MATCH`, PostgreSQL `LIKE` and `ILIKE`, ClickHouse `LIKE`). P5 compares the index together with this rewrite against the query without index.
-- **Repeats on ClickHouse (Q15).** On L2 at `s100`, the first execution of Q15 took 2,265 ms. The five timed repeats have a median of 18.4 ms, and none of the executions read from disk. ClickHouse 26.8 has the query condition cache on by default, and the harness does not turn it off. The authors checked this later on six of the nine sources (`gelato_osworld`, `sql_react`, `sweagent_s3`, `tau_agentsuite`, `tau_sierra`, `webarena_infinity`; 518,901 steps): the first execution read all rows and the repeats read 98,304; with `use_query_condition_cache=0` every execution read all rows. That check is not part of this package. The timing run holds no record of this cache, so its role there is inferred. With the first execution in place of the repeats of this query, all six verdicts stay the same. Every median of this study is a time of repeated executions; the first execution is the record with `kind` `cold`.
+- **Repeats on ClickHouse (Q15).** On L2 at `s100`, the first execution of Q15 took 2,265 ms. The five timed repeats have a median of 18.4 ms, and none of the executions read from disk. ClickHouse 26.8 has the query condition cache on by default, and the harness does not turn it off. The authors checked this later on six of the nine sources (`gelato_osworld`, `sql_react`, `sweagent_s3`, `tau_agentsuite`, `tau_sierra`, `webarena_infinity`; 518,901 steps): the first execution read all rows and the repeats read 98,304; with `use_query_condition_cache=0` every execution read all rows. The repeats of Q03 read no rows in this check. The check did not search for the registered text: `derive_params` picks the most frequent repeated observation of the data at hand, and on the six sources that is another text than the one in `docs/prereg/params_a0.json`. That check is not part of this package. The timing run holds no record of this cache, so its role there is inferred. With the first execution in place of the repeats of this query, all six verdicts stay the same. Every median of this study is a time of repeated executions; the first execution is the record with `kind` `cold`.
 
 ## Tests
 
@@ -265,7 +265,8 @@ Not tested: a timing run itself. No timing host was used.
 
 - `engines/install.sh` installs `pg_trgm`. Before, the block `postgres/L2/trgm` stopped with an error on a new host. The script can also run again after an error or an interrupted download.
 - `requirements-figures.lock` pins the packages of the figures. The stage `figures` of `run_all.sh` uses that environment.
-- `scripts/regenerate_from_results.sh` compares the words of the figures and only reports a difference in the bytes of a PDF. Before, it failed with another TeX Live release. `STRICT_FIGURES=1` replaces `ALLOW_TOOLCHAIN_DIFF`.
+- `scripts/regenerate_from_results.sh` compares the shapes and the words of the figures and stops if one differs. If only the bytes of a PDF differ, it reports that. Before, it failed with another TeX Live release. `STRICT_FIGURES=1` replaces `ALLOW_TOOLCHAIN_DIFF`.
+- `paper/figures/gen_figures.py` ignores a `matplotlibrc` of the user. Before, the setting `figure.dpi` moved the legend of `fig_speedup.pdf`.
 - Seven tests are skipped on a host without the cores that they pin to. The PostgreSQL index test of `tests/test_ablations.py` is skipped where `pg_trgm` is missing. With `pg_trgm` it failed, because PostgreSQL prefers a scan of the primary key on the small test corpus; the test now turns plain index scans off and checks the condition of the index scan.
 - Corrected statements: the readout policy was fixed after the timing run and before the timing records were read, not registered before the run (this file and `paper/figures/README.md`); the number of macros is 2,768; P4 was withdrawn in the registered text; `harness/` differs from the registered code in two default values and one comment; the command that prints the registered code identifier; the identifiers of the head in `docs/CHANGES_FROM_REGISTERED.md`; one project name that `docs/REDACTION.md` did not mention; a sentence of `DATA_NOTICE.md` that called the repository private.
 - New: section "Notes on single queries".
