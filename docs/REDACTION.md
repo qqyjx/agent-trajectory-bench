@@ -5,7 +5,7 @@ The authors replaced these strings before publication. No number, timing, digest
 - Accounts of the shared host, in the `user` field of `busiest_other_processes`: neutral labels `u1`, `u2`, ...
 - Process names of the shared host, in the `comm` field of `busiest_other_processes`: neutral labels `p1`, `p2`, ...
 - The run directory and the account of the authors in paths and records: `/data/run` and `user`.
-- Names of a second host and of other projects of the authors, and one note on who wrote the plan.
+- Names of a second host and of other projects of the authors, and one note on who wrote the plan. The name of one other project, which ran on the second NUMA node of the timing host, stays in `docs/prereg/PREREG_V1.md` and in three code comments.
 
 The registered files keep their original sha256 below. The authors hold the originals and give them to the Reproducibility Committee on request.
 `scripts/regenerate_from_results.sh` rebuilds `agg.json`, `predictions.json`, the T1 readout and every macro from the published copies, byte for byte.
@@ -28,4 +28,4 @@ The registered files keep their original sha256 below. The authors hold the orig
 
 `paper/macros.tex` differs from the paper repository only in the four comment lines that give the sha256 of its inputs. Every macro value is the same.
 
-The tag `registered-harness` keeps the registered code byte for byte. Its `harness/hostguard.py` therefore still names the second host in one comment.
+The tag `registered-harness` keeps the registered code byte for byte. Its `harness/hostguard.py` therefore still names the second host in one comment, and `harness/engines/ch_e.py` and `harness/ingest/sources.py` still have default paths in the home directory of an account on the timing host.

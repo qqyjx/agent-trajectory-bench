@@ -1,0 +1,14 @@
+94ca896b0beae97b3640bcf369950e19c1ac9a53a0cd05735dd009538bce6be1  contrib/pg_trgm/Makefile
+a85cff55497081250bef3bb3b7fc8d8beb3b9bab64675501f79f923d7bd0a06c  contrib/pg_trgm/pg_trgm--1.0--1.1.sql
+0ed40419dc9b01417ce058aba210c615bf1ff04daba44e4d23085983a4565f7f  contrib/pg_trgm/pg_trgm--1.1--1.2.sql
+29caec4ef2830920c74c2594c11e0255c3a17102c59d244d9aacb3b1add541ea  contrib/pg_trgm/pg_trgm--1.2--1.3.sql
+98763d59a6e221dd1bfc43e941024e4ed363fc05c9ce4514bc93554dfd8a8ed5  contrib/pg_trgm/pg_trgm--1.3--1.4.sql
+2d90a742f644ca794f3819bbefac60bddb53fd9e253bfbc68d6ad3b6d1cf45c4  contrib/pg_trgm/pg_trgm--1.3.sql
+e5de4624f7dcc3954b4c8d84136f9cc6dfc9942545b091180ca18da41f234d18  contrib/pg_trgm/pg_trgm--1.4--1.5.sql
+76d02b6ac7c6a5c2eed44d8fa48c8a104b7af98da594969b19e5bdafbb706bb8  contrib/pg_trgm/pg_trgm--1.5--1.6.sql
+17c2745da2a706e1443ee363ab7424ced871a9a652e86bf55d25d139f43ee27b  contrib/pg_trgm/pg_trgm.control
+e1dad67ac1e7c30f9a44fef20620c352be6fd40449079438ee422c703d3729f2  contrib/pg_trgm/trgm.h
+4333fea4dc5037bfd07a9d30972103857a865e5868de1970d765972a805885c0  contrib/pg_trgm/trgm_gin.c
+e7f0460112f3259ccbb3af9e72140c0623465f9017db8020823cb9a81956d854  contrib/pg_trgm/trgm_gist.c
+e4f0abd3f06ed6385a992a8701a6623a561763ad4eaac7d436ed62bcee1a6c68  contrib/pg_trgm/trgm_op.c
+8a5d2b900ab529fb0d632416a047d68c48f24ae3a18a2a420f26c25b7dbbac06  contrib/pg_trgm/trgm_regexp.c

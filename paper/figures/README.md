@@ -11,8 +11,12 @@ Build and check from the repository root:
     python3 paper/figures/verify_figures.py --rebuild --selftest
 
 Tools used: Python 3.10.12, matplotlib 3.10.1 (usetex), numpy 2.2.6, pdfTeX 1.40.22 (TeX Live 2022) with tikz,
-fontawesome5, fix-cm, Times (ptm) and Courier (pcr); PyMuPDF 1.27.2.2 for the checks. matplotlib and PyMuPDF are not
-in `requirements.lock` (the timing environment).
+fontawesome5, fix-cm, Times (ptm) and Courier (pcr); PyMuPDF 1.27.2.2 for the checks. The Python packages are in
+`requirements-figures.lock`; `requirements.lock` is the timing environment.
+
+With TeX Live 2023 and the same Python packages, four files are byte-identical. `fig_overview.pdf` has other bytes and the
+same shapes and words: it embeds Font Awesome 5.15.4 instead of 5.15.3, and pdfTeX 1.40.25 names the fonts differently.
+`expected/figure_content.txt` holds the shapes and words of the shipped files; `scripts/figure_content.py` compares them.
 
 | File | Role |
 |---|---|
@@ -60,7 +64,7 @@ F1 (`fig_overview.tex`). Text counts are macros of `paper/macros.tex`; glyph cou
 | scale squares | area proportional to `steps` of `results/3090/manifest_*.json`; x4 drawn as `replicas` = 4 copies of s100 |
 | runs per scale | `\scaleXFourRuns`, `\scaleSOneZeroZeroRuns`, `\scaleSZeroOneZeroRuns`, `\scaleSZeroZeroOneRuns` |
 | blocks, cells | `\blocksTotal`, `\cellsAllCells` |
-| "registered before the run" | abstract: predictions and readout rules registered before the timing run |
+| "registered before the run" | predictions and timing protocol, `docs/prereg/PREREG_V1.md`. The readout policy was fixed after the run and before the timing records were read (`results/readout_20261029/RECORD.md`) |
 | P1 to P7 chips | `\verdictPOne` ... `\verdictPSeven`; P4 withdrawn (`sections/protocol.tex`) |
 | "same verdicts under all 16 policies" | `\sensNPolicies`; `sections/results.tex`, Completeness and correctness |
 
