@@ -5,7 +5,7 @@
 # the macros need the standard library only (the readout imports harness.bench, which imports psutil).
 # The numbers, the macros, and the shapes and words of the figures must match. The bytes of the PDFs also depend on the
 # versions of the embedded fonts, so a difference there alone is only reported. STRICT_FIGURES=1 makes it an error.
-# The script overwrites the PDFs in paper/figures; `git checkout paper/figures` brings the shipped files back.
+# The script overwrites the PDFs in paper/figures; `git checkout -- 'paper/figures/*.pdf'` brings the shipped files back.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export PYTHONDONTWRITEBYTECODE=1

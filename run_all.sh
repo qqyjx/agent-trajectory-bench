@@ -3,6 +3,8 @@
 #   download, convert, scale, load, smoke, timing, readout, macros, figures
 # usage: bash run_all.sh [STAGE ...]      (no argument: all stages; STAGE is one of the nine names above)
 # Environment: ICDE (run directory, default ./work), see config/env.sh. Install the engines first (engines/install.sh).
+#   Stage timing: A0 (amendment), DISK (block device of the run directory), CORES (default: the cores of the amendment).
+#   Stage readout: TIMING_JSONL (the timing file to read, if the run directory holds one besides the published file).
 # Every stage that has a record in results/ compares its output with that record and stops on a difference.
 # Stages 1 to 6 need a host like the one in hardware/timing_host.md and take days (README, section Run time).
 # Stages 7 to 9 need no measurement and take seconds: `bash scripts/regenerate_from_results.sh` runs them from results/.
@@ -13,7 +15,6 @@ PY=python3
 STAGES=("$@")
 [ ${#STAGES[@]} -gt 0 ] || STAGES=(download convert scale load smoke timing readout macros figures)
 SOURCES=${SOURCES:-"nebius_sweagent rebench_openhands tau_agentsuite webarena_infinity gelato_osworld swegym_openhands sweagent_s3 tau_sierra sql_react"}
-CORES=${CORES:-3-8,10-19}
 OUT=${OUT:-$ICDE/rerun_outputs}   # outputs of stages 7 and 8 (the files in results/ are not overwritten)
 mkdir -p "$OUT"
 say() { printf '\n== %s  %s\n' "$(date '+%F %T %Z')" "$*"; }
@@ -79,21 +80,39 @@ stage_timing() {
   if ! git cat-file -e "$PREREG_MERGED^{commit}" 2>/dev/null; then
     echo "The registration commit $PREREG_MERGED is not in this repository (it lives in the paper repository)." >&2
     echo "Run: python3 scripts/make_replication_a0.py --cores <16 cores of NUMA node 0>, commit the two files," >&2
-    echo "then: A0=docs/prereg/A0_replication.json bash run_all.sh timing   (README, section Rerun on another host)." >&2
+    echo "then: DISK=<device> A0=docs/prereg/A0_replication.json bash run_all.sh timing   (README, section Rerun on another host)." >&2
     exit 3
   fi
+  # The interference check reads the counters of this device. With a name that does not exist it would find nothing.
+  if ! awk -v d="${DISK:-}" '$3 == d {f = 1} END {exit !f}' /proc/diskstats; then
+    echo "Set DISK to the block device that holds $ICDE, by its name in /proc/diskstats (sda in the registered run)." >&2
+    exit 3
+  fi
+  local cores
+  cores=${CORES:-$($PY -c "import json;c=json.load(open('${A0:-docs/prereg/A0.json}'))['cores'];print(c if isinstance(c,str) else ','.join(map(str,c)))")}
+  local new=$ICDE/results/timing_registered.jsonl
+  mkdir -p "$ICDE/results"
   $PY -m harness.hostguard --root "$ICDE" --fs "$HOSTGUARD_FS" --min-free-gb 200 --max-dir-gb 400 --max-rss-gb 48 \
-    --min-avail-gb 16 --cores "$CORES" -- \
-    $PY -m harness.bench.timing --data-root "$ICDE/work" --plan docs/prereg/plan_v1.json --cores "$CORES" \
-      --params docs/prereg/params_a0.json --a0 "${A0:-docs/prereg/A0.json}" --build --unload --out "$ICDE/results/timing_registered.jsonl"
+    --min-avail-gb 16 --cores "$cores" -- \
+    $PY -m harness.bench.timing --data-root "$ICDE/work" --plan docs/prereg/plan_v1.json --cores "$cores" --disk "$DISK" \
+      --params docs/prereg/params_a0.json --a0 "${A0:-docs/prereg/A0.json}" --build --unload --out "$new"
+  TIMING_JSONL=${TIMING_JSONL:-$new}   # a readout in the same call reads the new file
 }
 
 stage_readout() {
-  T=${TIMING_JSONL:-results/v1/timing_registered.jsonl}   # set TIMING_JSONL=$ICDE/results/timing_registered.jsonl for a new run
+  local published=results/v1/timing_registered.jsonl new=$ICDE/results/timing_registered.jsonl
+  if [ -z "${TIMING_JSONL:-}" ] && [ -e "$new" ]; then
+    echo "There are two timing files. Set TIMING_JSONL=$new for the new run or TIMING_JSONL=$published for the published one." >&2
+    exit 3
+  fi
+  local T=${TIMING_JSONL:-$published}
+  # The size table (P4, withdrawn) compares two records of the authors' host, so a new run leaves it out.
+  local sizes=()
+  [ "$T" != "$published" ] || sizes=(--sizes results/3090/sizes_s100.jsonl --sizes-check "$T")
+  echo "timing file: $T"
   $PY -m harness.bench.readout "$T" --reference results/readout_20261029/reference_merged.json --json "$OUT/agg.json"
-  $PY scripts/predictions.py "$OUT/agg.json" --policy results/readout_20261029/POLICY.json \
-    --sizes results/3090/sizes_s100.jsonl --sizes-check "$T" --out "$OUT/predictions.json"
-  if [ "$T" = results/v1/timing_registered.jsonl ]; then
+  $PY scripts/predictions.py "$OUT/agg.json" --policy results/readout_20261029/POLICY.json "${sizes[@]}" --out "$OUT/predictions.json"
+  if [ "$T" = "$published" ]; then
     same "$OUT/agg.json" results/v1/agg.json "agg.json identical to results/v1"
     same "$OUT/predictions.json" results/v1/predictions.json "predictions.json identical to results/v1"
   fi

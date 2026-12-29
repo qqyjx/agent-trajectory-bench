@@ -5,7 +5,8 @@ usage:
   figure_content.py --write    write expected/figure_content.txt from paper/figures/*.pdf (done once, from the shipped PDFs)
   figure_content.py --check    compare paper/figures/*.pdf with expected/figure_content.txt (exit 1 on a difference)
 A shape matches if its kind, colours and dashes are equal and its line width and every coordinate are within TOL. A word
-matches if its text is equal and its box is within TOL. The tolerance is needed because PyMuPDF versions report slightly
+matches if its text is equal and its box is within TOL. The colour of a word is not compared, and the expected positions
+are rounded to 0.01. The tolerance is needed because PyMuPDF versions report slightly
 different line widths. The bytes of a PDF can differ while its content is the same, for example when another version of a
 font is embedded.
 Needs PyMuPDF (requirements-figures.lock).

@@ -57,7 +57,7 @@ The command does six things:
 
 1. It checks `results/` against `results/SHA256SUMS`.
 2. It runs the readout on `results/v1/timing_registered.jsonl` and compares `agg.json` and `predictions.json` byte for byte with `results/v1/`.
-3. It runs the readout of check T1 (`docs/prereg/CHECK_T1_THREADS.md`) on the two files `results/t1/timing_t1_k3.jsonl` and `results/t1/timing_t1_k1.jsonl`. It compares `t1_readout.json` and `t1_macros.tex` byte for byte with `results/t1/` and checks the two timing files against their registered sha256 (`results/t1/SHA256SUMS_copy.txt`).
+3. It runs the readout of check T1 (`docs/prereg/CHECK_T1_THREADS.md`) on the two files `results/t1/timing_t1_k3.jsonl` and `results/t1/timing_t1_k1.jsonl`. It compares `t1_readout.json` and `t1_macros.tex` byte for byte with `results/t1/` and checks the two timing files against the sha256 of the published copies (`results/t1/SHA256SUMS_copy.txt`). `docs/REDACTION.md` gives the registered values.
 4. It regenerates the macros in a temporary directory and compares them byte for byte with `paper/macros.tex`.
 5. It rebuilds the five figures twice and runs the figure checks, including a self-test whose cases must fail.
 6. It compares `paper/macros.tex` with its sha256. It compares the shapes (bars, lines, markers) and the words of each figure with `expected/figure_content.txt`; a position or a line width may differ by at most 0.05 pt. It also compares the bytes of the figures with `expected/SHA256SUMS`.
@@ -69,7 +69,7 @@ What can differ on another machine:
 - The numbers, the macros, and the shapes and words of the figures must match. A difference there is an error, and the script exits with 1.
 - The bytes of a figure PDF also depend on the versions of the embedded fonts (`paper/figures/README.md`). If only the bytes differ, the script reports it and does not fail. `STRICT_FIGURES=1` makes it an error.
 - Use the locked matplotlib. With matplotlib 3.11.2, step 5 stops because two rebuilds of the same figure differ.
-- The script overwrites the PDFs in `paper/figures/`. `git checkout paper/figures` brings the shipped files back.
+- The script overwrites the PDFs in `paper/figures/`. `git checkout -- 'paper/figures/*.pdf'` brings the shipped files back.
 
 ## Run order and run time
 
@@ -154,6 +154,7 @@ What the tests need:
 
 - 16 cores: six cases of `tests/test_a0.py` need the logical cores 0 to 15, and one case of `tests/test_interference.py` needs cores 0, 1, 5 and 6. On a host without them they are skipped.
 - A normal user. As root, `pgserver` starts PostgreSQL under another account, so that account must be able to read the environment and `TMPDIR`. A directory below `/root` does not work.
+- `TRAJ_DATA_ROOT` names the raw sources. `$PWD/data` holds only `sql_react`, so the cases of the other sources are skipped. After stage `download`, use `$PWD/work/raw`.
 - `TMPDIR` must be a short path: the PostgreSQL socket path of `pgserver` has a length limit.
 
 Result of the current version (2026-12-25, environment of `engines/install.sh`, 4 cores, normal user): 229 passed, 20 skipped, 0 failed.
@@ -200,7 +201,7 @@ ClickHouse tarball checksums, recorded by the study and checked again while this
 
 `pgserver` does not contain `pg_trgm`, which the block `postgres/L2/trgm` needs (ablation X2 and prediction P5). The script builds it from the PostgreSQL 16.2 source. How it was installed on the timing host is not recorded.
 
-The script was run from a clean clone on 2026-12-25 (Ubuntu 24.04, `uv` 0.14.0, gcc 13.3.0). The ClickHouse download step was not part of that run: `packages.clickhouse.com` was not reachable, and the same file from the ClickHouse releases on GitHub passed both checksums.
+The script was run from a clean clone on 2026-12-25 (Ubuntu 24.04, `uv` 0.14.0, gcc 13.3.0). After a change of the `pg_trgm` step it was run again from a clean copy on 2026-12-29. The ClickHouse download step was not part of these runs: `packages.clickhouse.com` was not reachable, and the same file from the ClickHouse releases on GitHub passed both checksums.
 
 ## SQLite version
 
@@ -238,7 +239,13 @@ These values differ in this repository. Stage `timing` therefore stops with a me
     python3 scripts/make_replication_a0.py --cores <16 logical cores of NUMA node 0>
     git add docs/prereg && git commit -m "replication amendment"
     git push origin main        # the guard needs the registration commit on origin/main
-    A0=docs/prereg/A0_replication.json bash run_all.sh timing
+    DISK=<device> A0=docs/prereg/A0_replication.json bash run_all.sh timing
+    TIMING_JSONL=work/results/timing_registered.jsonl bash run_all.sh readout
+
+`DISK` is the block device that holds the run directory, by its name in `/proc/diskstats`, for example `nvme0n1`. The interference check reads its counters; stage `timing` stops without it.
+A block with too much interference is timed once more after all other blocks. Read the file out only after stage `timing` has ended.
+Stage `readout` writes `agg.json` and `predictions.json` to `work/rerun_outputs/`, without the size table of the withdrawn P4. The stages `macros` and `figures` always use the published records.
+To stop a timing run, use `pkill -TERM -f '^python3 -m harness.bench.timing'`. Ctrl+C ends only the host guard, and the timing process continues without it.
 
 The script writes `docs/prereg/A0_replication.json` and `docs/prereg/REGISTERED_CODE_ID` and does not change anything else.
 The guard still enforces the rest: Python 3.10.21, 16 threads, one round, 1 warm-up and 5 timed runs, timeout 600 s, the host-guard limits, the block plan and the parameter file.

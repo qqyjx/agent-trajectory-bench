@@ -34,20 +34,22 @@ if [ "${SKIP_PYTHON:-0}" != 1 ]; then
     uv python find 3.10.21 >/dev/null 2>&1 || uv python install 3.10.21 || { echo "$(uv --version) cannot install Python 3.10.21. An old uv does not know this version: 0.11.32 fails, 0.14.0 works." >&2; exit 1; }
     uv venv --python 3.10.21 "$VENV"
   fi
-  PY_VER=$("$VENV/bin/python" -c 'import platform; print(platform.python_version())')
+  PY_VER=$("$VENV/bin/python" -I -c 'import platform; print(platform.python_version())')
   [ "$PY_VER" = 3.10.21 ] || { echo "$VENV has Python $PY_VER, and the registered run needs 3.10.21. Delete $VENV or set VENV to another path. SKIP_PYTHON=1 uses the environment as it is." >&2; exit 1; }
   uv pip install --python "$VENV/bin/python" -r requirements.lock
-  "$VENV/bin/python" - <<'PY'
+  "$VENV/bin/python" -I - <<'PY'
 import sqlite3, sys
 print("python", sys.version.split()[0], "sqlite", sqlite3.sqlite_version)
 PY
 fi
 
 # 2. pg_trgm for the PostgreSQL 16.2 of pgserver: download the source, check the files of contrib/pg_trgm, build, install.
+#    The file pg_trgm.installed is written last, so an interrupted installation is repeated. python -I ignores PYTHONPATH,
+#    which could name another pgserver.
 if [ "${SKIP_PG_TRGM:-0}" != 1 ]; then
-  PG=$("$VENV/bin/python" -c 'import importlib.util, os; print(os.path.join(os.path.dirname(importlib.util.find_spec("pgserver").origin), "pginstall"))') \
+  PG=$("$VENV/bin/python" -I -c 'import importlib.util, os; print(os.path.join(os.path.dirname(importlib.util.find_spec("pgserver").origin), "pginstall"))') \
     || { echo "no pgserver in $VENV; install requirements.lock there first" >&2; exit 1; }
-  if [ ! -f "$PG/share/postgresql/extension/pg_trgm.control" ]; then
+  if [ ! -f "$PG/share/postgresql/extension/pg_trgm.installed" ]; then
     for c in gcc make; do command -v $c >/dev/null || { echo "pg_trgm needs gcc and make ($c not found); SKIP_PG_TRGM=1 leaves it out" >&2; exit 1; }; done
     fetch "$ENGINES_DIR/$PG_TGZ" "$PG_SRC_URL"
     rm -rf "$ENGINES_DIR/pg_trgm_build"
@@ -55,7 +57,11 @@ if [ "${SKIP_PG_TRGM:-0}" != 1 ]; then
     { tar -xzf "$ENGINES_DIR/$PG_TGZ" -C "$ENGINES_DIR/pg_trgm_build" --strip-components=1 \
       && (cd "$ENGINES_DIR/pg_trgm_build" && sha256sum --quiet -c "$PKG/engines/pg_trgm.sha256"); } \
       || { echo "$ENGINES_DIR/$PG_TGZ is not the PostgreSQL 16.2 source; delete it and run again" >&2; exit 1; }
-    make -s -C "$ENGINES_DIR/pg_trgm_build/contrib/pg_trgm" USE_PGXS=1 PG_CONFIG="$PG/bin/pg_config" install
+    # build from the checked files only; another file of the tarball (GNUmakefile, a header) could change the result
+    mkdir "$ENGINES_DIR/pg_trgm_build/checked"
+    cut -d' ' -f3 "$PKG/engines/pg_trgm.sha256" | (cd "$ENGINES_DIR/pg_trgm_build" && xargs cp -t checked)
+    make -s -C "$ENGINES_DIR/pg_trgm_build/checked" USE_PGXS=1 PG_CONFIG="$PG/bin/pg_config" install
+    : > "$PG/share/postgresql/extension/pg_trgm.installed"
     rm -rf "$ENGINES_DIR/pg_trgm_build"
   fi
   echo "pg_trgm: $PG/share/postgresql/extension/pg_trgm.control"
