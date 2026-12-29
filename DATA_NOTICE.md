@@ -46,7 +46,6 @@ The code is under the MIT license (`LICENSE`). The traces in `data/sql_traces/` 
 under the same license (see "What this package contains" for the parts that come from Spider 2.0-lite). No separate data
 license is set for them. The timing records, the readout outputs and the
 registered protocol come from the authors' own measurements; they fall under the same MIT license.
-The repository is private until the authors sign off the paper.
 
 ## Development split
 
